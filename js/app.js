@@ -1,16 +1,34 @@
 import { buildSteps } from './score.js';
 import { WaitJudge } from './engine.js';
 import { Piano, Mic, listenMidi } from './audio.js';
-import { TYPES, keysFor, keyHe, scalePiece, drillPiece, spell, spellHe } from './scales.js';
+import { TYPES, keysFor, keyHe, keyEn, scalePiece, drillPiece, spell, spellHe, spellEn } from './scales.js';
+import { lang, t, setLang, applyLang } from './i18n.js';
 
 const VRV = 'https://cdn.jsdelivr.net/npm/verovio@6.3.0/dist/';
 const $ = s => document.querySelector(s);
-const NAMES = ['דו', 'דו#', 'רה', 'רה#', 'מי', 'פה', 'פה#', 'סול', 'סול#', 'לה', 'לה#', 'סי'];
-const LEVELS = ['', 'קל', 'בינוני-קל', 'בינוני', 'מתקדם', 'וירטואוזי'];
+const NAMES = () => t('noteNames');
+const LEVELS = () => t('levels');
+const pTitle = p => (lang === 'en' ? (p.title || p.titleHe) : (p.titleHe || p.title));
+const pComposer = p => (lang === 'en' ? (p.composer || p.composerHe) : (p.composerHe || p.composer));
 const black = m => [1, 3, 6, 8, 10].includes(m % 12);
 const store = { get(k, d) { try { const v = localStorage.getItem('fermata:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem('fermata:' + k, JSON.stringify(v)); } catch { } } };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const icon = (name, label) => `<svg class="i"><use href="#i-${name}"/></svg>${label ? `<span>${label}</span>` : ''}`;
+const icon = (name, label) => `<svg class="i${name === 'back' ? ' i-back' : ''}"><use href="#i-${name}"/></svg>${label ? `<span>${label}</span>` : ''}`;
+
+applyLang();
+$('#levels').querySelectorAll('button').forEach(b => (b.textContent = LEVELS()[+b.dataset.l]));
+$('#langBtn').onclick = () => {
+  setLang(lang === 'he' ? 'en' : 'he');
+  $('#levels').querySelectorAll('button').forEach(b => (b.textContent = LEVELS()[+b.dataset.l]));
+  $('#listen').innerHTML = icon('mic', t('listen'));
+  $('#demo').innerHTML = icon('play', t('play'));
+  $('#tempo').innerHTML = icon('metro', t('tempo'));
+  if (catalog.length) $('#countChip').textContent = t('countChip', catalog.length);
+  renderLibrary();
+  if (pane === 'scales') renderScaleUI();
+  if (pane === 'drill') renderDrillBest();
+  if (pane === 'theory') { if (!$('#lesson').hidden && curLesson) openLesson(curLesson); else renderLessonList(); }
+};
 
 // ---------- settings ----------
 const S = Object.assign({ hands: 'both', speed: 80, accomp: true, metro: true, octave: false, fingers: true, sens: 50, zoom: 46, layout: 'page' }, store.get('settings', {}));
@@ -42,16 +60,16 @@ async function loadLibrary() {
   try { catalog = await (await fetch('library/catalog.json')).json(); } catch { catalog = []; }
   // songs kept only on this computer (local/, not on GitHub): their own catalog, if it's there
   try { catalog.push(...(await (await fetch('local/catalog.json')).json()).map(p => ({ ...p, local: true }))); } catch { }
-  $('#countChip').textContent = `${catalog.length} יצירות קלאסיות`;
+  $('#countChip').textContent = t('countChip', catalog.length);
   mine = await dbAll(); renderLibrary(); fromHash();
 }
-const levelBars = l => `<span class="lv" title="${LEVELS[l] || ''}" aria-label="רמה: ${LEVELS[l] || ''}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= l ? 'on' : ''}"></i>`).join('')}</span>`;
+const levelBars = l => `<span class="lv" title="${esc(LEVELS()[l] || '')}" aria-label="${esc(t('levelLabel', LEVELS()[l] || ''))}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= l ? 'on' : ''}"></i>`).join('')}</span>`;
 function card(p, own) {
   return `<button class="card" data-id="${esc(p.id)}" data-own="${own ? 1 : ''}">
-    <span class="who">${esc(p.composerHe || p.composer || 'קובץ מיובא')}</span>
-    <span class="ttl">${esc(p.titleHe || p.title)}</span>${p.titleHe && p.title ? `<span class="en">${esc(p.title)}</span>` : ''}
-    <span class="ft">${p.level ? levelBars(p.level) + `<span>${LEVELS[p.level]}</span>` : ''}${p.hasFingering ? '<span class="tag">אצבוע מהעורך</span>' : ''}${p.local ? '<span class="tag">מקומי</span>' : ''}</span>
-    ${own ? `<span class="del" data-del="1" role="button" aria-label="מחק">${icon('trash')}</span>` : ''}</button>`;
+    <span class="who">${esc(pComposer(p) || t('importedFallback'))}</span>
+    <span class="ttl">${esc(pTitle(p))}</span>${lang === 'he' && p.titleHe && p.title ? `<span class="en">${esc(p.title)}</span>` : ''}
+    <span class="ft">${p.level ? levelBars(p.level) + `<span>${esc(LEVELS()[p.level])}</span>` : ''}${p.hasFingering ? `<span class="tag">${esc(t('editorFingering'))}</span>` : ''}${p.local ? `<span class="tag">${esc(t('localTag'))}</span>` : ''}</span>
+    ${own ? `<span class="del" data-del="1" role="button" aria-label="${esc(t('deleteAria'))}">${icon('trash')}</span>` : ''}</button>`;
 }
 function renderLibrary() {
   const q = $('#q').value.trim().toLowerCase();
@@ -59,20 +77,20 @@ function renderLibrary() {
   const list = catalog.filter(ok);
   // grouped by level; one flat grid while searching or filtering
   const groups = q || level ? [[0, list]] : [1, 2, 3, 4, 5].map(l => [l, list.filter(p => p.level === l)]).filter(g => g[1].length);
-  $('#lib').innerHTML = list.length ? groups.map(([l, ps]) => `<section>${l ? `<div class="sect"><h2>${LEVELS[l]}</h2><span>${ps.length} יצירות</span></div>` : ''}<div class="grid">${ps.map(p => card(p)).join('')}</div></section>`).join('<div style="height:18px"></div>')
-    : '<p class="foot">לא נמצאו יצירות. נסה מילה אחרת, או ייבא קובץ משלך.</p>';
+  $('#lib').innerHTML = list.length ? groups.map(([l, ps]) => `<section>${l ? `<div class="sect"><h2>${esc(LEVELS()[l])}</h2><span>${esc(t('piecesCount', ps.length))}</span></div>` : ''}<div class="grid">${ps.map(p => card(p)).join('')}</div></section>`).join('<div style="height:18px"></div>')
+    : `<p class="foot">${esc(t('noPieces'))}</p>`;
   $('#mine').hidden = !mine.length; $('#mineGrid').innerHTML = mine.filter(p => !q || p.title.toLowerCase().includes(q)).map(p => card(p, true)).join('');
   // pieces practised recently, with how far you got
   const recent = store.get('recent', []).map(r => ({ r, p: catalog.find(c => c.id === r.id) || mine.find(c => c.id === r.id) })).filter(x => x.p).slice(0, 4);
   $('#recentWrap').hidden = !recent.length || !!q || !!level;
   $('#recent').innerHTML = recent.map(({ r, p }) => `<button class="card" data-id="${esc(p.id)}" data-own="${p.data ? 1 : ''}"><span class="play">${icon('play')}</span>
-    <span class="grow"><span class="who">${esc(p.composerHe || p.composer || '')}</span><span class="ttl">${esc(p.titleHe || p.title)}</span><span class="bar"><i style="width:${Math.round(r.pct * 100)}%"></i></span></span></button>`).join('');
+    <span class="grow"><span class="who">${esc(pComposer(p) || '')}</span><span class="ttl">${esc(pTitle(p))}</span><span class="bar"><i style="width:${Math.round(r.pct * 100)}%"></i></span></span></button>`).join('');
 }
 $('#q').oninput = renderLibrary;
 $('#levels').onclick = e => { const b = e.target.closest('button'); if (!b) return; level = +b.dataset.l; $('#levels').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderLibrary(); };
 document.addEventListener('click', async e => {
   const c = e.target.closest('.card[data-id]'); if (!c) return;
-  if (e.target.closest('[data-del]')) { const p = mine.find(x => x.id === c.dataset.id); if (await ask(`למחוק את "${p.title}" מהשירים שלי?`)) { await dbDel(p.id); mine = await dbAll(); renderLibrary(); } return; }
+  if (e.target.closest('[data-del]')) { const p = mine.find(x => x.id === c.dataset.id); if (await ask(t('confirmDelete', p.title))) { await dbDel(p.id); mine = await dbAll(); renderLibrary(); } return; }
   openPiece(c.dataset.own ? mine.find(x => x.id === c.dataset.id) : catalog.find(x => x.id === c.dataset.id), !!c.dataset.own);
 });
 $('#file').onchange = async e => {
@@ -108,9 +126,9 @@ let seenStrikeT = -1e9, userStrikeT = -1e9;
 async function openPiece(meta, own) {
   stopDemo(); clearTimeout(autoTimer);
   $('#library').hidden = true; $('#practice').hidden = false; $('#done').hidden = true;
-  $('#title').textContent = meta.titleHe || meta.title; $('#composer').textContent = [meta.composerHe || meta.composer, meta.titleHe && meta.title].filter(Boolean).join(' · ');
-  $('#loading').hidden = false; $('#loading .spin').hidden = false; $('#loadingText').textContent = 'טוען תווים…'; $('#score').innerHTML = '';
-  $('#credit').innerHTML = meta.source ? `<a href="${esc(meta.source)}" target="_blank" rel="noopener">${esc(new URL(meta.source).hostname)}</a> · ${esc(meta.license || '')}` : meta.scale || meta.drill ? 'נוצר באפליקציה' : 'קובץ שייבאת';
+  $('#title').textContent = pTitle(meta); $('#composer').textContent = lang === 'en' ? (pComposer(meta) || '') : [meta.composerHe || meta.composer, meta.titleHe && meta.title].filter(Boolean).join(' · ');
+  $('#loading').hidden = false; $('#loading .spin').hidden = false; $('#loadingText').textContent = t('loadingScore'); $('#score').innerHTML = '';
+  $('#credit').innerHTML = meta.source ? `<a href="${esc(meta.source)}" target="_blank" rel="noopener">${esc(new URL(meta.source).hostname)}</a> · ${esc(meta.license || '')}` : meta.scale || meta.drill ? esc(t('creditGenerated')) : esc(t('creditImported'));
   if (!own) history.replaceState(null, '', '#' + meta.id); // a link straight to this piece
   try {
     const fmt = meta.format || meta.file.split('.').pop();
@@ -124,11 +142,11 @@ async function openPiece(meta, own) {
     if (!steps.length) throw new Error('empty');
     P = { meta, tk, steps, measures, own, hasFingering };
   } catch (err) {
-    $('#loadingText').textContent = 'לא הצלחתי לפתוח את הקובץ. בדוק שהוא MusicXML, ‏MXL, ‏Humdrum, ‏MEI או ABC.'; $('#loading .spin').hidden = true; console.error(err); return;
+    $('#loadingText').textContent = t('loadError'); $('#loading .spin').hidden = true; console.error(err); return;
   }
   $('#loopFrom').value = 1; $('#loopTo').value = 4;
   hints = !meta.drill; wrongHere = 0; stepTimes = [];
-  $('#status').hidden = !mic?.on; if (mic?.on) $('#heard').textContent = 'נגן את הצליל המסומן';
+  $('#status').hidden = !mic?.on; if (mic?.on) $('#heard').textContent = t('playHighlighted');
   document.querySelector('.controls .seg:not(.spd)').hidden = !!(meta.scale || meta.drill); // the exercise already fixes the hands
   $('#tempo').hidden = !!meta.drill; // reading drills are about finding the note, not timing
   buildKeyboard(); renderScore();
@@ -212,7 +230,7 @@ function buildKeyboard() {
   for (let m = lo; m <= hi; m++) {
     const el = document.createElement('div'); el.dataset.m = m; el.innerHTML = '<span class="badge"></span>';
     if (black(m)) { el.className = 'key bk'; el.style.left = (whites.indexOf(m + 1) / W * 100 - bw / 2) + '%'; el.style.width = bw + '%'; }
-    else { el.className = 'key wk'; if (m % 12 === 0) el.insertAdjacentHTML('beforeend', `<span class="nm">דו${Math.floor(m / 12) - 1}</span>`); }
+    else { el.className = 'key wk'; if (m % 12 === 0) el.insertAdjacentHTML('beforeend', `<span class="nm">${NAMES()[0]}${Math.floor(m / 12) - 1}</span>`); }
     kb.appendChild(el); keyEls.set(m, el);
   }
 }
@@ -238,7 +256,7 @@ const prevKeys = () => (idx > 0 ? [...new Set(P.steps[idx - 1].notes.map(n => n.
 
 function showStep(i) {
   idx = i; const s = P.steps[idx];
-  $('#pos').innerHTML = s ? `תיבה <b>${esc(P.measures[s.measure]?.n ?? s.measure + 1)}</b> / ${P.measures.length}` : '';
+  $('#pos').innerHTML = s ? t('measurePos', esc(P.measures[s.measure]?.n ?? s.measure + 1), P.measures.length) : '';
   $('#progBar').style.width = (idx / P.steps.length * 100) + '%';
   showTargets(); highlight(true);
 }
@@ -295,7 +313,7 @@ function input(keys, src, fr) {
   if (r.accepted) {
     if (!startedAt) startedAt = performance.now();
     stepTimes.push(now - stepShownAt);
-    if (!hints) { const m = P.steps[step].notes[0].midi; $('#status').hidden = false; $('#heard').textContent = `נכון: ${NAMES[m % 12]}${Math.floor(m / 12) - 1}`; }
+    if (!hints) { const m = P.steps[step].notes[0].midi; $('#status').hidden = false; $('#heard').textContent = t('correctNote', `${NAMES()[m % 12]}${Math.floor(m / 12) - 1}`); }
     const s = P.steps[idx];
     if (S.accomp && S.hands !== 'both') s.notes.filter(n => !playable(n)).forEach(n => sound(n.midi, n.dur / 1000 * 100 / S.speed));
     advance();
@@ -305,12 +323,12 @@ function finish() {
   store.set('pos:' + P.meta.id, 0); $('#progBar').style.width = '100%';
   store.set('recent', store.get('recent', []).filter(r => r.id !== P.meta.id));
   const secs = startedAt ? Math.round((performance.now() - startedAt) / 1000) : 0;
-  $('#done h3').textContent = 'כל הכבוד!'; $('#dSteps').textContent = P.steps.length; $('#dSteps').nextElementSibling.textContent = 'צעדים'; lastTempo = false; $('#dTime').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`; $('#dMiss').textContent = mistakes;
+  $('#done h3').textContent = t('doneWellDone'); $('#dSteps').textContent = P.steps.length; $('#dSteps').nextElementSibling.textContent = t('statSteps'); lastTempo = false; $('#dTime').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`; $('#dMiss').textContent = mistakes;
   if (P.meta.drill && stepTimes.length) { // drills: average time per note, and your best for this drill
     const avg = stepTimes.slice(1).reduce((a, b) => a + b, 0) / Math.max(1, stepTimes.length - 1) / 1000;
-    $('#dTime').textContent = avg.toFixed(1) + ' שנ׳'; $('#dTime').nextElementSibling.textContent = 'לתו בממוצע';
+    $('#dTime').textContent = t('secsShort', avg.toFixed(1)); $('#dTime').nextElementSibling.textContent = t('statPerNote');
     const best = store.get('best:' + P.meta.id); if (!best || avg < best) store.set('best:' + P.meta.id, +avg.toFixed(2));
-  } else $('#dTime').nextElementSibling.textContent = 'זמן';
+  } else $('#dTime').nextElementSibling.textContent = t('statTime');
   $('#done').hidden = false;
 }
 $('#again').onclick = () => {
@@ -327,7 +345,7 @@ $('#demo').onclick = () => {
   if (demoTimer) { stopDemo(); return setStep(idx); } // keep practising from where playback stopped
   if (TM) { tempoStop(); setStep(idx); }
   audio(); const from = idx; let i = idx; const [a, b] = loopRange();
-  $('#demo').innerHTML = icon('stop', 'עצור');
+  $('#demo').innerHTML = icon('stop', t('stop'));
   const step = () => {
     const s = P.steps[i];
     if (!s || (loopOn() && s.measure > b)) { stopDemo(); setStep(from); return; }
@@ -338,7 +356,7 @@ $('#demo').onclick = () => {
   };
   clearTimeout(autoTimer); demoTimer = -1; step();
 };
-function stopDemo() { if (TM) tempoStop(); if (demoTimer) { clearTimeout(demoTimer); demoTimer = null; $('#demo').innerHTML = icon('play', 'השמע'); } }
+function stopDemo() { if (TM) tempoStop(); if (demoTimer) { clearTimeout(demoTimer); demoTimer = null; $('#demo').innerHTML = icon('play', t('play')); } }
 
 // ---------- tempo mode: the score moves on by itself at the chosen speed, and you play along ----------
 // A note counts when you play it within ±WIN ms of its time. Mic onsets arrive about LAT ms after the
@@ -359,16 +377,16 @@ async function tempoStart() {
   const t0 = performance.now() + (s0.q - firstBeat) * qms + 150;
   const T = i => t0 + (P.steps[i].t - s0.t) * k;
   document.querySelectorAll('#score .tm-ok, #score .tm-miss').forEach(el => el.classList.remove('tm-ok', 'tm-miss'));
-  TM = { from, end, T, t0, qms, beat: firstBeat, q0: s0.q, sched: from, next: from, graded: from, got: new Map(), ok: 0, n: 0, timer: 0 };
+  TM = { from, end, T, t0, qms, beat: firstBeat, q0: s0.q, sched: from, next: from, graded: from, got: new Map(), ok: 0, n: 0, timer: 0, started: false };
   TMfrom = from; mistakes = 0; $('#miss').textContent = 0; TM.res = new Map();
   $('#fall').hidden = false; cancelAnimationFrame(fallRaf); fallRaf = requestAnimationFrame(drawFall);
-  $('#tempo').classList.add('on'); $('#tempo').innerHTML = icon('stop', 'עצור');
+  $('#tempo').classList.add('on'); $('#tempo').innerHTML = icon('stop', t('stop'));
   showStep(from);
   TM.timer = setInterval(tempoTick, 20); tempoTick();
 }
 function tempoStop() {
   if (!TM) return; clearInterval(TM.timer); TM = null; cancelAnimationFrame(fallRaf); $('#fall').hidden = true;
-  $('#tempo').classList.remove('on'); $('#tempo').innerHTML = icon('metro', 'בקצב');
+  $('#tempo').classList.remove('on'); $('#tempo').innerHTML = icon('metro', t('tempo'));
 }
 // a short noise tick: the mic's tonality check ignores it, so it never sounds like a key
 let tickBuf = null;
@@ -381,8 +399,8 @@ function tempoTick() {
   // the count-in, then the beat
   for (let at; (at = TM.t0 + (TM.beat - TM.q0) * TM.qms) < ahead && (TM.beat < TM.q0 || (S.metro && TM.sched < end)); TM.beat++)
     if (at > now - 20) click(Math.max(0, at - now) / 1000, TM.beat < TM.q0);
-  if (now < TM.t0 - 60) { $('#status').hidden = false; $('#heard').textContent = 'מוכן… ' + Math.ceil((TM.t0 - now) / TM.qms); }
-  else if ($('#heard').textContent.startsWith('מוכן')) $('#heard').textContent = 'נגן!';
+  if (now < TM.t0 - 60) { $('#status').hidden = false; $('#heard').textContent = t('readyCount', Math.ceil((TM.t0 - now) / TM.qms)); }
+  else if (!TM.started) { TM.started = true; $('#heard').textContent = t('go'); }
   // the other hand, on time
   for (; TM.sched < end && T(TM.sched) < ahead; TM.sched++) {
     const s = P.steps[TM.sched], d = Math.max(0, T(TM.sched) - now) / 1000;
@@ -438,18 +456,18 @@ function tempoGrade(i) {
 }
 const same = (a, b) => a === b || (S.octave && !P.meta.drill && (a - b) % 12 === 0);
 function tempoInput(keys, src, fr) {
-  const now = performance.now(), t = now - (src === 'mic' ? LAT : 0), hit = [];
+  const now = performance.now(), at = now - (src === 'mic' ? LAT : 0), hit = [];
   for (const m of keys) {
     // the nearest note in time that wants this key and hasn't had it yet
     let best = -1, bd = WIN;
-    for (let i = TM.graded; i < TM.end && TM.T(i) < t + WIN; i++) {
-      const d = Math.abs(TM.T(i) - t), w = targetsOf(P.steps[i]).find(w => same(m, w));
+    for (let i = TM.graded; i < TM.end && TM.T(i) < at + WIN; i++) {
+      const d = Math.abs(TM.T(i) - at), w = targetsOf(P.steps[i]).find(w => same(m, w));
       if (w !== undefined && d <= bd && !TM.got.get(i)?.has(w)) { best = i; bd = d; }
     }
     if (best < 0) continue;
     const w = targetsOf(P.steps[best]).find(w => same(m, w));
     if (!TM.got.has(best)) TM.got.set(best, new Set()); TM.got.get(best).add(w); hit.push(m); flash(m, 'hit', 250);
-    const d = t - TM.T(best); $('#heard').textContent = Math.abs(d) < 70 ? 'בזמן ✓' : d < 0 ? 'מוקדם מדי' : 'מאוחר מדי';
+    const d = at - TM.T(best); $('#heard').textContent = Math.abs(d) < 70 ? t('onTime') : d < 0 ? t('tooEarly') : t('tooLate');
   }
   let wrong = keys.filter(m => !hit.includes(m));
   if (src === 'mic') wrong = fr.attack && !hit.length && now - lastMistakeT > 350 ? wrong.filter(m => fr.db[m] >= fr.maxDb - 3).slice(0, 1) : [];
@@ -459,9 +477,9 @@ function tempoInput(keys, src, fr) {
 function tempoFinish() {
   const { ok, n } = TM; tempoStop(); lastTempo = true;
   const pct = n ? Math.round(ok / n * 100) : 0;
-  $('#done h3').textContent = pct >= 90 ? 'מצוין!' : pct >= 70 ? 'יפה מאוד!' : 'ממשיכים להתאמן';
-  $('#dSteps').textContent = `${ok}/${n}`; $('#dSteps').nextElementSibling.textContent = 'בזמן';
-  $('#dTime').textContent = pct + '%'; $('#dTime').nextElementSibling.textContent = `דיוק במהירות ${S.speed}%`;
+  $('#done h3').textContent = pct >= 90 ? t('doneGreat') : pct >= 70 ? t('doneNice') : t('doneKeepGoing');
+  $('#dSteps').textContent = `${ok}/${n}`; $('#dSteps').nextElementSibling.textContent = t('statOnTime');
+  $('#dTime').textContent = pct + '%'; $('#dTime').nextElementSibling.textContent = t('statAccuracy', S.speed);
   $('#dMiss').textContent = mistakes; $('#done').hidden = false;
 }
 
@@ -469,7 +487,7 @@ function tempoFinish() {
 $('#listen').onclick = () => (mic?.on ? stopListening() : startListening());
 async function startListening() {
   const note = $('#notice'); note.hidden = true;
-  if (!navigator.mediaDevices?.getUserMedia) { note.textContent = 'המיקרופון זמין רק כשהדף נפתח בכתובת https.'; note.hidden = false; return; }
+  if (!navigator.mediaDevices?.getUserMedia) { note.textContent = t('micHttpsError'); note.hidden = false; return; }
   audio();
   mic = new Mic(ctx, r => {
     $('#listen').style.setProperty('--lvl', Math.min(1, r.rms * 12).toFixed(2));
@@ -483,19 +501,19 @@ async function startListening() {
     // play only while the app's note an octave away is starting: the detector tells its own strike from overtones
     const tg = new Set(P?.steps[idx] ? targetsOf(P.steps[idx]) : []);
     const keys = r.onsets.filter(m => ![0, 12, -12, 19, 24].some(d => (appPlayed.get(m - d) || 0) > now - 150 && (!d || !tg.has(m) || now - appBegan.get(m - d) < 250)));
-    if (keys.length) $('#heard').textContent = 'שומע: ' + keys.slice(0, 4).map(m => NAMES[m % 12] + (Math.floor(m / 12) - 1)).join(' ');
+    if (keys.length) $('#heard').textContent = t('hearingNote', keys.slice(0, 4).map(m => NAMES()[m % 12] + (Math.floor(m / 12) - 1)).join(' '));
     if (r.checked.length) log({ t: Math.round(now), src: 'frame', on: r.checked.map(([m, ton]) => `${m}:${(r.db[m] - r.maxDb).toFixed(0)}:${ton}${r.onsets.includes(m) ? '' : 'x'}`), max: Math.round(r.maxDb), floor: Math.round(r.floor), atk: r.attack, rms: +r.rms.toFixed(4) });
     if (keys.length) input(keys, 'mic', r);
   });
   try { await mic.start({ aboveFloorDb: 20 - S.sens / 100 * 12 }); }
-  catch { note.textContent = 'אין גישה למיקרופון. אשר גישה בהגדרות הדפדפן ונסה שוב.'; note.hidden = false; mic = null; return; }
+  catch { note.textContent = t('micDeniedError'); note.hidden = false; mic = null; return; }
   if (P?.steps[idx]) mic.detector.setTargets(targetsOf(P.steps[idx]), prevKeys());
-  $('#listen').innerHTML = icon('stop', 'מקשיב…'); $('#listen').classList.add('on'); $('#heard').textContent = 'נגן את הצליל המסומן'; $('#status').hidden = false;
+  $('#listen').innerHTML = icon('stop', t('listening')); $('#listen').classList.add('on'); $('#heard').textContent = t('playHighlighted'); $('#status').hidden = false;
   try { wakeLock = await navigator.wakeLock?.request('screen'); } catch { }
 }
 function stopListening() {
   mic?.stop(); mic = null; try { wakeLock?.release(); } catch { } wakeLock = null;
-  $('#listen').innerHTML = icon('mic', 'האזנה'); $('#listen').classList.remove('on'); $('#listen').style.removeProperty('--lvl'); $('#status').hidden = true;
+  $('#listen').innerHTML = icon('mic', t('listen')); $('#listen').classList.remove('on'); $('#listen').style.removeProperty('--lvl'); $('#status').hidden = true;
 }
 let midiOn = false;
 listenMidi((m) => { if (!P || $('#practice').hidden) return; flash(m, 'down', 150); input([m], 'midi'); }, names => { midiOn = names.length > 0; $('#midiState').textContent = names.length ? 'MIDI: ' + names.join(', ') : ''; });
@@ -551,21 +569,23 @@ document.querySelectorAll('#scHands, #scOct, #drClef, #drRange, #drCount').forEa
 // ---------- scales ----------
 const SC = Object.assign({ type: 'major', key: 'C' }, store.get('scale', {}));
 async function renderScaleUI() {
-  $('#scType').innerHTML = Object.entries(TYPES).map(([k, t]) => `<button data-t="${k}" aria-pressed="${k === SC.type}">${t.he}</button>`).join('');
+  const kn = lang === 'en' ? keyEn : keyHe, sp = lang === 'en' ? spellEn : spellHe;
+  $('#scType').innerHTML = Object.entries(TYPES).map(([k, tp]) => `<button data-t="${k}" aria-pressed="${k === SC.type}">${esc(lang === 'en' ? tp.en : tp.he)}</button>`).join('');
   const keys = keysFor(SC.type); if (!keys.includes(SC.key)) SC.key = keys[0];
-  $('#scKeys').innerHTML = keys.map(k => `<button data-k="${k}" aria-pressed="${k === SC.key}">${keyHe(k)}</button>`).join('');
+  $('#scKeys').innerHTML = keys.map(k => `<button data-k="${k}" aria-pressed="${k === SC.key}">${esc(kn(k))}</button>`).join('');
   const hands = segValue('scHands'), oct = +segValue('scOct'), piece = scalePiece(SC.key, SC.type, hands, oct);
-  $('#scTitle').textContent = piece.titleHe;
-  if (SC.type === 'chromatic') $('#scInfo').innerHTML = 'כל 12 הצלילים בחצאי טונים. אצבע 3 על כל מקש שחור, 1 על הלבנים, ו-2 על הלבן שבא מיד אחרי לבן אחר.';
+  $('#scTitle').textContent = pTitle(piece);
+  if (SC.type === 'chromatic') $('#scInfo').innerHTML = t('chromaticInfo');
   else {
-    const notes = spell(SC.key, SC.type, 4), pattern = TYPES[SC.type].steps.map(s => ({ 1: 'חצי', 2: 'טון', 3: 'טון וחצי' }[s])).join(' · ');
+    const notes = spell(SC.key, SC.type, 4), stepNames = t('stepNames'), pattern = TYPES[SC.type].steps.map(s => stepNames[s]).join(' · ');
     const accs = notes.slice(0, 7).filter(n => n.alter);
-    $('#scInfo').innerHTML = `<b>הצלילים:</b> ${notes.map(n => spellHe(n.letter, n.alter)).join(' – ')}<br><b>המרווחים:</b> ${pattern}<br>`
-      + (accs.length ? `<b>${accs.length} ${accs[0].alter > 0 ? 'דיאזים' : 'במולים'}</b>${SC.type === 'harmonic' || SC.type === 'melodic' ? ' (כולל הצלילים שהוגבהו)' : ''}` : '<b>בלי דיאזים ובמולים</b>')
-      + (SC.type === 'melodic' ? '<br>במינור המלודי עולים עם המעלות 6 ו-7 מוגבהות, ויורדים כמו במינור הטבעי.' : '');
+    const accText = accs.length ? `<b>${esc(accs[0].alter > 0 ? t('sharpsCount', accs.length) : t('flatsCount', accs.length))}</b>${SC.type === 'harmonic' || SC.type === 'melodic' ? t('includingRaised') : ''}` : `<b>${esc(t('noAcc'))}</b>`;
+    $('#scInfo').innerHTML = `<b>${esc(t('scaleNotesLbl'))}</b> ${notes.map(n => esc(sp(n.letter, n.alter))).join(' – ')}<br><b>${esc(t('scaleStepsLbl'))}</b> ${esc(pattern)}<br>`
+      + accText
+      + (SC.type === 'melodic' ? t('melodicNote') : '');
   }
   store.set('scale', SC);
-  $('#scSvg').innerHTML = '<span class="muted">טוען…</span>';
+  $('#scSvg').innerHTML = `<span class="muted">${esc(t('loadingShort'))}</span>`;
   try { $('#scSvg').innerHTML = await snippet(piece.data, 30); } catch { $('#scSvg').textContent = ''; }
 }
 $('#scType').onclick = e => { const b = e.target.closest('button'); if (b) { SC.type = b.dataset.t; renderScaleUI(); } };
@@ -581,27 +601,29 @@ $('#drGo').onclick = startDrill;
 $('#drAcc').onchange = renderDrillBest;
 function renderDrillBest() {
   const id = `drill-${segValue('drClef')}-${segValue('drRange')}-${$('#drAcc').checked ? 'acc' : 'nat'}`, best = store.get('best:' + id);
-  $('#drBest').textContent = best ? `השיא שלך באימון הזה: ${best} שניות לתו בממוצע.` : '';
+  $('#drBest').textContent = best ? t('drBest', best) : '';
 }
 document.querySelectorAll('#drClef, #drRange').forEach(s => s.addEventListener('click', renderDrillBest));
 
 // ---------- theory ----------
-let LESSONS = null;
-const lessons = async () => (LESSONS ||= await import('./lessons.js').then(m => m.LESSONS).catch(() => []));
+let LESSONS_MOD = null, curLesson = null;
+const lessons = async () => (LESSONS_MOD ||= await import('./lessons.js').catch(() => null))?.getLessons(lang) || [];
 async function renderLessonList() {
+  curLesson = null;
   const ls = await lessons();
-  $('#lessons').innerHTML = ls.length ? ls.map((l, i) => `<a class="card lesson-card" href="#lesson-${esc(l.id)}"><span class="num">${i + 1}</span><span class="ttl">${esc(l.title)}</span><span class="en" style="direction:rtl;text-align:start">${esc(l.summary || '')}</span></a>`).join('')
-    : '<p class="foot">השיעורים עוד לא זמינים.</p>';
+  $('#lessons').innerHTML = ls.length ? ls.map((l, i) => `<a class="card lesson-card" href="#lesson-${esc(l.id)}"><span class="num">${i + 1}</span><span class="ttl">${esc(l.title)}</span><span class="sub">${esc(l.summary || '')}</span></a>`).join('')
+    : `<p class="foot">${esc(t('lessonsUnavailable'))}</p>`;
 }
 async function openLesson(id) {
   const ls = await lessons(), i = ls.findIndex(l => l.id === id), l = ls[i]; if (!l) return renderLessonList();
+  curLesson = id;
   $('#lessonList').hidden = true; const el = $('#lesson'); el.hidden = false;
   // lesson HTML is our own bundled content (lessons.js), limited to p/b/em/ul/ol/li/br
-  el.innerHTML = `<a class="btn" href="#theory" style="align-self:flex-start">${icon('back')}<span>כל השיעורים</span></a>
+  el.innerHTML = `<a class="btn" href="#theory" style="align-self:flex-start">${icon('back')}<span>${esc(t('allLessons'))}</span></a>
     <h2>${esc(l.title)}</h2>
     ${l.sections.map((s, si) => `<section><h3>${esc(s.heading)}</h3>${s.html}
-      ${s.example ? `<div class="ex"><div class="paper" data-ex="${si}"><span class="muted">טוען…</span></div><div class="bar2"><button class="btn" data-play="${si}">${icon('play', 'השמע')}</button><span>${esc(s.example.caption || '')}</span></div></div>` : ''}</section>`).join('')}
-    ${l.quiz?.length ? `<section class="quiz"><h3>בדוק את עצמך</h3>${l.quiz.map((q, qi) => `<div class="q" data-q="${qi}"><b>${esc(q.q)}</b><div class="opts2">${q.options.map((o, oi) => `<button class="btn" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="why" hidden>${esc(q.explain || '')}</div></div>`).join('')}</section>` : ''}
+      ${s.example ? `<div class="ex"><div class="paper" data-ex="${si}"><span class="muted">${esc(t('loadingShort'))}</span></div><div class="bar2"><button class="btn" data-play="${si}">${icon('play', t('play'))}</button><span>${esc(s.example.caption || '')}</span></div></div>` : ''}</section>`).join('')}
+    ${l.quiz?.length ? `<section class="quiz"><h3>${esc(t('checkYourself'))}</h3>${l.quiz.map((q, qi) => `<div class="q" data-q="${qi}"><b>${esc(q.q)}</b><div class="opts2">${q.options.map((o, oi) => `<button class="btn" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="why" hidden>${esc(q.explain || '')}</div></div>`).join('')}</section>` : ''}
     <div class="lessnav">${ls[i - 1] ? `<a class="btn" href="#lesson-${esc(ls[i - 1].id)}">${icon('back')}<span>${esc(ls[i - 1].title)}</span></a>` : '<span></span>'}
       ${ls[i + 1] ? `<a class="btn primary" href="#lesson-${esc(ls[i + 1].id)}"><span>${esc(ls[i + 1].title)}</span></a>` : ''}</div>`;
   scrollTo(0, 0);

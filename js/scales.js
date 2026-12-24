@@ -6,13 +6,15 @@ const LETTER_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 export const HEB = { C: 'דו', D: 'רה', E: 'מי', F: 'פה', G: 'סול', A: 'לה', B: 'סי' };
 const ACC_HEB = { '-2': ' דאבל במול', '-1': ' במול', 0: '', 1: ' דיאז', 2: ' דאבל דיאז' };
 export const spellHe = (letter, alter) => HEB[letter] + ACC_HEB[alter];
+const ACC_EN = { '-2': '𝄫', '-1': '♭', 0: '', 1: '♯', 2: '𝄪' };
+export const spellEn = (letter, alter) => letter + ACC_EN[alter];
 
 export const TYPES = {
-  major: { he: "מז'ור", steps: [2, 2, 1, 2, 2, 2, 1] },
-  natural: { he: 'מינור טבעי', steps: [2, 1, 2, 2, 1, 2, 2] },
-  harmonic: { he: 'מינור הרמוני', steps: [2, 1, 2, 2, 1, 3, 1] },
-  melodic: { he: 'מינור מלודי', steps: [2, 1, 2, 2, 2, 2, 1] }, // ascending; descends as natural minor
-  chromatic: { he: 'כרומטי', steps: null },
+  major: { he: "מז'ור", en: 'Major', steps: [2, 2, 1, 2, 2, 2, 1] },
+  natural: { he: 'מינור טבעי', en: 'Natural minor', steps: [2, 1, 2, 2, 1, 2, 2] },
+  harmonic: { he: 'מינור הרמוני', en: 'Harmonic minor', steps: [2, 1, 2, 2, 1, 3, 1] },
+  melodic: { he: 'מינור מלודי', en: 'Melodic minor', steps: [2, 1, 2, 2, 2, 2, 1] }, // ascending; descends as natural minor
+  chromatic: { he: 'כרומטי', en: 'Chromatic', steps: null },
 };
 
 // Standard one-octave fingerings, ascending, tonic to tonic (ABRSM). [right hand, left hand]
@@ -35,6 +37,7 @@ export const MINOR_KEYS = ['A', 'E', 'B', 'F#', 'C#', 'D', 'G', 'C', 'F'];
 export const keysFor = type => (type === 'major' ? MAJOR_KEYS : type === 'chromatic' ? ['C'] : MINOR_KEYS);
 const parse = k => ({ letter: k[0], alter: k[1] === '#' ? 1 : k[1] === 'b' ? -1 : 0 });
 export const keyHe = k => { const { letter, alter } = parse(k); return spellHe(letter, alter); };
+export const keyEn = k => { const { letter, alter } = parse(k); return spellEn(letter, alter); };
 
 // alterations the key signature puts on each letter
 function signature(fifths) {
@@ -135,10 +138,13 @@ export function scalePiece(key, type, hands, octaves) {
   [rh, lh].forEach(a => { if (a.length) a[a.length - 1] = { ...a[a.length - 1], dur: 4 - ((a.length - 1) % 4) }; }); // let the last note ring to the bar's end
   const name = type === 'chromatic' ? 'סולם כרומטי' : `${keyHe(key)} ${TYPES[type].he}`;
   const handsHe = { R: 'יד ימין', L: 'יד שמאל', both: 'שתי ידיים' }[hands];
+  const handsEn = { R: 'Right hand', L: 'Left hand', both: 'Both hands' }[hands];
+  const titleEn = type === 'chromatic' ? 'Chromatic scale' : `${keyEn(key)} ${type === 'major' ? 'major' : type + ' minor'} scale`;
   return {
-    id: `scale-${type}-${key}-${hands}-${octaves}`, titleHe: `סולם ${name}`, title: `${key} ${type === 'major' ? 'major' : type === 'chromatic' ? 'chromatic' : type + ' minor'} scale`,
-    composerHe: `${handsHe} · ${octaves === 1 ? 'אוקטבה אחת' : `${octaves} אוקטבות`}`, format: 'musicxml', scale: true,
-    data: toMusicXML({ title: name, fifths, rh, lh }),
+    id: `scale-${type}-${key}-${hands}-${octaves}`, titleHe: `סולם ${name}`, title: titleEn,
+    composerHe: `${handsHe} · ${octaves === 1 ? 'אוקטבה אחת' : `${octaves} אוקטבות`}`,
+    composer: `${handsEn} · ${octaves === 1 ? '1 octave' : `${octaves} octaves`}`, format: 'musicxml', scale: true,
+    data: toMusicXML({ title: titleEn, fifths, rh, lh }),
   };
 }
 
@@ -163,10 +169,12 @@ export function drillPiece({ clef = 'bass', range = 'staff', accidentals = false
   }
   const clean = arr => (arr.some(n => !n.rest) ? arr : []);
   const title = { treble: 'מפתח סול', bass: 'מפתח פה', both: 'שני המפתחות' }[clef];
+  const titleEn = { treble: 'Treble clef', bass: 'Bass clef', both: 'Both clefs' }[clef];
   return {
-    id: `drill-${clef}-${range}-${accidentals ? 'acc' : 'nat'}`, titleHe: `אימון קריאה · ${title}`, title: 'Note reading drill',
-    composerHe: `${count} תווים${accidentals ? ' · עם סימני היתק' : ''}`, format: 'musicxml', drill: true,
-    data: toMusicXMLWithRests(title, clean(rh), clean(lh)),
+    id: `drill-${clef}-${range}-${accidentals ? 'acc' : 'nat'}`, titleHe: `אימון קריאה · ${title}`, title: `Note reading · ${titleEn}`,
+    composerHe: `${count} תווים${accidentals ? ' · עם סימני היתק' : ''}`,
+    composer: `${count} notes${accidentals ? ' · with accidentals' : ''}`, format: 'musicxml', drill: true,
+    data: toMusicXMLWithRests(titleEn, clean(rh), clean(lh)),
   };
 }
 // like toMusicXML, but notes marked {rest:true} become quarter rests (drills keep both staves in step)

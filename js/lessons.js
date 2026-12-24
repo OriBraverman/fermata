@@ -485,3 +485,490 @@ export const LESSONS = [
     ]
   }
 ];
+
+export const LESSONS_EN = [
+  // ---------------------------------------------------------------- 1
+  {
+    id: 'staff-clefs',
+    title: `The Staff and the Two Clefs`,
+    summary: `What a staff is, why piano music uses two of them, and where middle C sits.`,
+    sections: [
+      {
+        heading: `The Staff`,
+        html: `<p>The staff consists of five horizontal lines and four spaces between them. You count them <b>from bottom to top</b>: the bottom line is the first line, and the top line is the fifth.</p><p>Each line and each space is one step. Moving from a line to the space right above it goes up one note name: C, D, E, and so on. The higher a note sits on the staff, the higher it sounds.</p><p>These steps correspond to the white keys. Black keys are written in the same positions with an accidental (a sharp or a flat), which we cover in Lesson 4.</p><p>A note that is too high or too low for the staff gets <b>ledger lines</b>: short extra lines that extend the staff for just that note.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C\nC D E F | G A B c |]\n',
+          caption: `A C major scale in the treble clef. The first C sits on a ledger line, and from there every note alternates between line and space.`,
+          keys: [60, 62, 64, 65, 67, 69, 71, 72]
+        }
+      },
+      {
+        heading: `The Treble Clef`,
+        html: `<p>A staff by itself doesn't tell you which pitch belongs on which line. That's decided by the <b>clef</b> at the start of the line.</p><p>The <b>treble clef</b> (G clef) curls around the second line from the bottom, marking it as <b>G4</b>, the G above middle C. Every other note follows from there:</p><ul><li>On the lines, from bottom to top: E, G, B, D, F (E4 G4 B4 D5 F5).</li><li>In the spaces, from bottom to top: F, A, C, E (F4 A4 C5 E5).</li></ul><p>You may already know this one. We'll use it as a reference point when we get to the bass clef.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C\nE G B d | f4 |]\n',
+          caption: `The five lines of the treble clef, from bottom to top: E, G, B, D, F.`,
+          keys: [64, 67, 71, 74, 77]
+        }
+      },
+      {
+        heading: `The Bass Clef, and Why We Need Two`,
+        html: `<p>A piano has 88 keys, from the lowest A (A0) to the highest C (C8). A single staff covers nine positions (five lines and four spaces), plus one just above and one just below. Everything else needs ledger lines, and past three or four ledger lines reading gets tough.</p><p>That's why piano music uses a second staff with a different clef. The <b>bass clef</b> (F clef) places two dots around the fourth line from the bottom, marking it as <b>F3</b>, the F below middle C.</p><p>The bass clef covers the lower range, usually played by the left hand. The next lesson is devoted entirely to reading it.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\nF, G, A, G, | F,4 |]\n',
+          caption: `In the bass clef: F (F3) on the fourth line, G in the space above it, and A on the top line.`,
+          keys: [53, 55, 57, 55, 53]
+        }
+      },
+      {
+        heading: `The Grand Staff and Middle C`,
+        html: `<p>In piano music, two staves are joined by a curly brace and a vertical bar line on the left. This is the <b>grand staff</b>. Usually the top staff is in treble clef and the bottom staff is in bass clef, though that's not a rule: when the left hand moves high, the bottom staff can switch to treble clef, and vice versa.</p><p>Usually the right hand plays the top staff and the left hand plays the bottom staff. Again, that's just the default.</p><p>Between the two staves sits <b>middle C (C4)</b>, the C closest to the center of the keyboard. It's written on <b>one ledger line</b>: below the top staff, or above the bottom staff. It is the exact same key in both cases.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C\nC2 B,2 | C2 D2 | C4 |]\n',
+          caption: `In the treble clef: middle C on a ledger line below the staff, B (B3) hanging under it, and D (D4) sitting above it.`,
+          keys: [60, 59, 60, 62, 60]
+        }
+      },
+      {
+        heading: `Same Pitch, Two Places`,
+        html: `<p>The notes near middle C can be written on either staff:</p><ul><li><b>B (B3)</b>: in the treble clef it hangs below middle C's ledger line. In the bass clef it sits in the space right above the top line, with no ledger line.</li><li><b>D (D4)</b>: in the treble clef it sits just under the bottom line. In the bass clef it sits right above middle C's ledger line.</li></ul><p>The choice depends on readability and which hand plays the note. Before naming any note, check <b>which clef</b> it's in—especially after a clef change mid-line.</p><p>The number after a note name (C4, F3) is its octave number. Each octave starts on C, so the B just below middle C is B3, not B4.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\nC2 B,2 | C2 D2 | C4 |]\n',
+          caption: `The exact same notes, now in the bass clef: middle C on a ledger line above the staff.`,
+          keys: [60, 59, 60, 62, 60]
+        }
+      }
+    ],
+    quiz: [
+      { q: `Which line does the treble clef mark as G (G4)?`, options: [`The first (bottom) line`, `The second line from the bottom`, `The middle line`], answer: 1, explain: `The curl of the clef wraps around the second line from the bottom.` },
+      { q: `Where is middle C (C4) written?`, options: [`On the middle line of the treble clef`, `On a ledger line between the two staves`, `In the bottom space of the bass clef`], answer: 1, explain: `One ledger line below the treble clef, or one ledger line above the bass clef. Same key.` },
+      { q: `Why is piano music written on two staves?`, options: [`To separate melody from accompaniment`, `Because the piano's range is too wide for one staff`, `Because each hand requires its own clef`], answer: 1, explain: `One staff would need dozens of ledger lines. Two staves cover most of the range comfortably.` },
+      { q: `How many spaces are inside a staff?`, options: [`Four`, `Five`, `Six`], answer: 0, explain: `Five lines create four spaces between them.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 2
+  {
+    id: 'bass-clef',
+    title: `Reading the Bass Clef`,
+    summary: `Lines, spaces, landmarks, and ledger lines in the bass clef—and how to stop reading it like the treble clef.`,
+    sections: [
+      {
+        heading: `What the Bass Clef Marks`,
+        html: `<p>The bass clef starts with a small dot on the fourth line (second from the top), and its two dots sit <b>above and below that same line</b>. The line between the dots is <b>F (F3)</b>: the first F below middle C.</p><p>That's the anchor of the whole clef. Once you know where F is, every other note is just a few steps away from it.</p><p>The treble clef works the exact same way: its curl marks G on the second line. Each clef is named after the note it marks (G clef, F clef).</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\nF, G, F, E, | F,4 |]\n',
+          caption: `F (F3) on the line between the two dots. G (G3) in the space above it, E (E3) in the space below it.`,
+          keys: [53, 55, 53, 52, 53]
+        }
+      },
+      {
+        heading: `Notes on the Lines`,
+        html: `<p>From bottom to top: <b>G, B, D, F, A</b> (G2 B2 D3 F3 A3). Each line to the next is a third: you skip one letter name.</p><p>A classic mnemonic (just as a memory aid): <b>"Good Boys Do Fine Always"</b> (or "Great Big Dogs Fight Animals").</p><p>Pay special attention to the middle line: in the bass clef it's <b>D (D3)</b>, while in the treble clef it's B. That's one of the spots where habit trips people up most.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\nG,, B,, D, F, | A,4 |]\n',
+          caption: `The five lines of the bass clef, from bottom to top: G, B, D, F, A.`,
+          keys: [43, 47, 50, 53, 57]
+        }
+      },
+      {
+        heading: `Notes in the Spaces`,
+        html: `<p>The four spaces, from bottom to top: <b>A, C, E, G</b> (A2 C3 E3 G3). Again, each space to the next is a third.</p><p>Classic mnemonic: <b>"All Cows Eat Grass"</b>.</p><p>Two spaces especially worth memorizing: <b>C (C3)</b> in the second space, one octave below middle C, and <b>G (G3)</b> in the top space, the G just below middle C.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\nA,, C, E, G, | E, C, A,,2 |]\n',
+          caption: `The four spaces up and back down: A, C, E, G.`,
+          keys: [45, 48, 52, 55, 52, 48, 45]
+        }
+      },
+      {
+        heading: `Landmarks and Interval Reading`,
+        html: `<p>Instead of memorizing every note in isolation, keep three <b>landmarks</b> in mind and read other notes by their distance from them:</p><ul><li><b>C2</b>: on the second ledger line below the staff.</li><li><b>F3</b>: on the fourth line, between the clef's dots.</li><li><b>Middle C (C4)</b>: on the first ledger line above the staff.</li></ul><p>From there, read by intervals. From a line to the adjacent space is one letter up or down (a second). From a line to the next line, or a space to the next space, is a <b>third</b>: skip one letter.</p><p>For example: the space above the F line is G. The line below the F line is D (a third down). Two lines below F is B (a fifth down).</p><p>Another way to picture it: add middle C's ledger line between the two staves and you get one continuous 11-line staff. Going up from middle C, the treble lines are E, G, B, D, F. Going down from middle C, the bass lines are A, F, D, B, G. The two staves mirror each other around middle C.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\nC,, E,, G,, B,, | D, F, A, C |]\n',
+          caption: `A chain of thirds from line to line: from C2 (two ledger lines below), through F3 on the fourth line, up to middle C (one ledger line above).`,
+          keys: [36, 40, 43, 47, 50, 53, 57, 60]
+        }
+      },
+      {
+        heading: `Ledger Lines Above and Below`,
+        html: `<p><b>Above the staff:</b> the top line is A (A3). In the space right above it, with no ledger line, sits <b>B (B3)</b>. On the first ledger line is <b>middle C (C4)</b>, above it D (D4), and on the second ledger line E (E4).</p><p><b>Below the staff:</b> the bottom line is G (G2). In the space right below it, with no ledger line, sits <b>F (F2)</b>. On the first ledger line is <b>E (E2)</b>, below it D (D2), and on the second ledger line <b>C (C2)</b>.</p><p>The fastest way to read ledger lines: count them and anchor to a landmark. One ledger line above the bass clef is always middle C. Two ledger lines below it are always C2. From one ledger line to the next is a third, just like inside the staff.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\nC,, D,, E,, F,, | A, B, C D |]\n',
+          caption: `Below the staff: C, D, E, F (C2 to F2). Above the staff: A, B, C, D (A3 to D4).`,
+          keys: [36, 38, 40, 41, 57, 59, 60, 62]
+        }
+      },
+      {
+        heading: `Common Mix-Ups with the Treble Clef`,
+        html: `<p>Readers who are comfortable in the treble clef often apply its mapping to the bass clef by habit. The resulting mistake is completely consistent, so it helps to see it clearly. Comparing the same spot on both staves:</p><ul><li>Bottom line: E in treble, <b>G</b> in bass.</li><li>Middle line: B in treble, <b>D</b> in bass.</li><li>Bottom space: F in treble, <b>A</b> in bass.</li></ul><p>Everywhere on the staff, the bass clef note is <b>two letters higher</b> than the treble clef note in the same position: E becomes G, B becomes D, F becomes A. So reading with treble habits gives a note two letters too low.</p><p>Looking the other way: every note name sits <b>one line (or one space) lower</b> in the bass clef than in the treble clef. G is on the second line in treble and the first line in bass. A is in the second space in treble and the first space in bass.</p><p>And of course, the pitch is much lower: the bottom line of the bass clef (G2) is nearly two octaves below the bottom line of the treble clef (E4).</p><p>Habits that help:</p><ul><li>Before playing, glance at the clef and remind yourself: "F is on the fourth line."</li><li>Don't translate from the treble clef. Read straight from the landmarks until the names become automatic.</li><li>Double-check any note you're unsure of against the nearest landmark: F3, C3 in the second space, or middle C.</li></ul>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\nD, C, A,, F, | G,,4 |]\n',
+          caption: `Treble habits would read this as B, A, F, D, E. The actual notes are D, C, A, F, G.`,
+          keys: [50, 48, 45, 53, 43]
+        }
+      }
+    ],
+    quiz: [
+      { q: `Which note sits on the line between the two dots of the bass clef?`, options: [`G (G3)`, `F (F3)`, `D (D3)`], answer: 1, explain: `The dots surround the fourth line, which is the F below middle C.` },
+      { q: `What is the note on the bottom line of the bass clef?`, options: [`E (E2)`, `G (G2)`, `A (A2)`], answer: 1, explain: `The lines from bottom to top are G, B, D, F, A. E is the treble clef answer.` },
+      { q: `What is the note on the middle line of the bass clef?`, options: [`B (B2)`, `C (C3)`, `D (D3)`], answer: 2, explain: `G, B, D: the third line is D. B is the middle line of the treble clef.` },
+      { q: `Which note sits in the second space from the bottom in the bass clef?`, options: [`C (C3)`, `A (A2)`, `E (E3)`], answer: 0, explain: `The spaces from bottom to top are A, C, E, G.` },
+      { q: `In the top space of the bass clef you'll find:`, options: [`G (G3)`, `A (A3)`, `F (F3)`], answer: 0, explain: `The space just above the F line is G, the G below middle C.` },
+      { q: `A note on the first ledger line above the bass clef is:`, options: [`B (B3)`, `Middle C (C4)`, `D (D4)`], answer: 1, explain: `B sits above the top line without a ledger line. Middle C is on the ledger line itself.` },
+      { q: `A note on the second ledger line below the bass clef is:`, options: [`C (C2)`, `E (E2)`, `D (D2)`], answer: 0, explain: `First ledger line down is E. A third below that, on the second ledger line, is C.` },
+      { q: `You read a bass clef note with treble habits and got "F". What is the note really?`, options: [`D`, `A`, `G`], answer: 1, explain: `In the bass clef the note name is two letters higher: F → G → A.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 3
+  {
+    id: 'rhythm-meter',
+    title: `Note Values, Rests, and Time Signatures`,
+    summary: `How long each note lasts, what rests look like, and what the time signature tells you.`,
+    sections: [
+      {
+        heading: `Note Values`,
+        html: `<p>A note's value determines how long it lasts. Each value is half as long as the one above it:</p><ul><li><b>Whole note</b>: hollow oval with no stem. 4 beats in 4/4 time.</li><li><b>Half note</b>: hollow oval with a stem. 2 beats.</li><li><b>Quarter note</b>: filled oval with a stem. 1 beat.</li><li><b>Eighth note</b>: a quarter note with one flag, or a single beam when grouped together. Half a beat.</li><li><b>Sixteenth note</b>: two flags or two beams. A quarter of a beat.</li></ul><p>Values are relative. In 4/4 the beat is a quarter note, but in other time signatures the beat can be an eighth note or a half note.</p>`,
+        example: {
+          abc: 'X:1\nL:1/16\nM:4/4\nK:C\nC16 | D8 D8 | E4 E4 E4 E4 | F2F2F2F2 GGGGGGGG |]\n',
+          caption: `One measure per value: a whole note, two half notes, four quarter notes, then four eighth notes and eight sixteenth notes. Every measure equals four beats.`,
+          keys: [60, 62, 62, 64, 64, 64, 64, 65, 65, 65, 65, 67, 67, 67, 67, 67, 67, 67, 67]
+        }
+      },
+      {
+        heading: `Dots and Ties`,
+        html: `<p>A <b>dot</b> after a note adds half of its value. A dotted half note: 2 + 1 = 3 beats. A dotted quarter note: 1 + ½ = 1½ beats. A dotted quarter followed by an eighth note is very common—together they fill two beats.</p><p>A <b>tie</b> connects two notes of the <b>same pitch</b>: you play it once and hold for the sum of both values. That's how you hold a sound across a bar line or write a duration that has no single symbol.</p><p>Don't confuse a tie with a <b>slur</b>, which connects notes of <b>different pitches</b> and means to play them smoothly (legato), with no gap between them. Same pitch: tie. Different pitches: slur.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C\nC6 D2 | E3 F G4 | c8 |]\n',
+          caption: `A dotted half note and a quarter note; a dotted quarter, eighth, and half note; and a whole note.`,
+          keys: [60, 62, 64, 65, 67, 72]
+        }
+      },
+      {
+        heading: `Rests`,
+        html: `<p>Every note value has a matching rest of the same length. During a rest you don't play, but the count keeps going.</p><ul><li><b>Whole rest</b>: a small rectangle <b>hanging below</b> the fourth line.</li><li><b>Half rest</b>: a small rectangle <b>sitting on</b> the middle line.</li><li><b>Quarter rest</b>: a vertical zigzag symbol.</li><li><b>Eighth rest</b> and <b>sixteenth rest</b>: a slanted stem with one or two flags.</li></ul><p>A whole rest is also used for an entire empty measure, in any time signature. You can dot a rest too, adding half of its length.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C\nC2 z2 E z G z | c4 z4 | z8 |]\n',
+          caption: `A quarter note and quarter rest, eighth notes with eighth rests; a half note and half rest; and a full measure of rest.`,
+          keys: [60, 64, 67, 72]
+        }
+      },
+      {
+        heading: `Time Signatures`,
+        html: `<p>The time signature appears at the beginning of a piece, after the clef and key signature. The top number tells you <b>how many beats</b> are in each measure. The bottom number tells you <b>which note value</b> gets one beat: 4 = quarter note, 8 = eighth note, 2 = half note.</p><ul><li><b>4/4</b>: four quarter notes per measure. Strong emphasis on 1, secondary emphasis on 3. Sometimes written as a C (common time).</li><li><b>3/4</b>: three quarter notes per measure, emphasis on 1. The meter of the waltz and minuet.</li><li><b>2/4</b>: two quarter notes per measure, emphasis on 1. A march meter.</li></ul><p>Bar lines divide the music into equal measures. A double bar line (thin then thick) marks the end.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:3/4\nK:C\nC E G | c2 G | C3 |]\n',
+          caption: `3/4 time: three beats per measure. In the final bar, a dotted half note fills the whole measure.`,
+          keys: [60, 64, 67, 72, 67, 60]
+        }
+      },
+      {
+        heading: `6/8 Time and Counting Aloud`,
+        html: `<p>In <b>6/8</b> time there are six eighth notes per measure, yet you don't feel six equal beats. The eighth notes group into two sets of three, giving <b>two longer beats</b>: each beat is a dotted quarter note. This is called <b>compound meter</b>.</p><p>3/4 also contains six eighth notes per measure, but grouped into three beats of two. In 6/8 there are two beats of three. You can see it in the beaming: in 6/8 the eighth notes are beamed in threes.</p><p><b>Counting aloud</b> is your best tool for steady rhythm:</p><ul><li>Quarter notes: "1, 2, 3, 4".</li><li>Eighth notes: "1-and, 2-and", with "and" right in the middle of the beat.</li><li>Sixteenth notes: four even syllables per beat, like "1-e-and-a".</li><li>6/8 time: "1-2-3, 4-5-6", with emphasis on 1 and 4.</li></ul><p>Count slowly, and speed up only once the counting and playing flow together without pausing.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:6/8\nK:C\nCDE FGA | G3 E3 | C6 |]\n',
+          caption: `6/8 time: eighth notes beamed in threes, two beats per measure. A dotted quarter note fills a whole beat.`,
+          keys: [60, 62, 64, 65, 67, 69, 67, 64, 60]
+        }
+      }
+    ],
+    quiz: [
+      { q: `How many beats does a dotted half note last in 4/4 time?`, options: [`2`, `3`, `4`], answer: 1, explain: `A half note is 2 beats, and the dot adds half of that: 2 + 1 = 3.` },
+      { q: `What's the difference between a tie and a slur?`, options: [`A tie connects two notes of the same pitch, played once`, `A tie connects notes of different pitches`, `There is no difference`], answer: 0, explain: `A tie extends a single sound. A slur connects different notes smoothly.` },
+      { q: `How do you tell a whole rest from a half rest?`, options: [`The whole rest hangs below the line; the half rest sits on top`, `The whole rest is thicker`, `The half rest is a zigzag`], answer: 0, explain: `The whole rest hangs under the fourth line; the half rest sits on the middle line.` },
+      { q: `How many main beats do you feel in a measure of 6/8?`, options: [`Six`, `Three`, `Two`], answer: 2, explain: `Two groups of three eighth notes; each group is one dotted-quarter beat.` },
+      { q: `What does the bottom number in a time signature mean?`, options: [`How many measures are in the piece`, `Which note value gets one beat`, `How many beats are in a measure`], answer: 1, explain: `4 means the quarter note gets the beat, 8 the eighth note, 2 the half note.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 4
+  {
+    id: 'accidentals-keys',
+    title: `Accidentals and Key Signatures`,
+    summary: `Sharps, flats, and naturals, how long they last, and how to read a key from its key signature.`,
+    sections: [
+      {
+        heading: `Sharps, Flats, and Naturals`,
+        html: `<p>A <b>sharp (♯)</b> raises a note by a half step, to the very next key on the right. A <b>flat (♭)</b> lowers it by a half step, to the very next key on the left. A <b>natural (♮)</b> cancels a sharp or flat, returning the note to its regular white key.</p><p>The nearest key isn't always black. There's no black key between E and F or between B and C, so E♯ is the white key F, and C♭ is the white key B.</p><p>Every black key has two names: F♯ and G♭ are the same key. Pairs like these are called <b>enharmonic</b>. Which spelling appears depends on the key and harmony.</p><p>The accidental is written <b>before</b> the note, on the same line or space.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C\nF ^F =F2 | B _B =B2 |]\n',
+          caption: `F, F sharp, and back to F natural. Then B, B flat, and back to B natural.`,
+          keys: [65, 66, 65, 71, 70, 71]
+        }
+      },
+      {
+        heading: `Lasting Until the Bar Line`,
+        html: `<p>An accidental inside a measure applies to <b>every note on that same line or space</b> until the end of the measure. The bar line cancels it.</p><ul><li>An F♯ near the start of a measure makes the next F in that same measure sharp too, even without another symbol.</li><li>It applies only to that exact line or space. An F in a different octave in the same measure isn't affected (printed scores often add a courtesy accidental just to remove any doubt).</li><li>If a note with an accidental is tied across the bar line into the next measure, the held sound keeps the accidental.</li></ul><p>In the following measure, editors sometimes write a <b>courtesy (cautionary) accidental</b>—a natural, often in parentheses—as a reminder that the sharp is no longer active. It's optional, just there to help the reader.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C\n^F G A G | F4 |]\n',
+          caption: `The sharp applies only to the first measure. In the second measure F goes back to natural with no symbol needed.`,
+          keys: [66, 67, 69, 67, 65]
+        }
+      },
+      {
+        heading: `The Key Signature`,
+        html: `<p>When a key uses the same sharps or flats throughout a piece, they're written once at the start of every line, right after the clef. That's the <b>key signature</b>. It applies to <b>all octaves</b> and the entire piece, until a new key signature appears.</p><p>Sharps always appear in the same order: <b>F, C, G, D, A, E, B</b>. Two sharps are always F and C; three are F, C, and G, and so on.</p><p>Flats appear in the exact reverse order: <b>B, E, A, D, G, C, F</b>.</p><p>When there's a key signature, a natural sign cancels it for that note only until the end of the measure.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:D\nD E F G | A B c d |]\n',
+          caption: `D major scale: two sharps in the key signature, F and C. Every F and C here is played sharp, with no symbol next to the note.`,
+          keys: [62, 64, 66, 67, 69, 71, 73, 74]
+        }
+      },
+      {
+        heading: `Finding the Key from the Key Signature`,
+        html: `<ul><li><b>No sharps or flats</b>: C major (or A minor).</li><li><b>Sharps</b>: go up a half step from the last sharp to get the major key. One sharp (F♯): G major. Three sharps (last one G♯): A major.</li><li><b>Flats</b>: the <b>second-to-last</b> flat is the major key. Three flats (B♭, E♭, A♭): E♭ major. One flat is the case you just memorize: F major.</li></ul><p>By sharp count: G (1), D (2), A (3), E (4), B (5), F♯ (6), C♯ (7). By flat count: F (1), B♭ (2), E♭ (3), A♭ (4), D♭ (5), G♭ (6), C♭ (7).</p><p>Every key signature also serves one minor key—the <b>relative minor</b>—whose tonic is three half steps below the major. To tell them apart, look at the final bass note and any repeated accidentals (minor keys often raise the seventh degree). More on that in Lesson 6.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:Bb clef=bass\nB,, C, D, E, | F, G, A, B, |]\n',
+          caption: `B♭ major in the bass clef: two flats, B and E. The second-to-last flat is B♭, which names the key.`,
+          keys: [46, 48, 50, 51, 53, 55, 57, 58]
+        }
+      }
+    ],
+    quiz: [
+      { q: `An accidental inside a measure applies to:`, options: [`Only the note right next to it`, `Every note on that same line or space until the bar line`, `The entire piece`], answer: 1, explain: `The bar line cancels it. Only the key signature applies to the whole piece.` },
+      { q: `What is the third sharp in the order of sharps?`, options: [`G`, `D`, `C`], answer: 0, explain: `Order of sharps: F, C, G, D, A, E, B.` },
+      { q: `A key signature has four sharps. What is the major key?`, options: [`E major`, `A major`, `B major`], answer: 0, explain: `The fourth sharp is D♯, and a half step above it is E.` },
+      { q: `A key signature has two flats. What is the major key?`, options: [`F major`, `B♭ major`, `E♭ major`], answer: 1, explain: `The flats are B and E. The second-to-last is B♭.` },
+      { q: `On the piano, E♯ is:`, options: [`A black key between E and F`, `The white key F`, `The black key between D and E`], answer: 1, explain: `There is no black key between E and F, so a half step up from E is F.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 5
+  {
+    id: 'intervals',
+    title: `Intervals`,
+    summary: `Half steps and whole steps, interval names, how to measure them, and how they look on the staff.`,
+    sections: [
+      {
+        heading: `Half Steps and Whole Steps`,
+        html: `<p>A <b>half step</b> (semitone) is the distance between two immediately adjacent keys, with no key in between—white or black. C and C♯ are a half step apart, and so are E–F and B–C: two white keys with no black key between them.</p><p>A <b>whole step</b> (whole tone) equals two half steps: there's exactly one key in the middle. C–D, F–G, and E–F♯ are whole steps.</p><p>This is the ruler for all of music theory. Intervals, scales, and chords are all measured in half steps.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C\nC ^C D2 | E F B c |]\n',
+          caption: `C, C♯, D: two half steps making a whole step. Then E–F and B–C: half steps between white keys.`,
+          keys: [60, 61, 62, 64, 65, 71, 72]
+        }
+      },
+      {
+        heading: `Interval Number: Count Letter Names`,
+        html: `<p>An <b>interval</b> is the distance between two pitches. Its number depends on how many <b>letter names</b> it spans, counting both ends:</p><ul><li>C–D: 2 letters, a <b>second</b>.</li><li>C–E: 3, a <b>third</b>.</li><li>C–F: 4, a <b>fourth</b>.</li><li>C–G: 5, a <b>fifth</b>.</li><li>C–A: 6, a <b>sixth</b>.</li><li>C–B: 7, a <b>seventh</b>.</li><li>C–C: 8, an <b>octave</b>.</li></ul><p>Two notes of the exact same pitch are a <b>unison</b>. Accidentals don't change the number: C–E and C–E♭ are both thirds. They change the interval's <b>quality</b>.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C\n[CD] [CE] [CF] [CG] | [CA] [CB] [Cc]2 |]\n',
+          caption: `Every interval from middle C, from a second up to an octave, played together.`,
+          keys: [[60, 62], [60, 64], [60, 65], [60, 67], [60, 69], [60, 71], [60, 72]]
+        }
+      },
+      {
+        heading: `Interval Quality: Count Half Steps`,
+        html: `<p>Two thirds can be different sizes: C–E is 4 half steps, while D–F is only 3. So every interval also has a quality:</p><ul><li>Minor second: 1. Major second: 2.</li><li>Minor third: 3. Major third: 4.</li><li>Perfect fourth: 5.</li><li><b>Tritone</b>: 6. Three whole steps, hence the name. Also called an augmented fourth (F–B) or diminished fifth (B–F), depending on spelling.</li><li>Perfect fifth: 7.</li><li>Minor sixth: 8. Major sixth: 9.</li><li>Minor seventh: 10. Major seventh: 11.</li><li>Octave: 12.</li></ul><p>Fourths, fifths, and octaves aren't major or minor; their normal size is called <b>perfect</b>. The workflow: count letter names first to get the number, then count half steps to get the quality.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C\n[CE] [C_E] | [FB] [Gd] |]\n',
+          caption: `A major third (C–E, 4 half steps), minor third (C–E♭, 3), tritone (F–B, 6), and perfect fifth (G–D, 7).`,
+          keys: [[60, 64], [60, 63], [65, 71], [67, 74]]
+        }
+      },
+      {
+        heading: `How Intervals Look on the Staff`,
+        html: `<ul><li><b>Odd intervals</b> (3rd, 5th, 7th): both notes match—<b>line to line</b> or <b>space to space</b>. Third: next line. Fifth: skip one line. Seventh: skip two.</li><li><b>Even intervals</b> (2nd, 4th, 6th, octave): one note on a line and the other in a space. Second: right next to each other. Octave: line and space, far apart.</li></ul><p>When reading, your eye spots the shape before your brain calculates note names. Once you know the first note, the shape tells you the second. Accidentals change the quality, not the shape.</p><p>When two notes a second apart are played together, the noteheads sit side by side because there isn't room to stack them directly.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\n[G,,A,,] [G,,B,,] [G,,C,] [G,,D,] | [G,,E,] [G,,F,] [G,,G,]2 |]\n',
+          caption: `From G (G2) on the bottom line: 2nd, 3rd, 4th, 5th, 6th, 7th, and octave. The shapes alternate: line-space, line-line.`,
+          keys: [[43, 45], [43, 47], [43, 48], [43, 50], [43, 52], [43, 53], [43, 55]]
+        }
+      }
+    ],
+    quiz: [
+      { q: `How many half steps are in a major third?`, options: [`3`, `4`, `5`], answer: 1, explain: `Minor third is 3, major third is 4—for example, C–E.` },
+      { q: `What is the interval from D up to A?`, options: [`Fourth`, `Fifth`, `Sixth`], answer: 1, explain: `D, E, F, G, A: five letter names. 7 half steps, so it's a perfect fifth.` },
+      { q: `Two notes are both on lines, with one line between them. What interval is that?`, options: [`Third`, `Fourth`, `Fifth`], answer: 2, explain: `Next line is a third; skipping one line is a fifth.` },
+      { q: `How many half steps are in a tritone?`, options: [`5`, `6`, `7`], answer: 1, explain: `Three whole steps, which equals six half steps.` },
+      { q: `E–F is a:`, options: [`Minor second`, `Major second`, `Minor third`], answer: 0, explain: `Two adjacent letter names, with only one half step between them.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 6
+  {
+    id: 'scales',
+    title: `Major and Minor Scales`,
+    summary: `The major pattern, the three forms of minor, relative keys, and the circle of fifths.`,
+    sections: [
+      {
+        heading: `The Major Scale Pattern`,
+        html: `<p>A <b>scale</b> is a sequence of seven notes—one of each letter name—from the tonic up to the tonic an octave higher. What defines the scale's sound is the pattern of whole steps (W) and half steps (H) between them.</p><p><b>Major scale</b>: <b>W–W–H–W–W–W–H</b>. The half steps fall between degrees 3–4 and 7–8.</p><p>C major uses only white keys because the natural half steps, E–F and B–C, fall right in those spots.</p><p>Scale degrees are numbered 1 through 7, and key degrees have names: 1 is the <b>tonic</b>, 4 the <b>subdominant</b>, 5 the <b>dominant</b>, and 7 the <b>leading tone</b> (a half step below the tonic, pulling toward it).</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C\nC D E F | G A B c |]\n',
+          caption: `C major. The half steps are E–F (degrees 3–4) and B–C (degrees 7–8).`,
+          keys: [60, 62, 64, 65, 67, 69, 71, 72]
+        }
+      },
+      {
+        heading: `Building Major from Any Note`,
+        html: `<p>To build a major scale from any starting note, write one letter name per degree and adjust with accidentals until the pattern W–W–H–W–W–W–H holds.</p><p><b>G major</b>: G, A, B, C, D, E, then F. Between E and F there's only a half step, and the pattern needs a whole step—so F rises to F♯. That's the single sharp in G major's key signature.</p><p><b>F major</b>: F, G, A, then B. Between A and B there's a whole step, and the pattern needs a half step—so B lowers to B♭.</p><p>Rule: in every scale, each letter name appears exactly once. That's why G major uses F♯ and not G♭, even though they're the same key.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:G clef=bass\nG,, A,, B,, C, | D, E, F, G, |]\n',
+          caption: `G major in the bass clef, from G2 to G3. The sharp in the key signature makes every F into F♯.`,
+          keys: [43, 45, 47, 48, 50, 52, 54, 55]
+        }
+      },
+      {
+        heading: `Natural Minor and Harmonic Minor`,
+        html: `<p><b>Natural minor</b>: <b>W–H–W–W–H–W–W</b>. A natural minor uses only white keys, from A to A.</p><p>Natural minor has a whole step between degree 7 and the tonic, so it lacks a leading tone. <b>Harmonic minor</b> raises degree 7 by a half step: in A minor, G becomes G♯. That creates a leading tone and turns the V chord into a major triad (E–G♯–B).</p><p>The hallmark of harmonic minor: between degrees 6 and 7 there's an interval of <b>three half steps</b> (F–G♯), giving it a distinctive, expressive color.</p><p>The raised seventh doesn't go into the key signature. It's written as an accidental each time, which makes it a strong clue that a piece is in a minor key.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:Am clef=bass\nA,, B,, C, D, | E, F, ^G, A, |]\n',
+          caption: `A harmonic minor in the bass clef: G is raised to G♯, creating the wide step F–G♯.`,
+          keys: [45, 47, 48, 50, 52, 53, 56, 57]
+        }
+      },
+      {
+        heading: `Melodic Minor`,
+        html: `<p>The wide gap of three half steps in harmonic minor is awkward to sing smoothly. <b>Melodic minor</b> smooths it out: going up, you raise both degrees 6 and 7; coming down, you return to natural minor.</p><p>In A minor: ascending has F♯ and G♯; descending uses natural G and F. Going up, the top half of the scale matches major.</p><p>In real pieces, all three forms mix freely—composers pick whichever suits the melody and harmony.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:Am\nA B c d e ^f ^g a | =g =f e d c B A2 |]\n',
+          caption: `A melodic minor: F♯ and G♯ ascending, natural G and F descending. The naturals in measure 2 are courtesy accidentals.`,
+          keys: [69, 71, 72, 74, 76, 78, 80, 81, 79, 77, 76, 74, 72, 71, 69]
+        }
+      },
+      {
+        heading: `Relative and Parallel Keys`,
+        html: `<p><b>Relative keys</b>: a major and minor key that share the <b>same key signature</b>. C major and A minor both have none; G major and E minor both have F♯. The relative minor's tonic is the 6th degree of the major scale, three half steps below the major tonic.</p><p><b>Parallel keys</b>: a major and minor key that start on the same note, like C major and C minor. They share a tonic, not a key signature: C major has no accidentals, while C minor has three flats.</p><p>To find the key signature of a minor key, go up three half steps to its relative major and borrow that key signature. E minor: three half steps up is G, so one sharp. C minor: E♭ major, three flats.</p>`
+      },
+      {
+        heading: `The Circle of Fifths`,
+        html: `<p>All keys can be arranged around a circle where each step is a perfect fifth:</p><ul><li><b>Clockwise</b> (up a fifth): each step adds a sharp: C (0), G (1), D (2), A (3), E (4), B (5), F♯ (6), C♯ (7).</li><li><b>Counter-clockwise</b> (down a fifth): each step adds a flat: F (1), B♭ (2), E♭ (3), A♭ (4), D♭ (5), G♭ (6), C♭ (7).</li><li>The relative minors sit in the exact same spots: A, E, B, F♯… on the sharp side, and D, G, C, F… on the flat side.</li></ul><p>At the bottom of the circle, both sides meet in enharmonic keys: B major (5 sharps) uses the same keys as C♭ major (7 flats), just like F♯ and G♭, or C♯ and D♭.</p><p>Two practical takeaways: the sharp added at each step is the new key's 7th degree, so the order of sharps itself goes by fifths (F, C, G, D…). And neighboring keys share six of seven notes, which is why modulating between them sounds so natural.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\nC, G, D, A, | E, B,, ^F, ^C, |]\n',
+          caption: `Tonics on the sharp side of the circle: C, G, D, A, E, B, F♯, C♯. Each step is up a fifth (or down a fourth, landing on the same letter).`,
+          keys: [48, 55, 50, 57, 52, 47, 54, 49]
+        }
+      }
+    ],
+    quiz: [
+      { q: `What is the pattern of a major scale?`, options: [`W–W–H–W–W–W–H`, `W–H–W–W–H–W–W`, `W–W–W–H–W–W–H`], answer: 0, explain: `Half steps fall between degrees 3–4 and 7–8. The second pattern is natural minor.` },
+      { q: `Which note is raised in A harmonic minor?`, options: [`F`, `G`, `D`], answer: 1, explain: `Degree 7, G, is raised to G♯ to become the leading tone.` },
+      { q: `What is the relative minor of G major?`, options: [`G minor`, `E minor`, `D minor`], answer: 1, explain: `The 6th degree of G major is E, and both share one sharp.` },
+      { q: `How many flats are in the key signature of C minor?`, options: [`One`, `Two`, `Three`], answer: 2, explain: `Its relative major is E♭ major, which has three flats.` },
+      { q: `One step clockwise around the circle of fifths from D major brings you to:`, options: [`A major, three sharps`, `G major, one sharp`, `E major, four sharps`], answer: 0, explain: `A fifth above D is A, adding one sharp (G♯).` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 7
+  {
+    id: 'chords',
+    title: `Chords`,
+    summary: `Triads and their qualities, inversions, diatonic chords, the dominant seventh, and how to recognize chords on the page.`,
+    sections: [
+      {
+        heading: `Built in Thirds`,
+        html: `<p>A <b>triad</b> is a three-note chord stacked in thirds: the <b>root</b>, the <b>third</b> (a third above the root), and the <b>fifth</b> (a fifth above the root).</p><p>On the staff, a root-position triad looks like a "snowman": three notes stacked on three consecutive lines, or in three consecutive spaces.</p><p>The chord is named after its root: C–E–G is a C chord, D–F–A is a D chord.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C\n[CEG] [DFA] | [EGB] [FAc] |]\n',
+          caption: `Triads on C, D, E, and F. Each is two stacked thirds, all on lines or all in spaces.`,
+          keys: [[60, 64, 67], [62, 65, 69], [64, 67, 71], [65, 69, 72]]
+        }
+      },
+      {
+        heading: `Four Triad Qualities`,
+        html: `<p>A triad's quality depends on the size of its two thirds:</p><ul><li><b>Major</b>: major third + minor third (4 + 3 half steps). C–E–G.</li><li><b>Minor</b>: minor third + major third (3 + 4). C–E♭–G.</li><li><b>Diminished</b>: two minor thirds (3 + 3). C–E♭–G♭. The fifth is diminished (6 half steps).</li><li><b>Augmented</b>: two major thirds (4 + 4). C–E–G♯. The fifth is augmented (8 half steps).</li></ul><p>Both major and minor have a perfect fifth (7 half steps); only the third differs. That's why C major and C minor differ by a single note: E versus E♭.</p>`,
+        example: {
+          abc: 'X:1\nL:1/1\nM:4/4\nK:C\n[CEG] | [C_EG] | [C_E_G] | [C=E^G] |]\n',
+          caption: `C major, C minor, C diminished, C augmented. The natural in the last measure is a courtesy accidental.`,
+          keys: [[60, 64, 67], [60, 63, 67], [60, 63, 66], [60, 64, 68]]
+        }
+      },
+      {
+        heading: `Inversions`,
+        html: `<p>The notes of a chord can be rearranged in any order. What decides the <b>inversion</b> is which note sits in the <b>bass</b> (lowest):</p><ul><li><b>Root position</b>: root in the bass. C–E–G.</li><li><b>First inversion</b>: third in the bass. E–G–C.</li><li><b>Second inversion</b>: fifth in the bass. G–C–E.</li></ul><p>In an inversion, the "snowman" breaks: a fourth appears between two of the notes. <b>The root is always the top note of that fourth</b>. In E–G–C, the fourth is G–C, so the root is C.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C\n[CEG] [EGc] | [Gce] [ceg] |]\n',
+          caption: `C major in root position, first inversion, second inversion, and root position an octave higher.`,
+          keys: [[60, 64, 67], [64, 67, 72], [67, 72, 76], [72, 76, 79]]
+        }
+      },
+      {
+        heading: `Diatonic Chords`,
+        html: `<p>You can build a triad on every degree of a scale using only notes from that scale. They're labeled with Roman numerals: uppercase for major, lowercase for minor, and a small circle (°) for diminished.</p><p>In every major key the pattern is identical: <b>I ii iii IV V vi vii°</b>. In C major: C, Dm, Em, F, G, Am, B°.</p><p>The three primary chords are <b>I, IV, and V</b> (tonic, subdominant, dominant). Together they contain all seven notes of the scale, so they can harmonize countless melodies. The progression I–IV–V–I is the backbone of western music.</p><p>In the left hand, pianists usually play them with inversions so the hand moves as little as possible, keeping common notes in place.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C clef=bass\n[C,E,G,] [C,F,A,] | [B,,D,G,] [C,E,G,] |]\n',
+          caption: `I–IV–V–I in C major in the left hand: C major, F major in second inversion, G major in first inversion, back to C major.`,
+          keys: [[48, 52, 55], [48, 53, 57], [47, 50, 55], [48, 52, 55]]
+        }
+      },
+      {
+        heading: `The Dominant Seventh Chord`,
+        html: `<p>Stack one more third onto a triad and you get a <b>seventh chord</b>: four notes, with the top note a seventh above the root.</p><p>The most important one is the <b>dominant seventh (V7)</b>: a major triad on the fifth degree plus a minor seventh (10 half steps above the root). In C major: <b>G–B–D–F</b>.</p><p>It creates strong tension that wants to resolve to the tonic. Inside it sits a tritone (B–F); in the classic resolution, B (the leading tone) steps up to C, and F steps down to E.</p><p>In a minor key, V7 uses the raised seventh degree. In A minor it's E–G♯–B–D—which is why G♯ shows up so often in pieces in A minor.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C clef=bass\n[G,,B,,D,F,] [C,E,G,] |]\n',
+          caption: `G7 (G–B–D–F) resolving to C major: B moves up to C, F moves down to E.`,
+          keys: [[43, 47, 50, 53], [48, 52, 55]]
+        }
+      },
+      {
+        heading: `Spotting Chords in Sheet Music`,
+        html: `<ol><li>Gather the notes from both the bass and right hand, sometimes across a few beats (a broken chord).</li><li>Rearrange them into stacked thirds. The bottom note of that stack is the root.</li><li>Check the third above the root (major or minor) and the fifth to find the quality.</li><li>Check which note is in the bass to see whether it's root position or an inversion.</li></ol><p>Shortcuts: a "snowman" is root position. A fourth inside a triad signals an inversion, and its top note is the root. In an inverted seventh chord, a second appears, and its top note is the root.</p><p>Broken chords are everywhere in the left hand—for example, <b>Alberti bass</b>: low, high, middle, high.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C clef=bass\nC,G,E,G, C,G,E,G, | B,,G,D,G, C,G,E,G, |]\n',
+          caption: `Alberti bass: a broken C major chord, then G major in first inversion (B in the bass), returning to C.`,
+          keys: [48, 55, 52, 55, 48, 55, 52, 55, 47, 55, 50, 55, 48, 55, 52, 55]
+        }
+      }
+    ],
+    quiz: [
+      { q: `What quality is the chord D–F–A?`, options: [`Major`, `Minor`, `Diminished`], answer: 1, explain: `D–F is 3 half steps, F–A is 4. Minor third then major third: minor.` },
+      { q: `The chord E–G–C is:`, options: [`C major in first inversion`, `E minor in root position`, `C major in second inversion`], answer: 0, explain: `The fourth is G–C, so the root is C. The third (E) is in the bass: first inversion.` },
+      { q: `What is the chord quality on the 7th degree of a major scale?`, options: [`Minor`, `Diminished`, `Augmented`], answer: 1, explain: `In C major: B–D–F, two minor thirds.` },
+      { q: `What are the notes of V7 in G major?`, options: [`D–F♯–A–C`, `D–F–A–C`, `G–B–D–F`], answer: 0, explain: `The fifth degree is D. A major triad (D–F♯–A) plus a minor seventh (C).` },
+      { q: `In the chord G–C–E, what is the root?`, options: [`G`, `C`, `E`], answer: 1, explain: `The fourth is G–C, and its top note is the root. That's C major in second inversion.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 8
+  {
+    id: 'sight-reading',
+    title: `Sight-Reading in Practice`,
+    summary: `Habits that speed up piano reading: intervals, reading both staves together, looking ahead, and spotting patterns.`,
+    sections: [
+      {
+        heading: `Read Intervals, Not Isolated Notes`,
+        html: `<p>Fast sight-reading doesn't rely on naming every single note. You identify the <b>first note</b>, then read <b>direction and distance</b>: up or down, step or skip, and how large.</p><p>A step (second) is the next finger over. A third skips a finger. Over time, your hand translates a shape on the staff straight into movement without stopping to say the note name.</p><p>Check note names only at anchor points: the start of a phrase, after a big leap, or whenever something sounds off.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C\nE F G E | c2 G2 | A F D B, | C4 |]\n',
+          caption: `A melody read almost entirely by intervals: steps and thirds, plus two larger leaps (a sixth up and a fourth down).`,
+          keys: [64, 65, 67, 64, 72, 67, 69, 65, 62, 59, 60]
+        }
+      },
+      {
+        heading: `Reading Both Staves Together`,
+        html: `<p>On piano both hands play at the same time, so your eyes need to read <b>vertically</b>: what lines up on each beat, from bottom to top.</p><p>Start with the bass. It sets the harmony, and it's also the easiest part to drop when focusing on the melody. When the bass moves slowly—one note per measure—read it as intervals between chord roots.</p><p>When the left-hand part is tricky, practice it alone first, then put hands together. That stops the bass clef from becoming a bottleneck.</p>`,
+        example: {
+          abc: 'X:1\nL:1/1\nM:4/4\nK:C clef=bass\nC, | F,, | G,, | C, |]\n',
+          caption: `The bass line of I–IV–V–I: C, F, G, C. Read it as down a fifth, up a second, up a fourth.`,
+          keys: [48, 41, 43, 48]
+        }
+      },
+      {
+        heading: `Looking Ahead`,
+        html: `<ul><li><b>Before you start</b>: check the clefs, key signature, time signature, repeated accidentals, clef changes, and the highest and lowest note in each hand. Thirty seconds of scanning prevents most stops.</li><li><b>While playing</b>: keep your eyes on the next beat or measure while your hands play the current one. Start half a measure ahead and gradually widen the gap.</li><li><b>Don't stop</b>: keep the pulse even when you hit a wrong note. Drop a note, never the beat.</li><li><b>Slow tempo</b>: pick a speed where you can play straight through without pausing, even if it feels overly slow.</li></ul>`
+      },
+      {
+        heading: `Shapes and Patterns`,
+        html: `<p>Music is built from repeating chunks. The more chunks you recognize, the fewer individual notes you have to read:</p><ul><li><b>Chords</b>: a "snowman" on the staff is a root-position triad, and your hand already knows the shape.</li><li><b>Scale runs</b>: a string of steps is simply a piece of the key signature's scale. Just notice where it starts and ends.</li><li><b>Broken chords</b>: E–G–C in eighth notes is the same chord and the same hand position as E–G–C played together.</li><li><b>Sequences</b>: a short motif repeats higher or lower. Read the first one, and treat the rest as shifts.</li></ul>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C\nCDEC DEFD | EFGE c4 |]\n',
+          caption: `A sequence: a four-note motif repeated three times, starting one step higher each time.`,
+          keys: [60, 62, 64, 60, 62, 64, 65, 62, 64, 65, 67, 64, 72]
+        }
+      },
+      {
+        heading: `A Daily Routine`,
+        html: `<ul><li>Five to ten minutes a day reading something new that's <b>significantly easier</b> than your repertoire level. Volume beats difficulty.</li><li>Targeted bass-clef work: say the left-hand note names aloud using landmarks before you play them.</li><li>On a new piece, read the rhythm first by itself—clap it or count it aloud.</li><li>Practice hands separately only when a passage is too hard together. The goal is reading both staves as one.</li></ul>`
+      }
+    ],
+    quiz: [
+      { q: `A note sits on the next line above the previous note. What interval is that?`, options: [`Second`, `Third`, `Fourth`], answer: 1, explain: `Line to the next line skips one letter name: a third.` },
+      { q: `You miss a note while sight-reading. What should you do?`, options: [`Stop and fix it`, `Keep the pulse and drop the note`, `Restart the line`], answer: 1, explain: `In sight-reading, rhythm comes first. Fix notes later.` },
+      { q: `Which part should you read first in a two-hand chord?`, options: [`The top right-hand note`, `The left-hand bass note`, `The middle note`], answer: 1, explain: `The bass establishes the harmony, and it's easier to build the chord upward from it.` },
+      { q: `What should you scan before sight-reading a piece?`, options: [`Only the tempo`, `Clefs, key signature, time signature, and accidentals`, `The page count`], answer: 1, explain: `A quick scan of the essentials avoids most mistakes and hesitations.` }
+    ]
+  }
+];
+
+export const getLessons = lang => (lang === 'en' ? LESSONS_EN : LESSONS);
