@@ -11,7 +11,8 @@ const { default: createModule } = await import('file:///' + req.resolve('verovio
 const { VerovioToolkit } = await import('file:///' + req.resolve('verovio/esm').replace(/\\/g, '/'));
 const tk = new VerovioToolkit(await createModule());
 const lib = new URL('../library/', import.meta.url);
-const catalog = JSON.parse(fs.readFileSync(new URL('catalog.json', lib), 'utf8'));
+const [part, of] = (process.argv[2] || '0/1').split('/').map(Number); // e.g. 0/4 … 3/4 to run in four processes
+const catalog = JSON.parse(fs.readFileSync(new URL('catalog.json', lib), 'utf8')).filter((_, i) => i % of === part);
 let bad = 0, checked = 0, slow = 0;
 for (const p of catalog) {
   assert(tk.loadData(fs.readFileSync(new URL(p.file, lib), 'utf8')), p.id + ' load');

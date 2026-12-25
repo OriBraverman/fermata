@@ -86,10 +86,10 @@ export class Detector {
     this.targets = new Set(); this.magHist = []; // the last few spectra
     this.onDb = new Float32Array(128).fill(-200); this.dipDb = new Float32Array(128).fill(-200); // level at a key's last onset, and its lowest since
   }
-  // how many of key m's first 8 partials rose more than 3 dB over the last few frames
-  partialsUp(m, mag) {
+  // how many of these partials (by default key m's first 8) rose more than 3 dB over the last few frames
+  partialsUp(m, mag, parts = (this.sal.keys[m - LOW] || []).slice(0, 8)) {
     const peak = (p, g) => { let mx = 0; for (let b = p.lo; b <= p.hi; b++) if (g[b] > mx) mx = g[b]; return mx; };
-    return (this.sal.keys[m - LOW] || []).slice(0, 8).filter(p => this.magHist.length && peak(p, mag) > 1.41 * Math.min(...this.magHist.map(g => peak(p, g)))).length;
+    return parts.filter(p => this.magHist.length && peak(p, mag) > 1.41 * Math.min(...this.magHist.map(g => peak(p, g)))).length;
   }
   // Score-informed: keys the player should strike next get a more lenient re-strike threshold,
   // because they are often already ringing as an overtone of a lower note.
@@ -160,7 +160,14 @@ export class Detector {
         // jump. Not in the first 200 ms: the accompaniment the app starts with the step jumps them too.
         const idx = this.ownIdx.get(m), own = this.partialsAt(m, idx, mag), nbOwn = Math.max(this.partialsAt(m - 1, idx, mag), this.partialsAt(m + 1, idx, mag));
         const h = this.ownHist.get(m), o = 20 * Math.log10(own + 1e-9), n = 20 * Math.log10(nbOwn + 1e-9);
-        ownJump = h.length >= this.historyFrames && t - this.targetsT >= 200 && (o - Math.min(...h.map(x => x[0]))) - (n - Math.min(...h.map(x => x[1]))) > 6;
+        const up = o - Math.min(...h.map(x => x[0]));
+        ownJump = h.length >= this.historyFrames && t - this.targetsT >= 200 && up - (n - Math.min(...h.map(x => x[1]))) > 6;
+        // in fast passages the next note comes before that. Half of its own partials rising together is a strike too;
+        // for the octave above a ringing bass (stride, waltz), whose partials barely beat the neighbours', three quarters
+        if (idx.length >= 3 && t - this.targetsT >= 100) {
+          const k = this.partialsUp(m, mag, idx.map(i => this.sal.keys[m - LOW][i])) / idx.length;
+          if ((k >= 0.5 && up > 2.5 && o > n) || (k >= 0.75 && up > 4 && o > n - 2)) ownJump = true;
+        }
         if (t - this.targetsT < 450) ownOk = own > 1.2 * nbOwn || ownJump;
         h.push([o, n]); if (h.length > this.historyFrames) h.shift();
       }
@@ -172,9 +179,10 @@ export class Detector {
         this.pending.delete(m);
         const ton = peak ? this.tonality(m, mag) : -99; checked.push([m, Math.round(ton)]);
         // a key still held since its last onset needs a new strike: it swells and fades as other strings beat
-        // against it. A strike lifts most of the key's partials at once (4–8 of the first 8); a swell, one or two.
+        // against it. A strike lifts most of the key's partials at once (4–8 of the first 8) and the whole key with
+        // them; a swell lifts one to three, and the key as a whole hardly at all.
         const held = this.onDb[m] - this.dipDb[m] < 10;
-        const again = !held || this.strikeT > this.last[m] || this.partialsUp(m, mag) >= 3;
+        const again = !held || this.strikeT > this.last[m] || (rise[m] > 2 && this.partialsUp(m, mag) >= 3);
         if (ton > this.tonalDb && again) { onsets.push(m); this.last[m] = t; this.onDb[m] = this.dipDb[m] = db[m]; } else this.armed[m] = 1;
         continue;
       }

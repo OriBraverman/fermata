@@ -1,7 +1,7 @@
 // Scales and drills: correct notes (as Verovio hears them), spelling, fingering. Needs VEROVIO_DIR.
 import assert from 'assert';
 import { createRequire } from 'module';
-import { scalePiece, drillPiece, spell, MAJOR_KEYS, MINOR_KEYS, TYPES } from '../js/scales.js';
+import { scalePiece, drillPiece, spell, keysFor, TYPES } from '../js/scales.js';
 import { buildSteps } from '../js/score.js';
 
 // spelling: every degree uses the next letter, and F# major has E#, Db major has Gb
@@ -42,9 +42,19 @@ for (const [key, type, want] of [['B', 'major', [71, 73, 75, 76, 78, 80, 82, 83]
 assert.deepStrictEqual(melody(load(scalePiece('A', 'melodic', 'R', 1)).steps, 'R').slice(7), [81, 79, 77, 76, 74, 72, 71, 69]);
 // chromatic, right hand: 3 on black keys
 { const { steps } = load(scalePiece('C', 'chromatic', 'R', 1)); assert.deepStrictEqual(melody(steps, 'R').slice(0, 13), Array.from({ length: 13 }, (_, i) => 60 + i)); assert.strictEqual(fingers(steps, 'R').slice(0, 13), '1313123131312'); }
+// arpeggios: chord tones only, spelled in thirds, thumb passing under in the second octave
+assert.strictEqual(spell('Eb', 'arpMajor', 4).map(name).join(' '), 'Eb G Bb Eb');
+assert.strictEqual(spell('C#', 'arpMinor', 4).map(name).join(' '), 'C# E G# C#');
+{
+  const { steps } = load(scalePiece('C', 'arpMajor', 'both', 2));
+  assert.deepStrictEqual(melody(steps, 'R'), [60, 64, 67, 72, 76, 79, 84, 79, 76, 72, 67, 64, 60]);
+  assert.strictEqual(fingers(steps, 'R').slice(0, 7), '1231235'); assert.strictEqual(fingers(steps, 'L').slice(0, 7), '5421421');
+  const db = load(scalePiece('Db', 'arpMajor', 'both', 2)).steps;
+  assert.deepStrictEqual(melody(db, 'R').slice(0, 4), [61, 65, 68, 73]); assert.strictEqual(fingers(db, 'R').slice(0, 7), '4124124'); assert.strictEqual(fingers(db, 'L').slice(0, 7), '2142142');
+}
 // every scale in the menu loads and goes up and back down to where it started
 let n = 0;
-for (const type of Object.keys(TYPES)) for (const key of type === 'major' ? MAJOR_KEYS : type === 'chromatic' ? ['C'] : MINOR_KEYS) for (const hands of ['R', 'L', 'both']) {
+for (const type of Object.keys(TYPES)) for (const key of keysFor(type)) for (const hands of ['R', 'L', 'both']) {
   const { steps } = load(scalePiece(key, type, hands, 2)); n++;
   for (const h of hands === 'both' ? ['R', 'L'] : [hands]) { const m = melody(steps, h); assert.strictEqual(m[0], m[m.length - 1], `${key} ${type} ${h} returns`); assert(m.every(x => x >= 21 && x <= 108)); }
 }

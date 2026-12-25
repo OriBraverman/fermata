@@ -137,6 +137,8 @@ html[dir="rtl"] .card .en{text-align:right}
 #panel input[type=number]{width:72px;min-height:38px}
 #panel input[type=range]{flex:1;min-width:80px}
 #panel .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hard{color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hard:not([hidden])>span{flex:1 0 100%}.hard[hidden]{display:none}
+#log{margin:0;align-self:flex-start}#log[hidden]{display:none}
 #credit{color:var(--muted);font-size:.85rem}#credit a{color:inherit}
 #notice{background:color-mix(in srgb,var(--bad) 10%,var(--surface));border:1px solid var(--bad);border-radius:12px;padding:9px 13px}
 
@@ -203,7 +205,7 @@ html[dir="rtl"] .card .en{text-align:right}
 .paper{background:var(--paper);border-radius:12px;padding:8px;overflow-x:auto;direction:ltr;color:var(--paper-ink);min-height:60px}
 .paper svg{display:block;margin:0 auto;max-width:100%;height:auto}
 .tips ul{margin:0;padding-inline-start:20px;line-height:1.7;color:var(--muted)}
-.tips a{color:var(--rh)}
+.tips a,#lesson p a,#lesson li a{color:var(--rh)}
 .best{font-size:.9rem;color:var(--muted)}
 /* lessons */
 .lesson-card .ttl{font-size:1.15rem}
@@ -288,6 +290,7 @@ html[dir="rtl"] .card .en{text-align:right}
     </div>
   </section>
 
+  <p id="log" class="pill" hidden></p>
   <section id="recentWrap" hidden><div class="sect"><h2 data-i18n="recentTitle">Continue where you left off</h2></div><div class="grid recent" id="recent"></div></section>
 
   <div class="filters">
@@ -302,10 +305,10 @@ html[dir="rtl"] .card .en{text-align:right}
   </div>
 
   <div class="pane" id="pane-scales" hidden>
-    <div class="sect"><h2 data-i18n="scalesTitle">Scales</h2><span data-i18n="scalesSubtitle">Every scale, with standard fingering, listening and wait mode just like pieces</span></div>
+    <div class="sect"><h2 data-i18n="scalesTitle">Scales and Arpeggios</h2><span data-i18n="scalesSubtitle">Standard fingering, with listening and wait mode just like pieces</span></div>
     <div class="two">
       <div class="panel opts">
-        <div class="lbl" data-i18n="scaleTypeLbl">Scale type</div>
+        <div class="lbl" data-i18n="scaleTypeLbl">Type</div>
         <div class="chips" id="scType"></div>
         <div class="lbl" data-i18n-html="scaleTonicLbl">Key <span class="muted">(circle of fifths)</span></div>
         <div class="chips keys" id="scKeys"></div>
@@ -313,7 +316,7 @@ html[dir="rtl"] .card .en{text-align:right}
           <div><div class="lbl" data-i18n="handsLbl">Hands</div><span class="seg" id="scHands"><button data-v="R" aria-pressed="true" data-i18n="handR">Right</button><button data-v="L" data-i18n="handL">Left</button><button data-v="both" data-i18n="handsBoth">Both</button></span></div>
           <div><div class="lbl" data-i18n="octavesLbl">Octaves</div><span class="seg" id="scOct"><button data-v="1" aria-pressed="true">1</button><button data-v="2">2</button></span></div>
         </div>
-        <button class="btn primary big" id="scGo"><svg class="i"><use href="#i-play"/></svg><span data-i18n="scaleGo">Practice scale</span></button>
+        <button class="btn primary big" id="scGo"><svg class="i"><use href="#i-play"/></svg><span data-i18n="scaleGo">Practice</span></button>
       </div>
       <div class="panel">
         <h3 class="pv-title" id="scTitle"></h3>
@@ -383,11 +386,13 @@ html[dir="rtl"] .card .en{text-align:right}
   <div id="panel" hidden>
     <fieldset><legend data-i18n="setLoopLegend">Loop</legend>
       <div class="row"><label><span data-i18n="fromBar">From bar</span> <input type="number" id="loopFrom" min="0" value="1"></label><label><span data-i18n="toBar">to</span> <input type="number" id="loopTo" min="0" value="4"></label></div>
+      <div class="hard" hidden></div>
     </fieldset>
     <fieldset><legend data-i18n="setPlaybackLegend">Playback</legend>
       <label><span data-i18n="speedLbl">Speed</span> <input type="range" id="speed" min="30" max="130" value="80"> <span id="speedV">80%</span></label>
       <label><input type="checkbox" id="accomp" checked> <span data-i18n="accompLbl">Play the other hand</span></label>
       <label><input type="checkbox" id="metro" checked> <span data-i18n="metroLbl">Metronome in tempo mode</span></label>
+      <label><input type="checkbox" id="ladder" checked> <span data-i18n="ladderLbl">In a loop: speed up when it goes well</span></label>
     </fieldset>
     <fieldset><legend data-i18n="setDetectLegend">Detection</legend>
       <label><span data-i18n="sensLbl">Sensitivity</span> <input type="range" id="sens" min="0" max="100" value="50"></label>
@@ -410,6 +415,7 @@ html[dir="rtl"] .card .en{text-align:right}
 <div id="done" class="modal" hidden><div class="box">
   <h3 data-i18n="doneWellDone">Well done!</h3>
   <div class="stats"><div><b id="dSteps"></b><span data-i18n="statSteps">Steps</span></div><div><b id="dTime"></b><span data-i18n="statTime">Time</span></div><div><b id="dMiss"></b><span data-i18n="statMiss">Mistakes</span></div></div>
+  <div class="hard" hidden></div>
   <div class="row"><button class="btn primary" id="again" data-i18n="againBtn">Start over</button><button class="btn" id="toLib" data-i18n="toLibBtn">Back to library</button></div>
 </div></div>
 <div id="confirm" class="modal" hidden><div class="box">

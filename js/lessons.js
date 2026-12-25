@@ -267,7 +267,7 @@ export const LESSONS = [
         heading: `שם המרווח: סופרים שמות`,
         html: `<p><b>מרווח</b> הוא המרחק בין שני צלילים. השם שלו נקבע לפי מספר <b>שמות התווים</b> שהוא מכסה, כולל שני הקצוות:</p><ul><li>דו-רה: 2 שמות, <b>סקונדה</b>.</li><li>דו-מי: 3, <b>טרצה</b>.</li><li>דו-פה: 4, <b>קוורטה</b>.</li><li>דו-סול: 5, <b>קווינטה</b>.</li><li>דו-לה: 6, <b>סקסטה</b>.</li><li>דו-סי: 7, <b>ספטימה</b>.</li><li>דו-דו: 8, <b>אוקטבה</b>.</li></ul><p>שני תווים באותו גובה בדיוק הם <b>פרימה</b> (אוניסון). סימני ההיתק לא משנים את שם המרווח: דו-מי ודו-מי במול הם שניהם טרצות. הם קובעים את <b>הסוג</b> שלו.</p>`,
         example: {
-          abc: 'X:1\nL:1/4\nM:4/4\nK:C\n[CD] [CE] [CF] [CG] | [CA] [CB] [Cc]2 |]\n',
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C\n[CD] [CE] [CF] [CG] | [CA] [CB] [C2c2] |]\n',
           caption: `כל המרווחים מדו האמצעי, מסקונדה ועד אוקטבה, כשני צלילים בו-זמנית.`,
           keys: [[60, 62], [60, 64], [60, 65], [60, 67], [60, 69], [60, 71], [60, 72]]
         }
@@ -285,7 +285,7 @@ export const LESSONS = [
         heading: `איך מרווחים נראים על החמשה`,
         html: `<ul><li><b>מרווחים אי-זוגיים</b> (טרצה, קווינטה, ספטימה): שני התווים מאותו סוג, <b>קו-קו</b> או <b>רווח-רווח</b>. טרצה: הקו הבא. קווינטה: מדלגים על קו אחד. ספטימה: מדלגים על שניים.</li><li><b>מרווחים זוגיים</b> (סקונדה, קוורטה, סקסטה, אוקטבה): תו אחד על קו והשני ברווח. סקונדה: צמודים. אוקטבה: קו מול רווח, רחוקים זה מזה.</li></ul><p>בקריאה העין מזהה את הצורה לפני שהמוח מחשב שמות. אחרי שזיהית את התו הראשון, הצורה אומרת לך מה השני. סימני ההיתק משנים את הסוג, לא את הצורה.</p><p>כששני צלילים בסקונדה מנוגנים יחד, הראשים נכתבים זה לצד זה, כי אין מקום לשים אחד ישר מעל השני.</p>`,
         example: {
-          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\n[G,,A,,] [G,,B,,] [G,,C,] [G,,D,] | [G,,E,] [G,,F,] [G,,G,]2 |]\n',
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\n[G,,A,,] [G,,B,,] [G,,C,] [G,,D,] | [G,,E,] [G,,F,] [G,,2G,2] |]\n',
           caption: `מסול (G2) על הקו התחתון: סקונדה, טרצה, קוורטה, קווינטה, סקסטה, ספטימה ואוקטבה. הצורות מתחלפות: קו-רווח, קו-קו.`,
           keys: [[43, 45], [43, 47], [43, 48], [43, 50], [43, 52], [43, 53], [43, 55]]
         }
@@ -482,6 +482,321 @@ export const LESSONS = [
       { q: `טעית בתו באמצע קריאה. מה עושים?`, options: [`עוצרים ומתקנים`, `ממשיכים בקצב ומוותרים על התו`, `חוזרים לתחילת השורה`], answer: 1, explain: `בקריאה הקצב קודם לכל. את התיקון עושים אחר כך.` },
       { q: `איזה חלק כדאי לקרוא ראשון באקורד שמנוגן בשתי הידיים?`, options: [`התו העליון של יד ימין`, `הבס של יד שמאל`, `הצליל האמצעי`], answer: 1, explain: `הבס קובע את ההרמוניה, ונוח לבנות את האקורד ממנו כלפי מעלה.` },
       { q: `מה בודקים לפני שמתחילים לקרוא קטע?`, options: [`רק את הטמפו`, `מפתחות, סימן מפתח, משקל וסימני היתק`, `את מספר העמודים`], answer: 1, explain: `סריקה קצרה של המסגרת חוסכת את רוב הטעויות והעצירות.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 9
+  {
+    id: 'seventh-chords',
+    title: `ספטאקורדים`,
+    summary: `חמישה סוגי ספטאקורדים, ii-V-I, היפוכים ודומיננטות משניות.`,
+    sections: [
+      {
+        heading: `חמישה צבעים`,
+        html: `<p>ספטאקורד הוא טריאדה ועוד טרצה אחת מעליה. הסוג נקבע לפי הטריאדה ולפי גודל הספטימה:</p><ul><li><b>maj7</b>: מז'ור עם ספטימה גדולה. רך, קצת חולמני.</li><li><b>7</b> (דומיננטי): מז'ור עם ספטימה קטנה. מתוח, רוצה להיפתר.</li><li><b>m7</b>: מינור עם ספטימה קטנה. עגול ורגוע.</li><li><b>m7♭5</b> (חצי מוקטן, ø): מוקטן עם ספטימה קטנה.</li><li><b>dim7</b> (מוקטן, °): שלוש טרצות קטנות זו על זו.</li></ul><p>נגן אותם על אותו יסוד, זה אחרי זה. מאקורד לאקורד יורד רק צליל אחד, בחצי טון.</p>`,
+        example: {
+          abc: 'X:1\nL:1/1\nM:4/4\nK:C\n[CEGB] | [CEG_B] | [C_EG_B] | [C_E_G_B] | [C_E_G__B] |]\n',
+          caption: `על דו: maj7, ‏7, ‏m7, ‏m7♭5, ‏dim7. בכל צעד צליל אחד יורד בחצי טון.`,
+          keys: [[60, 64, 67, 71], [60, 64, 67, 70], [60, 63, 67, 70], [60, 63, 66, 70], [60, 63, 66, 69]]
+        }
+      },
+      {
+        heading: `ii-V-I`,
+        html: `<p>הרצף הנפוץ ביותר בג'אז, ושכיח מאוד גם במוזיקה קלאסית. בדו מז'ור: <b>Dm7 – G7 – Cmaj7</b>.</p><p>הוא עובד כי הבס יורד בקווינטות (רה, סול, דו), והיד הימנית כמעט לא זזה: הספטימה של כל אקורד יורדת צעד אחד והופכת לטרצה של האקורד הבא.</p><p>עקוב אחרי הדו שב-Dm7: הוא יורד לסי ב-G7. ואחרי הפה שב-G7: הוא יורד למי ב-Cmaj7.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C\n[DFAc] [DFGB] | [C2E2G2B2] |]\n',
+          caption: `Dm7, ‏G7 (בהיפוך), Cmaj7. רוב הצלילים נשארים או זזים צעד אחד.`,
+          keys: [[62, 65, 69, 72], [62, 65, 67, 71], [60, 64, 67, 71]]
+        }
+      },
+      {
+        heading: `היפוכים`,
+        html: `<p>לספטאקורד ארבעה צלילים, ולכן שלושה היפוכים. בתווים קלאסיים מסמנים אותם בספרות שמתארות את המרווחים מעל הבס:</p><ul><li>מצב יסודי: <b>7</b></li><li>היפוך ראשון, הטרצה בבס: <b>6/5</b></li><li>היפוך שני, הקווינטה בבס: <b>4/3</b></li><li>היפוך שלישי, הספטימה בבס: <b>4/2</b></li></ul><p>איך מוצאים את היסוד: בכל היפוך יש <b>סקונדה</b>, שני תווים צמודים. העליון שבהם הוא היסוד.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C clef=bass\n[G,,B,,D,F,] [B,,D,F,G,] | [D,F,G,B,] [F,G,B,D] |]\n',
+          caption: `G7 במצב יסודי ובשלושת ההיפוכים. חפש את הצמד פה-סול: הסול הוא היסוד.`,
+          keys: [[43, 47, 50, 53], [47, 50, 53, 55], [50, 53, 55, 59], [53, 55, 59, 62]]
+        }
+      },
+      {
+        heading: `דומיננטה משנית`,
+        html: `<p>כל אקורד בסולם יכול לקבל לרגע דומיננטה משלו. זו <b>דומיננטה משנית</b>, והיא מוסיפה צליל שלא שייך לסולם.</p><p>בדו מז'ור, לפני לה מינור מופיע לפעמים <b>E7</b>, עם סול דיאז. לפני סול מז'ור מופיע <b>D7</b>, עם פה דיאז. קוראים להם V7/vi ו-V7/V.</p><p>לכן כשאתה רואה סימן היתק בודד באמצע יצירה, בדוק אם הוא צליל מוביל: האם הצליל הבא נמצא חצי טון מעליו?</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C\n[CEG] [B,DE^G] | [A,CEA] [A,CD^F] | [G,2B,2D2G2] |]\n',
+          caption: `C, ‏E7, ‏Am, ‏D7, ‏G. סול דיאז עולה ללה, ופה דיאז עולה לסול.`,
+          keys: [[60, 64, 67], [59, 62, 64, 68], [57, 60, 64, 69], [57, 60, 62, 66], [55, 59, 62, 67]]
+        }
+      },
+      {
+        heading: `האקורד המוקטן`,
+        html: `<p><b>dim7</b> בנוי כולו מטרצות קטנות, ולכן הוא סימטרי: כל אחד מצליליו יכול להיות היסוד. יש רק שלושה אקורדים כאלה על כל המקלדת, והשאר הם היפוכים שלהם.</p><p>במינור הוא יושב על הצליל המוביל ופועל כמו דומיננטה דרמטית במיוחד. תשמע אותו הרבה אצל בטהובן, למשל בפתיחה של <a href="#beethoven-pathetique-1">הסונטה הפתטית</a>.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:Am\n[^G,B,DF] [A,CEA] |]\n',
+          caption: `סול דיאז מוקטן נפתר ללה מינור.`,
+          keys: [[56, 59, 62, 65], [57, 60, 64, 69]]
+        }
+      }
+    ],
+    quiz: [
+      { q: `מה ההבדל בין C7 ל-Cmaj7?`, options: [`הטרצה`, `הקווינטה`, `הספטימה`], answer: 2, explain: `ב-C7 הספטימה קטנה (סי במול), וב-Cmaj7 היא גדולה (סי).` },
+      { q: `מהו ii-V-I בסול מז'ור?`, options: [`Am7 – D7 – Gmaj7`, `Dm7 – G7 – Cmaj7`, `Bm7 – E7 – Gmaj7`], answer: 0, explain: `הדרגה השנייה של סול היא לה, החמישית היא רה.` },
+      { q: `בהיפוך של ספטאקורד יש סקונדה. איזה מצליליה הוא היסוד?`, options: [`התחתון`, `העליון`, `תלוי בהיפוך`], answer: 1, explain: `הסקונדה היא בין הספטימה ליסוד שמעליה.` },
+      { q: `ביצירה בדו מז'ור מופיע פה דיאז שעולה לסול. איזה אקורד סביר שם?`, options: [`F7`, `D7`, `Dm7`], answer: 1, explain: `D7 (רה-פה דיאז-לה-דו) הוא הדומיננטה של סול.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 10
+  {
+    id: 'cadences',
+    title: `קדנצות ומהלכי אקורדים`,
+    summary: `איך משפט מוזיקלי נגמר, ואילו מהלכים חוזרים כמעט בכל יצירה.`,
+    sections: [
+      {
+        heading: `קדנצה שלמה: V-I`,
+        html: `<p><b>קדנצה</b> היא סוף של משפט מוזיקלי, כמו פיסוק. החזקה שבהן היא <b>הקדנצה השלמה</b>: מהדומיננטה לטוניקה, V-I. זו נקודה בסוף משפט.</p><p>היא הכי חזקה כשהבס קופץ מהדרגה החמישית לראשונה, והמנגינה מסתיימת על הטוניקה.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C clef=bass\n[G,,D,G,B,] [C,,C,E,C] |]\n',
+          caption: `סול מז'ור ואחריו דו מז'ור. סי עולה לדו, והבס יורד לדו.`,
+          keys: [[43, 50, 55, 59], [36, 48, 52, 60]]
+        }
+      },
+      {
+        heading: `קדנצה פלגלית: IV-I`,
+        html: `<p><b>הקדנצה הפלגלית</b> מגיעה לטוניקה מהסובדומיננטה, IV-I. היא רכה יותר, כי אין בה צליל מוביל.</p><p>מכירים אותה מה"אמן" בסוף מזמורי כנסייה, ולכן קוראים לה גם "קדנצת אמן". היא נפוצה מאוד גם ברוק ובגוספל.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C clef=bass\n[F,,C,F,A,] [C,,C,E,G,] |]\n',
+          caption: `פה מז'ור ואחריו דו מז'ור.`,
+          keys: [[41, 48, 53, 57], [36, 48, 52, 55]]
+        }
+      },
+      {
+        heading: `חצי קדנצה וקדנצה מדומה`,
+        html: `<p><b>חצי קדנצה</b> נעצרת על V. זה פסיק או סימן שאלה: ברור שיש המשך. משפט ראשון בצמד "שאלה ותשובה" מסתיים כך לעתים קרובות.</p><p><b>קדנצה מדומה</b> מכינה V-I, אבל במקום I מגיע <b>vi</b>. האוזן מצפה לבית ומקבלת מינור. מלחינים משתמשים בה כדי להאריך את המשפט.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C clef=bass\n[C,E,G,] [G,,B,,D,G,] | [G,,D,G,B,] [A,,C,E,C] |]\n',
+          caption: `תיבה ראשונה: חצי קדנצה, I-V. תיבה שנייה: קדנצה מדומה, V-vi.`,
+          keys: [[48, 52, 55], [43, 47, 50, 55], [43, 50, 55, 59], [45, 48, 52, 60]]
+        }
+      },
+      {
+        heading: `מהלכים שכדאי להכיר בידיים`,
+        html: `<ul><li><b>I-V-vi-IV</b>: הבסיס של אלפי שירי פופ.</li><li><b>I-vi-IV-V</b>: בלדות של שנות החמישים.</li><li><b>I-V-vi-iii-IV-I-IV-V</b>: <a href="#pachelbel-canon">הקנון של פכלבל</a>.</li><li><b>ii-V-I</b>: ג'אז.</li></ul><p>תרגל כל מהלך בשלושה סולמות לפחות, עם ההיפוכים הקרובים ביותר, כדי שהיד תזוז מעט.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C\n[CEG] [B,DG] | [CEA] [CFA] |]\n',
+          caption: `I-V-vi-IV בדו מז'ור, בהיפוכים קרובים: דו, סול, לה מינור, פה.`,
+          keys: [[60, 64, 67], [59, 62, 67], [60, 64, 69], [60, 65, 69]]
+        }
+      },
+      {
+        heading: `במינור`,
+        html: `<p>במינור הדומיננטה היא כמעט תמיד <b>מז'ורית</b>: מגביהים את הדרגה השביעית כדי לקבל צליל מוביל. זה המקור של הסולם ההרמוני.</p><p>המהלך הבסיסי הוא i-iv-V-i. בלה מינור: לה מינור, רה מינור, מי מז'ור (עם סול דיאז), לה מינור.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:Am\n[A,CE] [A,DF] | [^G,B,E] [A,CE] |]\n',
+          caption: `i-iv-V-i בלה מינור. סול דיאז חוזר ללה.`,
+          keys: [[57, 60, 64], [57, 62, 65], [56, 59, 64], [57, 60, 64]]
+        }
+      }
+    ],
+    quiz: [
+      { q: `איזו קדנצה נשמעת כמו סוף גמור?`, options: [`חצי קדנצה`, `קדנצה שלמה`, `קדנצה מדומה`], answer: 1, explain: `V-I היא הסיום החזק ביותר.` },
+      { q: `אחרי V מגיע vi במקום I. מה זה?`, options: [`קדנצה פלגלית`, `חצי קדנצה`, `קדנצה מדומה`], answer: 2, explain: `האוזן מצפה ל-I ומקבלת אקורד מינורי.` },
+      { q: `מהי הדומיננטה הרגילה ברה מינור?`, options: [`לה מז'ור`, `לה מינור`, `סול מז'ור`], answer: 0, explain: `הדרגה החמישית היא לה, והצליל המוביל דו דיאז הופך את האקורד למז'ור.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 11
+  {
+    id: 'accompaniment',
+    title: `תבניות ליווי ביד שמאל`,
+    summary: `ואלס, ארפג'ו רחב וסטרייד: איך אותו אקורד הופך לליווי.`,
+    sections: [
+      {
+        heading: `מאקורד לתבנית`,
+        html: `<p>רוב הליוויים ביד שמאל הם אקורד שנוגן בחלקים. מי שמזהה את האקורד לא צריך לקרוא כל תו בנפרד: הוא קורא תבנית אחת לתיבה.</p><p>תרגיל טוב ליצירה חדשה: נגן קודם את יד שמאל כ<b>אקורדים שלמים</b>, אקורד אחד לכל שינוי הרמוניה. רק אחרי שהיד מכירה את התנוחות, פרק אותם כמו שכתוב.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C clef=bass\n[C,4E,4G,4] C,E,G,C |]\n',
+          caption: `אותו אקורד דו, פעם שלם ופעם מפורק.`,
+          keys: [[48, 52, 55], 48, 52, 55, 60]
+        }
+      },
+      {
+        heading: `ואלס`,
+        html: `<p>בס על הפעמה הראשונה, ואקורד קל על השנייה והשלישית. <b>הבס מוביל</b>: תן לו משקל, ואת האקורדים נגן בשקט ובקצרה.</p><p>הקושי הוא הקפיצה. הזז את היד מיד אחרי הבס, לפני שצריך את האקורד, והסתכל על היעד ולא על המקום שיצאת ממנו.</p><p>לתרגול: <a href="#chopin-waltz-a-minor">הוואלס בלה מינור של שופן</a>, יד שמאל בלבד.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:3/4\nK:C clef=bass\nC, [E,G,] [E,G,] | G,, [D,F,] [D,F,] | C,3 |]\n',
+          caption: `תבנית ואלס: דו מז'ור, סול 7, וסיום.`,
+          keys: [48, [52, 55], [52, 55], 43, [50, 53], [50, 53], 48]
+        }
+      },
+      {
+        heading: `ארפג'ו רחב`,
+        html: `<p>אצל שופן וליסט הליווי נפרש על יותר מאוקטבה: יסוד, קווינטה, אוקטבה, ואז הטרצה למעלה. הצליל מלא, והפדל מחבר את הכול.</p><p>אל תנסה למתוח את היד על כל הטווח. היד <b>נעה</b> עם הקו, ופרק היד מצייר קשת.</p><p>לתרגול: <a href="#chopin-nocturne-72-1">נוקטורן במי מינור</a>, או ארפג'ו בלשונית <a href="#scales">סולמות</a>.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:6/8\nK:C clef=bass\nC,G,C ECG, | C,6 |]\n',
+          caption: `דו-סול-דו-מי וחזרה: עשירית אחת ביד שמאל.`,
+          keys: [48, 55, 60, 64, 60, 55, 48]
+        }
+      },
+      {
+        heading: `סטרייד`,
+        html: `<p><b>סטרייד</b> הוא הליווי של ראגטיים: בס נמוך על הפעמה, אקורד באמצע המקלדת בין הפעמות. הבס מתחלף בדרך כלל בין היסוד לקווינטה.</p><p>תרגל את הקפיצות בלבד, בלי יד ימין, עד שהן בטוחות בלי להסתכל. היד השמאלית היא התוף: היא לא מאיטה גם כשיד ימין מסתבכת.</p><p>לתרגול: <a href="#joplin-entertainer">The Entertainer</a>.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:2/4\nK:C clef=bass\nC,, [E,G,C] G,, [E,G,C] | C,,4 |]\n',
+          caption: `בס-אקורד-בס-אקורד: דו נמוך, אקורד, סול נמוך, אקורד.`,
+          keys: [36, [52, 55, 60], 43, [52, 55, 60], 36]
+        }
+      }
+    ],
+    quiz: [
+      { q: `בתבנית ואלס, מה צריך להישמע הכי חזק ביד שמאל?`, options: [`הבס על הפעמה הראשונה`, `האקורד על השנייה`, `האקורד על השלישית`], answer: 0, explain: `הבס נושא את ההרמוניה ואת הפעמה. האקורדים ברקע.` },
+      { q: `מה כדאי לעשות קודם עם ליווי מפורק ביצירה חדשה?`, options: [`לנגן מהר ולתקן אחר כך`, `לנגן כל תיבה כאקורד שלם`, `ללמוד קודם את האצבוע של יד ימין`], answer: 1, explain: `כך היד לומדת את התנוחות, והפירוק בא כמעט לבד.` },
+      { q: `בסטרייד, איפה נמצאים האקורדים?`, options: [`על הפעמות`, `בין הפעמות`, `רק בסוף התיבה`], answer: 1, explain: `הבס על הפעמה, האקורד על ה"ו".` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 12
+  {
+    id: 'syncopation',
+    title: `סינקופות, טריולות ופוליריתמיקה`,
+    summary: `מקצבים שיוצאים מהפעמה: ראגטיים, סווינג ושלוש כנגד שתיים.`,
+    sections: [
+      {
+        heading: `טריולה`,
+        html: `<p><b>טריולה</b> היא שלושה תווים שווים בזמן של שניים. מסמנים אותה בספרה 3. טריולת שמיניות ממלאת פעמה אחת של רבע.</p><p>ספור "טרי-או-לה" על כל פעמה. הטעות הנפוצה היא לנגן שני תווים מהירים ואחד ארוך; שלושתם שווים בדיוק.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C\nC2 (3CDE G2 (3FED | C8 |]\n',
+          caption: `רבע, טריולה, רבע, טריולה.`,
+          keys: [60, 60, 62, 64, 67, 65, 64, 62, 60]
+        }
+      },
+      {
+        heading: `סינקופה`,
+        html: `<p><b>סינקופה</b> היא הדגשה במקום שהאוזן לא מצפה לו: בין הפעמות, או על פעמה חלשה שנמשכת מעבר לפעמה חזקה.</p><p>כדי ללמוד מקצב כזה, הקש את הפעמה ברגל וספור בקול "אחת ו שתיים ו שלוש ו ארבע ו". מחא כפיים את המקצב לפני שאתה נוגע בפסנתר.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C\nG2 G4 G2 | G G2 G2 G2 G | G8 |]\n',
+          caption: `תיבה ראשונה: רבע, חצי, רבע. תיבה שנייה: כמעט כל התווים נופלים על ה"ו".`,
+          keys: [67, 67, 67, 67, 67, 67, 67, 67, 67]
+        }
+      },
+      {
+        heading: `ראגטיים`,
+        html: `<p>בראגטיים יד שמאל שומרת על פעמה קבועה, ויד ימין מנגנת מעליה סינקופות. התבנית האופיינית: <b>קצר-ארוך-קצר</b>, חלק שש-עשרה, שמינית, חלק שש-עשרה.</p><p>ג'ופלין כתב על התווים שלו "לא לנגן ראגטיים מהר". התחל לאט ובמקצב מדויק לגמרי.</p><p>לתרגול: <a href="#joplin-maple-leaf-rag">Maple Leaf Rag</a>, <a href="#joplin-solace">Solace</a>.</p>`,
+        example: {
+          abc: 'X:1\nL:1/16\nM:2/4\nK:C\nCE2C G2E2 | c8 |]\n',
+          caption: `קצר-ארוך-קצר, ואז שתי שמיניות.`,
+          keys: [60, 64, 60, 67, 64, 72]
+        }
+      },
+      {
+        heading: `סווינג`,
+        html: `<p>בג'אז כותבים שמיניות שוות, אבל מנגנים <b>ארוך-קצר</b>: הראשונה נמשכת בערך שני שלישים מהפעמה, והשנייה שליש. קרוב לטריולה ששני תוויה הראשונים מחוברים.</p><p>בראש הדף כתוב לרוב Swing. ככל שהקצב מהיר יותר, השמיניות נעשות שוות יותר.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:12/8\nK:C\nC2E G2A c2A G2E | C12 |]\n',
+          caption: `כך נשמעות שמיניות בסווינג, כתובות כאן במדויק ב-12/8.`,
+          keys: [60, 64, 67, 69, 72, 69, 67, 64, 60]
+        }
+      },
+      {
+        heading: `שלוש כנגד שתיים`,
+        html: `<p>יד אחת מנגנת שלושה תווים בזמן שהשנייה מנגנת שניים. לא מחשבים כל יד לחוד: לומדים את <b>המקצב המשולב</b>.</p><p>הסדר: <b>ביחד, ימין, שמאל, ימין</b>. אומרים "ביחד – ימין-שמאל-ימין". הקש אותו על השולחן עד שהוא זורם, ורק אז עבור לפסנתר.</p><p>לתרגול: <a href="#debussy-arabesque-1">ערבסקה מס' 1 של דביסי</a>. השלב הבא הוא ארבע כנגד שלוש, ב<a href="#chopin-fantaisie-impromptu">פנטזיה-אמפרומפטו</a>.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:3/4\nK:C\n[C2c2] cC c2 | [C2c2] cC c2 |]\n',
+          caption: `המקצב המשולב: הדו הגבוה מנגן שלושה, הדו הנמוך שניים.`,
+          keys: [[60, 72], 72, 60, 72, [60, 72], 72, 60, 72]
+        }
+      }
+    ],
+    quiz: [
+      { q: `כמה זמן נמשכת טריולת שמיניות?`, options: [`פעמה אחת של רבע`, `פעמה וחצי`, `שתי פעמות`], answer: 0, explain: `שלוש שמיניות בזמן של שתיים, כלומר רבע אחד.` },
+      { q: `מהו הסדר בשלוש (ימין) כנגד שתיים (שמאל)?`, options: [`ביחד, שמאל, ימין, שמאל`, `ביחד, ימין, שמאל, ימין`, `ימין, שמאל, ימין, ביחד`], answer: 1, explain: `התו השני של שמאל נופל בדיוק באמצע, בין השני לשלישי של ימין.` },
+      { q: `איך מנגנים שמיניות בסווינג?`, options: [`שוות`, `קצר-ארוך`, `ארוך-קצר`], answer: 2, explain: `בערך שני שלישים ושליש מהפעמה.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 13
+  {
+    id: 'expression',
+    title: `הבעה: דינמיקה, מגע, פדל וקישוטים`,
+    summary: `הסימנים שמסביב לתווים, ומה עושים איתם בידיים.`,
+    sections: [
+      {
+        heading: `דינמיקה וטמפו`,
+        html: `<p>מהשקט לחזק: <b>pp, p, mp, mf, f, ff</b>. <em>crescendo</em> פירושו להתחזק בהדרגה, ו-<em>diminuendo</em> להיחלש. אלה יחסים ולא עוצמות מוחלטות: קבע קודם את ה-p שלך, והשאר נמדד ממנו.</p><p>מילות טמפו, מהאיטי למהיר: Largo, ‏Adagio, ‏Andante, ‏Moderato, ‏Allegro, ‏Presto. <b>rit.</b> פירושו להאט, ו-<b>a tempo</b> לחזור למהירות.</p><p>וסימן אחד שאתה כבר מכיר: <b>פרמטה</b> 𝄐, קשת עם נקודה. עוצרים על התו כמה זמן שרוצים, בדיוק כמו שהאפליקציה הזאת מחכה לך.</p>`
+      },
+      {
+        heading: `לגטו וסטקטו`,
+        html: `<p><b>לגטו</b> (קשת מעל התווים): כל תו נמשך עד שהבא מתחיל, בלי רווח. משחררים מקש רק כשהבא כבר למטה.</p><p><b>סטקטו</b> (נקודה מעל התו או מתחתיו): קצר, בערך חצי מהערך. התנועה קטנה ומהירה, והיד נשארת קרובה למקשים.</p><p>קשת בין שני תווים <b>באותו גובה</b> היא דבר אחר: קשת הארכה. מנגנים פעם אחת ומחזיקים.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C\nC2 D2 E2 F2 | Gz Az Bz cz |]\n',
+          caption: `תיבה ראשונה כמו לגטו. תיבה שנייה: כך נשמעים רבעים בסטקטו, כתובים כשמיניות והפסקות.`,
+          keys: [60, 62, 64, 65, 67, 69, 71, 72]
+        }
+      },
+      {
+        heading: `פדל`,
+        html: `<p>הפדל הימני מחזיק את כל הצלילים. מסמנים אותו ב-<b>Ped.</b> ובכוכבית לשחרור, או בקו מתחת לחמשה.</p><p>הטכניקה הבסיסית היא <b>פדל מושהה</b>: מנגנים את האקורד החדש, ומיד <b>אחריו</b> מרימים את הפדל ולוחצים שוב. האוזניים מחליטות: אם נשמע בליל, מחליפים לעתים קרובות יותר.</p><p>החוק הפשוט: מחליפים פדל בכל החלפת הרמוניה. לתרגול: <a href="#chopin-prelude-4">הפרלוד במי מינור של שופן</a>.</p><p>כשאתה מנגן כאן דרך המיקרופון, הרבה פדל מקשה על הזיהוי. ללימוד התווים עדיף בלעדיו.</p>`
+      },
+      {
+        heading: `קישוטים`,
+        html: `<ul><li><b>טריל</b> (tr): חילופים מהירים עם הצליל שמעל. בבארוק מתחילים מהצליל העליון.</li><li><b>גרופטו</b> (∽): הצליל שמעל, הצליל, הצליל שמתחת, הצליל.</li><li><b>מורדנט</b>: הצליל, הצליל שמתחת, הצליל.</li><li><b>אפוג'טורה ותווי חן</b>: תו קטן לפני התו העיקרי.</li></ul><p>למד את היצירה קודם <b>בלי הקישוטים</b>. כשהקצב יציב, הוסף אותם בלי להזיז את הפעמה. האפליקציה לא מחכה לתווי חן, אז אפשר לנגן אותם או לדלג עליהם.</p>`,
+        example: {
+          abc: 'X:1\nL:1/16\nM:4/4\nK:C\nAGAGAGAG AG^FG G^FG2 |]\n',
+          caption: `על סול, כתוב במלואו: טריל שמתחיל מלמעלה, גרופטו, ומורדנט.`,
+          keys: [69, 67, 69, 67, 69, 67, 69, 67, 69, 67, 66, 67, 67, 66, 67]
+        }
+      },
+      {
+        heading: `להוציא מנגינה מתוך אקורד`,
+        html: `<p>ברוב היצירות המנגינה והליווי לא באותה עוצמה. זה קשה במיוחד כשאותה יד מנגנת את שניהם.</p><ol><li>נגן את המנגינה לבד, כמו שאתה רוצה לשמוע אותה.</li><li>הוסף את הליווי <b>שקט מדי</b>, כמעט בלי צליל.</li><li>העבר את משקל היד לאצבע שמנגנת את המנגינה, לרוב הרביעית או החמישית.</li></ol><p>לתרגול: <a href="#schumann-melody">מנגינה מאת שומאן</a>, ואחר כך <a href="#beethoven-pathetique-2">הפרק השני של הפתטית</a>.</p>`
+      }
+    ],
+    quiz: [
+      { q: `מתי מחליפים פדל בטכניקת הפדל המושהה?`, options: [`רגע לפני האקורד החדש`, `יחד עם האקורד החדש`, `מיד אחרי האקורד החדש`], answer: 2, explain: `כך אין חור בצליל, והאקורד הקודם לא מתערבב.` },
+      { q: `קשת מחברת שני תווי סול באותו גובה. מה עושים?`, options: [`מנגנים פעמיים בלגטו`, `מנגנים פעם אחת ומחזיקים`, `מנגנים את השני בסטקטו`], answer: 1, explain: `זו קשת הארכה: משכי שני התווים מתחברים.` },
+      { q: `מה פירוש a tempo?`, options: [`לחזור למהירות הקודמת`, `להאיץ`, `לנגן חופשי`], answer: 0, explain: `בדרך כלל אחרי rit. או קטע חופשי.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 14
+  {
+    id: 'practice',
+    title: `איך להתאמן נכון`,
+    summary: `קטעים קטנים, לאט ואז מהר, ואיך האפליקציה עוזרת בזה.`,
+    sections: [
+      {
+        heading: `קטע קטן, לא כל היצירה`,
+        html: `<p>לנגן יצירה מההתחלה לסוף שוב ושוב מחזק בעיקר את מה שכבר עובד. ההתקדמות נמצאת בשתיים עד ארבע תיבות קשות.</p><p>האפליקציה זוכרת איפה טעית או נתקעת. בסוף היצירה, או בהגדרות שבמסך הנגינה, מופיעות <b>התיבות הקשות שלך</b>. לחיצה עליהן פותחת לולאה בדיוק שם. תיבה שניגנת נקי פעמיים-שלוש יורדת מהרשימה.</p>`
+      },
+      {
+        heading: `לאט, ואז קצת יותר מהר`,
+        html: `<ol><li>פתח לולאה על הקטע.</li><li>בחר מהירות שבה אתה מנגן <b>בלי טעויות</b>. לרוב 50% או 60%.</li><li>לחץ על "בקצב". אחרי סיבוב עם 90% ומעלה בזמן, המהירות עולה לבד ב-5%. אחרי סיבוב חלש היא יורדת.</li></ol><p>אם אתה מתוח או מכווץ את היד, המהירות גבוהה מדי, גם אם התווים נכונים.</p>`
+      },
+      {
+        heading: `ידיים לחוד, ואז ביחד`,
+        html: `<p>נגן כל יד לבד עד שהיא בטוחה. כשאתה בוחר יד אחת, האפליקציה מנגנת את השנייה, וכך אתה שומע איך החלקים משתלבים.</p><p>כשמחברים, רד במהירות לפחות ב-20%. זה לא צעד אחורה: התיאום בין הידיים הוא מיומנות נפרדת.</p>`
+      },
+      {
+        heading: `קטע מהיר: שנה את המקצב`,
+        html: `<p>כשרצף תווים מהיר לא יוצא שווה, נגן אותו במקצבים מנוקדים: <b>ארוך-קצר</b>, ואחר כך <b>קצר-ארוך</b>. כל זוג תווים מקבל פעם אחת מעבר מהיר ופעם אחת זמן לחשוב.</p><p>אחרי שני הסיבובים, חזור למקצב הכתוב. בדרך כלל הוא יוצא חלק יותר.</p>`,
+        example: {
+          abc: 'X:1\nL:1/16\nM:4/4\nK:C\nC2D2E2F2 G2F2E2D2 | C3D E3F G3F E3D | CD3 EF3 GF3 ED3 | C16 |]\n',
+          caption: `אותם תווים: שווים, ארוך-קצר, קצר-ארוך.`,
+          keys: [60, 62, 64, 65, 67, 65, 64, 62, 60, 62, 64, 65, 67, 65, 64, 62, 60, 62, 64, 65, 67, 65, 64, 62, 60]
+        }
+      },
+      {
+        heading: `מהסוף להתחלה`,
+        html: `<p>למד את התיבה האחרונה של הקטע. אחר כך את שתי האחרונות, ואז שלוש. כך אתה תמיד מנגן <b>לתוך</b> משהו שאתה כבר מכיר, והסוף לא נשאר החלק החלש.</p><p>זה גם פותר את הבעיה שבה כל תיבה טובה לבד, אבל המעבר ביניהן נתקע.</p>`
+      },
+      {
+        heading: `קצר וכל יום`,
+        html: `<p>עשרים דקות ביום עדיפות על שעתיים פעם בשבוע: המוח מעבד את התנועות בין האימונים, בעיקר בשינה.</p><p>תוכנית ל-20 דקות:</p><ol><li>3 דקות: סולם או ארפג'ו בסולם של היצירה.</li><li>10 דקות: שתי תיבות קשות, בלולאה.</li><li>4 דקות: לנגן את היצירה בלי לעצור.</li><li>3 דקות: קריאה מהדף או משהו שכיף לך.</li></ol><p>זמן האימון והרצף היומי מופיעים במסך היצירות.</p>`
+      }
+    ],
+    quiz: [
+      { q: `ניגנת לולאה ב-60% וטעית בשליש מהתווים. מה עכשיו?`, options: [`להמשיך באותה מהירות עד שיצליח`, `להאט`, `לעבור לתיבות הבאות`], answer: 1, explain: `חזרה עם טעויות מלמדת את הטעויות. מאיטים עד שזה נקי.` },
+      { q: `למה ללמוד קטע מהסוף להתחלה?`, options: [`כי הסוף תמיד קשה יותר`, `כדי לנגן תמיד לתוך משהו מוכר`, `כדי לזכור את שמות התווים`], answer: 1, explain: `הביטחון גדל ככל שמתקדמים, והמעברים מתורגלים.` },
+      { q: `מה הכי יעיל לשבוע של אימונים?`, options: [`שעתיים בשבת`, `20 דקות כמעט כל יום`, `שעה פעמיים בשבוע`], answer: 1, explain: `חזרות קצרות עם הפסקות ביניהן נזכרות טוב יותר.` }
     ]
   }
 ];
@@ -752,7 +1067,7 @@ export const LESSONS_EN = [
         heading: `Interval Number: Count Letter Names`,
         html: `<p>An <b>interval</b> is the distance between two pitches. Its number depends on how many <b>letter names</b> it spans, counting both ends:</p><ul><li>C–D: 2 letters, a <b>second</b>.</li><li>C–E: 3, a <b>third</b>.</li><li>C–F: 4, a <b>fourth</b>.</li><li>C–G: 5, a <b>fifth</b>.</li><li>C–A: 6, a <b>sixth</b>.</li><li>C–B: 7, a <b>seventh</b>.</li><li>C–C: 8, an <b>octave</b>.</li></ul><p>Two notes of the exact same pitch are a <b>unison</b>. Accidentals don't change the number: C–E and C–E♭ are both thirds. They change the interval's <b>quality</b>.</p>`,
         example: {
-          abc: 'X:1\nL:1/4\nM:4/4\nK:C\n[CD] [CE] [CF] [CG] | [CA] [CB] [Cc]2 |]\n',
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C\n[CD] [CE] [CF] [CG] | [CA] [CB] [C2c2] |]\n',
           caption: `Every interval from middle C, from a second up to an octave, played together.`,
           keys: [[60, 62], [60, 64], [60, 65], [60, 67], [60, 69], [60, 71], [60, 72]]
         }
@@ -770,7 +1085,7 @@ export const LESSONS_EN = [
         heading: `How Intervals Look on the Staff`,
         html: `<ul><li><b>Odd intervals</b> (3rd, 5th, 7th): both notes match—<b>line to line</b> or <b>space to space</b>. Third: next line. Fifth: skip one line. Seventh: skip two.</li><li><b>Even intervals</b> (2nd, 4th, 6th, octave): one note on a line and the other in a space. Second: right next to each other. Octave: line and space, far apart.</li></ul><p>When reading, your eye spots the shape before your brain calculates note names. Once you know the first note, the shape tells you the second. Accidentals change the quality, not the shape.</p><p>When two notes a second apart are played together, the noteheads sit side by side because there isn't room to stack them directly.</p>`,
         example: {
-          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\n[G,,A,,] [G,,B,,] [G,,C,] [G,,D,] | [G,,E,] [G,,F,] [G,,G,]2 |]\n',
+          abc: 'X:1\nL:1/4\nM:4/4\nK:C clef=bass\n[G,,A,,] [G,,B,,] [G,,C,] [G,,D,] | [G,,E,] [G,,F,] [G,,2G,2] |]\n',
           caption: `From G (G2) on the bottom line: 2nd, 3rd, 4th, 5th, 6th, 7th, and octave. The shapes alternate: line-space, line-line.`,
           keys: [[43, 45], [43, 47], [43, 48], [43, 50], [43, 52], [43, 53], [43, 55]]
         }
@@ -967,6 +1282,321 @@ export const LESSONS_EN = [
       { q: `You miss a note while sight-reading. What should you do?`, options: [`Stop and fix it`, `Keep the pulse and drop the note`, `Restart the line`], answer: 1, explain: `In sight-reading, rhythm comes first. Fix notes later.` },
       { q: `Which part should you read first in a two-hand chord?`, options: [`The top right-hand note`, `The left-hand bass note`, `The middle note`], answer: 1, explain: `The bass establishes the harmony, and it's easier to build the chord upward from it.` },
       { q: `What should you scan before sight-reading a piece?`, options: [`Only the tempo`, `Clefs, key signature, time signature, and accidentals`, `The page count`], answer: 1, explain: `A quick scan of the essentials avoids most mistakes and hesitations.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 9
+  {
+    id: 'seventh-chords',
+    title: `Seventh Chords`,
+    summary: `Five kinds of seventh chord, ii–V–I, inversions, and secondary dominants.`,
+    sections: [
+      {
+        heading: `Five Colors`,
+        html: `<p>A seventh chord is a triad with one more third on top. Its type depends on the triad and the size of the seventh:</p><ul><li><b>maj7</b>: major triad, major seventh. Soft, a little dreamy.</li><li><b>7</b> (dominant): major triad, minor seventh. Tense, wants to resolve.</li><li><b>m7</b>: minor triad, minor seventh. Round and relaxed.</li><li><b>m7♭5</b> (half-diminished, ø): diminished triad, minor seventh.</li><li><b>dim7</b> (fully diminished, °): three minor thirds stacked up.</li></ul><p>Play them on the same root, one after another. From each chord to the next, only one note moves down, by a half step.</p>`,
+        example: {
+          abc: 'X:1\nL:1/1\nM:4/4\nK:C\n[CEGB] | [CEG_B] | [C_EG_B] | [C_E_G_B] | [C_E_G__B] |]\n',
+          caption: `On C: maj7, 7, m7, m7♭5, dim7. One note drops a half step each time.`,
+          keys: [[60, 64, 67, 71], [60, 64, 67, 70], [60, 63, 67, 70], [60, 63, 66, 70], [60, 63, 66, 69]]
+        }
+      },
+      {
+        heading: `ii–V–I`,
+        html: `<p>The most common progression in jazz, and a frequent one in classical music too. In C major: <b>Dm7 – G7 – Cmaj7</b>.</p><p>It works because the bass falls in fifths (D, G, C) while the right hand barely moves: the seventh of each chord steps down to become the third of the next one.</p><p>Follow the C in Dm7: it falls to B in G7. Then the F in G7: it falls to E in Cmaj7.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C\n[DFAc] [DFGB] | [C2E2G2B2] |]\n',
+          caption: `Dm7, G7 (inverted), Cmaj7. Most notes stay put or move by step.`,
+          keys: [[62, 65, 69, 72], [62, 65, 67, 71], [60, 64, 67, 71]]
+        }
+      },
+      {
+        heading: `Inversions`,
+        html: `<p>A seventh chord has four notes, so it has three inversions. Classical scores label them with figures that describe the intervals above the bass:</p><ul><li>Root position: <b>7</b></li><li>First inversion, third in the bass: <b>6/5</b></li><li>Second inversion, fifth in the bass: <b>4/3</b></li><li>Third inversion, seventh in the bass: <b>4/2</b></li></ul><p>To find the root: every inversion contains a <b>second</b>, two notes right next to each other. The upper one is the root.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C clef=bass\n[G,,B,,D,F,] [B,,D,F,G,] | [D,F,G,B,] [F,G,B,D] |]\n',
+          caption: `G7 in root position and its three inversions. Look for the F–G pair: G is the root.`,
+          keys: [[43, 47, 50, 53], [47, 50, 53, 55], [50, 53, 55, 59], [53, 55, 59, 62]]
+        }
+      },
+      {
+        heading: `Secondary Dominants`,
+        html: `<p>Any chord in the key can briefly get a dominant of its own. That is a <b>secondary dominant</b>, and it brings in a note from outside the key.</p><p>In C major, an <b>E7</b> with G♯ often comes before A minor, and a <b>D7</b> with F♯ before G major. They are written V7/vi and V7/V.</p><p>So when you meet a lone accidental in the middle of a piece, check whether it is a leading tone: is the next note a half step above it?</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C\n[CEG] [B,DE^G] | [A,CEA] [A,CD^F] | [G,2B,2D2G2] |]\n',
+          caption: `C, E7, Am, D7, G. G♯ rises to A, and F♯ rises to G.`,
+          keys: [[60, 64, 67], [59, 62, 64, 68], [57, 60, 64, 69], [57, 60, 62, 66], [55, 59, 62, 67]]
+        }
+      },
+      {
+        heading: `The Diminished Seventh`,
+        html: `<p><b>dim7</b> is built entirely from minor thirds, so it is symmetrical: any of its notes can act as the root. There are only three of these chords on the whole keyboard. All the others are inversions of them.</p><p>In minor keys it sits on the leading tone and works as an especially dramatic dominant. Beethoven uses it a lot, for example in the opening of the <a href="#beethoven-pathetique-1">Pathétique Sonata</a>.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:Am\n[^G,B,DF] [A,CEA] |]\n',
+          caption: `G♯ diminished seventh resolving to A minor.`,
+          keys: [[56, 59, 62, 65], [57, 60, 64, 69]]
+        }
+      }
+    ],
+    quiz: [
+      { q: `What is the difference between C7 and Cmaj7?`, options: [`The third`, `The fifth`, `The seventh`], answer: 2, explain: `C7 has a minor seventh (B♭), Cmaj7 a major seventh (B).` },
+      { q: `What is ii–V–I in G major?`, options: [`Am7 – D7 – Gmaj7`, `Dm7 – G7 – Cmaj7`, `Bm7 – E7 – Gmaj7`], answer: 0, explain: `The second degree of G is A, and the fifth is D.` },
+      { q: `An inverted seventh chord contains a second. Which of its notes is the root?`, options: [`The lower one`, `The upper one`, `It depends on the inversion`], answer: 1, explain: `The second lies between the seventh and the root above it.` },
+      { q: `A piece in C major shows an F♯ rising to G. Which chord is likely there?`, options: [`F7`, `D7`, `Dm7`], answer: 1, explain: `D7 (D–F♯–A–C) is the dominant of G.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 10
+  {
+    id: 'cadences',
+    title: `Cadences and Progressions`,
+    summary: `How a musical sentence ends, and the progressions that turn up in almost every piece.`,
+    sections: [
+      {
+        heading: `Authentic Cadence: V–I`,
+        html: `<p>A <b>cadence</b> is the end of a musical phrase, like punctuation. The strongest is the <b>authentic cadence</b>: dominant to tonic, V–I. It is a full stop.</p><p>It is strongest when the bass leaps from the fifth degree to the first and the melody ends on the tonic.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C clef=bass\n[G,,D,G,B,] [C,,C,E,C] |]\n',
+          caption: `G major, then C major. B rises to C, and the bass falls to C.`,
+          keys: [[43, 50, 55, 59], [36, 48, 52, 60]]
+        }
+      },
+      {
+        heading: `Plagal Cadence: IV–I`,
+        html: `<p>The <b>plagal cadence</b> reaches the tonic from the subdominant, IV–I. It is gentler because it has no leading tone.</p><p>You know it from the "Amen" at the end of hymns, which is why it is also called the Amen cadence. It is very common in rock and gospel too.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C clef=bass\n[F,,C,F,A,] [C,,C,E,G,] |]\n',
+          caption: `F major, then C major.`,
+          keys: [[41, 48, 53, 57], [36, 48, 52, 55]]
+        }
+      },
+      {
+        heading: `Half and Deceptive Cadences`,
+        html: `<p>A <b>half cadence</b> stops on V. It is a comma or a question mark: clearly there is more to come. The first phrase of a question-and-answer pair often ends this way.</p><p>A <b>deceptive cadence</b> prepares V–I, but <b>vi</b> arrives instead of I. The ear expects home and gets a minor chord. Composers use it to stretch a phrase.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C clef=bass\n[C,E,G,] [G,,B,,D,G,] | [G,,D,G,B,] [A,,C,E,C] |]\n',
+          caption: `Bar 1: a half cadence, I–V. Bar 2: a deceptive cadence, V–vi.`,
+          keys: [[48, 52, 55], [43, 47, 50, 55], [43, 50, 55, 59], [45, 48, 52, 60]]
+        }
+      },
+      {
+        heading: `Progressions Worth Having in Your Hands`,
+        html: `<ul><li><b>I–V–vi–IV</b>: the basis of thousands of pop songs.</li><li><b>I–vi–IV–V</b>: fifties ballads.</li><li><b>I–V–vi–iii–IV–I–IV–V</b>: <a href="#pachelbel-canon">Pachelbel's Canon</a>.</li><li><b>ii–V–I</b>: jazz.</li></ul><p>Practice each one in at least three keys, using the nearest inversions so your hand moves as little as possible.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:C\n[CEG] [B,DG] | [CEA] [CFA] |]\n',
+          caption: `I–V–vi–IV in C major with close inversions: C, G, A minor, F.`,
+          keys: [[60, 64, 67], [59, 62, 67], [60, 64, 69], [60, 65, 69]]
+        }
+      },
+      {
+        heading: `In Minor Keys`,
+        html: `<p>In minor, the dominant is almost always <b>major</b>: the seventh degree is raised to create a leading tone. This is where the harmonic minor scale comes from.</p><p>The basic progression is i–iv–V–i. In A minor: A minor, D minor, E major (with G♯), A minor.</p>`,
+        example: {
+          abc: 'X:1\nL:1/2\nM:4/4\nK:Am\n[A,CE] [A,DF] | [^G,B,E] [A,CE] |]\n',
+          caption: `i–iv–V–i in A minor. G♯ returns to A.`,
+          keys: [[57, 60, 64], [57, 62, 65], [56, 59, 64], [57, 60, 64]]
+        }
+      }
+    ],
+    quiz: [
+      { q: `Which cadence sounds completely finished?`, options: [`Half cadence`, `Authentic cadence`, `Deceptive cadence`], answer: 1, explain: `V–I is the strongest ending.` },
+      { q: `After V, vi arrives instead of I. What is this?`, options: [`Plagal cadence`, `Half cadence`, `Deceptive cadence`], answer: 2, explain: `The ear expects I and gets a minor chord.` },
+      { q: `What is the usual dominant in D minor?`, options: [`A major`, `A minor`, `G major`], answer: 0, explain: `The fifth degree is A, and the leading tone C♯ makes the chord major.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 11
+  {
+    id: 'accompaniment',
+    title: `Left-Hand Patterns`,
+    summary: `Waltz, wide arpeggio, and stride: how one chord becomes an accompaniment.`,
+    sections: [
+      {
+        heading: `From Chord to Pattern`,
+        html: `<p>Most left-hand accompaniments are a chord played in pieces. Once you recognize the chord, you no longer read every note: you read one pattern per bar.</p><p>A good exercise for a new piece: first play the left hand as <b>solid chords</b>, one for each change of harmony. Break them up as written only after your hand knows the positions.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C clef=bass\n[C,4E,4G,4] C,E,G,C |]\n',
+          caption: `The same C chord, first solid, then broken.`,
+          keys: [[48, 52, 55], 48, 52, 55, 60]
+        }
+      },
+      {
+        heading: `Waltz`,
+        html: `<p>A bass note on beat one, light chords on beats two and three. <b>The bass leads</b>: give it weight, and keep the chords soft and short.</p><p>The hard part is the leap. Move your hand right after the bass note, before you need the chord, and look at where you are going, not where you came from.</p><p>To practice: <a href="#chopin-waltz-a-minor">Chopin's Waltz in A minor</a>, left hand only.</p>`,
+        example: {
+          abc: 'X:1\nL:1/4\nM:3/4\nK:C clef=bass\nC, [E,G,] [E,G,] | G,, [D,F,] [D,F,] | C,3 |]\n',
+          caption: `A waltz pattern: C major, G7, and an ending.`,
+          keys: [48, [52, 55], [52, 55], 43, [50, 53], [50, 53], 48]
+        }
+      },
+      {
+        heading: `Wide Arpeggio`,
+        html: `<p>In Chopin and Liszt the accompaniment spreads over more than an octave: root, fifth, octave, then the third on top. The sound is full, and the pedal joins it together.</p><p>Don't try to stretch your hand over the whole span. The hand <b>travels</b> with the line, and the wrist draws an arc.</p><p>To practice: the <a href="#chopin-nocturne-72-1">Nocturne in E minor</a>, or arpeggios in the <a href="#scales">Scales</a> tab.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:6/8\nK:C clef=bass\nC,G,C ECG, | C,6 |]\n',
+          caption: `C–G–C–E and back: a tenth in the left hand.`,
+          keys: [48, 55, 60, 64, 60, 55, 48]
+        }
+      },
+      {
+        heading: `Stride`,
+        html: `<p><b>Stride</b> is the ragtime accompaniment: a low bass note on the beat, a chord in the middle of the keyboard between beats. The bass usually alternates between root and fifth.</p><p>Practice only the leaps, without the right hand, until they are secure without looking. The left hand is the drum: it doesn't slow down even when the right hand gets tangled.</p><p>To practice: <a href="#joplin-entertainer">The Entertainer</a>.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:2/4\nK:C clef=bass\nC,, [E,G,C] G,, [E,G,C] | C,,4 |]\n',
+          caption: `Bass, chord, bass, chord: low C, chord, low G, chord.`,
+          keys: [36, [52, 55, 60], 43, [52, 55, 60], 36]
+        }
+      }
+    ],
+    quiz: [
+      { q: `In a waltz pattern, what should be loudest in the left hand?`, options: [`The bass on beat one`, `The chord on beat two`, `The chord on beat three`], answer: 0, explain: `The bass carries the harmony and the beat. The chords stay in the background.` },
+      { q: `What is worth doing first with a broken accompaniment in a new piece?`, options: [`Play it fast and fix it later`, `Play each bar as a solid chord`, `Learn the right-hand fingering first`], answer: 1, explain: `Your hand learns the positions, and breaking them up then comes almost by itself.` },
+      { q: `Where do the chords fall in stride?`, options: [`On the beats`, `Between the beats`, `Only at the end of the bar`], answer: 1, explain: `The bass is on the beat, the chord on the "and".` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 12
+  {
+    id: 'syncopation',
+    title: `Syncopation, Triplets, and Polyrhythm`,
+    summary: `Rhythms that pull away from the beat: ragtime, swing, and three against two.`,
+    sections: [
+      {
+        heading: `Triplets`,
+        html: `<p>A <b>triplet</b> is three equal notes in the time of two, marked with a 3. An eighth-note triplet fills one quarter-note beat.</p><p>Count "tri-po-let" on every beat. The usual mistake is two quick notes and a long one. All three are exactly equal.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C\nC2 (3CDE G2 (3FED | C8 |]\n',
+          caption: `Quarter, triplet, quarter, triplet.`,
+          keys: [60, 60, 62, 64, 67, 65, 64, 62, 60]
+        }
+      },
+      {
+        heading: `Syncopation`,
+        html: `<p><b>Syncopation</b> puts the accent where the ear doesn't expect it: between the beats, or on a weak beat held across a strong one.</p><p>To learn such a rhythm, tap the beat with your foot and count aloud "one and two and three and four and". Clap the rhythm before you touch the piano.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C\nG2 G4 G2 | G G2 G2 G2 G | G8 |]\n',
+          caption: `Bar 1: quarter, half, quarter. Bar 2: almost every note falls on an "and".`,
+          keys: [67, 67, 67, 67, 67, 67, 67, 67, 67]
+        }
+      },
+      {
+        heading: `Ragtime`,
+        html: `<p>In ragtime the left hand keeps a steady beat while the right hand plays syncopations above it. The signature pattern is <b>short-long-short</b>: sixteenth, eighth, sixteenth.</p><p>Joplin printed on his scores that ragtime should not be played fast. Start slowly, with completely exact rhythm.</p><p>To practice: <a href="#joplin-maple-leaf-rag">Maple Leaf Rag</a>, <a href="#joplin-solace">Solace</a>.</p>`,
+        example: {
+          abc: 'X:1\nL:1/16\nM:2/4\nK:C\nCE2C G2E2 | c8 |]\n',
+          caption: `Short-long-short, then two eighth notes.`,
+          keys: [60, 64, 60, 67, 64, 72]
+        }
+      },
+      {
+        heading: `Swing`,
+        html: `<p>In jazz the eighth notes are written evenly but played <b>long-short</b>: the first lasts about two thirds of the beat, the second one third. It is close to a triplet with its first two notes tied.</p><p>The top of the page usually says Swing. The faster the tempo, the more even the eighth notes become.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:12/8\nK:C\nC2E G2A c2A G2E | C12 |]\n',
+          caption: `How swung eighth notes sound, written out exactly in 12/8.`,
+          keys: [60, 64, 67, 69, 72, 69, 67, 64, 60]
+        }
+      },
+      {
+        heading: `Three Against Two`,
+        html: `<p>One hand plays three notes while the other plays two. Don't calculate each hand separately: learn the <b>combined rhythm</b>.</p><p>The order is <b>together, right, left, right</b>. Tap it on the table until it flows, and only then move to the piano.</p><p>To practice: <a href="#debussy-arabesque-1">Debussy's Arabesque No. 1</a>. The next step is four against three, in the <a href="#chopin-fantaisie-impromptu">Fantaisie-Impromptu</a>.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:3/4\nK:C\n[C2c2] cC c2 | [C2c2] cC c2 |]\n',
+          caption: `The combined rhythm: the high C plays three, the low C plays two.`,
+          keys: [[60, 72], 72, 60, 72, [60, 72], 72, 60, 72]
+        }
+      }
+    ],
+    quiz: [
+      { q: `How long does an eighth-note triplet last?`, options: [`One quarter-note beat`, `A beat and a half`, `Two beats`], answer: 0, explain: `Three eighths in the time of two, which is one quarter note.` },
+      { q: `What is the order in three (right) against two (left)?`, options: [`Together, left, right, left`, `Together, right, left, right`, `Right, left, right, together`], answer: 1, explain: `The second left-hand note falls exactly halfway, between the right hand's second and third.` },
+      { q: `How are swing eighth notes played?`, options: [`Evenly`, `Short-long`, `Long-short`], answer: 2, explain: `About two thirds and one third of the beat.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 13
+  {
+    id: 'expression',
+    title: `Expression: Dynamics, Touch, Pedal, and Ornaments`,
+    summary: `The signs around the notes, and what your hands do about them.`,
+    sections: [
+      {
+        heading: `Dynamics and Tempo`,
+        html: `<p>From soft to loud: <b>pp, p, mp, mf, f, ff</b>. <em>Crescendo</em> means gradually louder, <em>diminuendo</em> gradually softer. These are relative, not absolute: decide on your p first, and measure the rest from it.</p><p>Tempo words, slow to fast: Largo, Adagio, Andante, Moderato, Allegro, Presto. <b>rit.</b> means slow down, <b>a tempo</b> means return to speed.</p><p>And one sign you already know: the <b>fermata</b> 𝄐, an arc with a dot. Hold the note as long as you like, just as this app waits for you.</p>`
+      },
+      {
+        heading: `Legato and Staccato`,
+        html: `<p><b>Legato</b> (a slur over the notes): each note lasts until the next one begins, with no gap. Release a key only when the next is already down.</p><p><b>Staccato</b> (a dot above or below the note): short, about half the written value. The motion is small and quick, and the hand stays close to the keys.</p><p>A curve joining two notes of the <b>same pitch</b> is something else: a tie. Play once and hold.</p>`,
+        example: {
+          abc: 'X:1\nL:1/8\nM:4/4\nK:C\nC2 D2 E2 F2 | Gz Az Bz cz |]\n',
+          caption: `Bar 1 as in legato. Bar 2: how staccato quarter notes sound, written as eighths and rests.`,
+          keys: [60, 62, 64, 65, 67, 69, 71, 72]
+        }
+      },
+      {
+        heading: `Pedal`,
+        html: `<p>The right pedal sustains every note. It is marked <b>Ped.</b> with an asterisk for release, or with a line under the staff.</p><p>The basic technique is <b>syncopated pedaling</b>: play the new chord, and right <b>after</b> it lift the pedal and press again. Your ears decide: if it sounds blurred, change more often.</p><p>The simple rule: change the pedal whenever the harmony changes. To practice: <a href="#chopin-prelude-4">Chopin's Prelude in E minor</a>.</p><p>When you play here through the microphone, a lot of pedal makes detection harder. While learning the notes, leave it out.</p>`
+      },
+      {
+        heading: `Ornaments`,
+        html: `<ul><li><b>Trill</b> (tr): rapid alternation with the note above. In Baroque music it starts on the upper note.</li><li><b>Turn</b> (∽): the note above, the note, the note below, the note.</li><li><b>Mordent</b>: the note, the note below, the note.</li><li><b>Appoggiatura and grace notes</b>: a small note before the main one.</li></ul><p>Learn the piece <b>without ornaments</b> first. Once the rhythm is steady, add them without moving the beat. The app doesn't wait for grace notes, so you can play them or skip them.</p>`,
+        example: {
+          abc: 'X:1\nL:1/16\nM:4/4\nK:C\nAGAGAGAG AG^FG G^FG2 |]\n',
+          caption: `On G, written out in full: a trill starting from above, a turn, and a mordent.`,
+          keys: [69, 67, 69, 67, 69, 67, 69, 67, 69, 67, 66, 67, 67, 66, 67]
+        }
+      },
+      {
+        heading: `Bringing Out the Melody`,
+        html: `<p>In most pieces the melody and accompaniment are not equally loud. This is hardest when one hand plays both.</p><ol><li>Play the melody alone, the way you want to hear it.</li><li>Add the accompaniment <b>too softly</b>, almost silent.</li><li>Shift the weight of your hand toward the finger playing the melody, usually the fourth or fifth.</li></ol><p>To practice: <a href="#schumann-melody">Schumann's Melody</a>, then the <a href="#beethoven-pathetique-2">second movement of the Pathétique</a>.</p>`
+      }
+    ],
+    quiz: [
+      { q: `When do you change the pedal in syncopated pedaling?`, options: [`Just before the new chord`, `Together with the new chord`, `Right after the new chord`], answer: 2, explain: `That leaves no gap in the sound, and the previous chord doesn't blur in.` },
+      { q: `A curve joins two Gs of the same pitch. What do you do?`, options: [`Play twice, legato`, `Play once and hold`, `Play the second one staccato`], answer: 1, explain: `It is a tie: the two note values add up.` },
+      { q: `What does a tempo mean?`, options: [`Return to the previous speed`, `Speed up`, `Play freely`], answer: 0, explain: `It usually follows a rit. or a free passage.` }
+    ]
+  },
+
+  // ---------------------------------------------------------------- 14
+  {
+    id: 'practice',
+    title: `How to Practice`,
+    summary: `Small sections, slow then fast, and how the app helps.`,
+    sections: [
+      {
+        heading: `A Small Section, Not the Whole Piece`,
+        html: `<p>Playing a piece from start to finish over and over mostly strengthens what already works. Progress is in two to four hard bars.</p><p>The app remembers where you slipped or got stuck. At the end of a piece, or in the settings on the practice screen, you will find <b>your hard bars</b>. Tap one to loop exactly that spot. A bar you play cleanly two or three times drops off the list.</p>`
+      },
+      {
+        heading: `Slow, Then a Little Faster`,
+        html: `<ol><li>Loop the section.</li><li>Choose a speed at which you play <b>without mistakes</b>. Usually 50% or 60%.</li><li>Press "Tempo". After a round with 90% or more on time, the speed goes up 5% by itself. After a weak round it goes down.</li></ol><p>If you are tense or your hand is cramped, it is too fast, even if the notes are right.</p>`
+      },
+      {
+        heading: `Hands Separately, Then Together`,
+        html: `<p>Play each hand alone until it is secure. When you choose one hand, the app plays the other, so you hear how the parts fit.</p><p>When you put them together, drop the speed by at least 20%. That is not a step back: coordinating the hands is a skill of its own.</p>`
+      },
+      {
+        heading: `Fast Passages: Change the Rhythm`,
+        html: `<p>When a fast run comes out uneven, play it in dotted rhythms: <b>long-short</b>, then <b>short-long</b>. Every pair of notes gets one quick move and one moment to think.</p><p>After both rounds, return to the written rhythm. It usually comes out smoother.</p>`,
+        example: {
+          abc: 'X:1\nL:1/16\nM:4/4\nK:C\nC2D2E2F2 G2F2E2D2 | C3D E3F G3F E3D | CD3 EF3 GF3 ED3 | C16 |]\n',
+          caption: `The same notes: even, long-short, short-long.`,
+          keys: [60, 62, 64, 65, 67, 65, 64, 62, 60, 62, 64, 65, 67, 65, 64, 62, 60, 62, 64, 65, 67, 65, 64, 62, 60]
+        }
+      },
+      {
+        heading: `From the End Backward`,
+        html: `<p>Learn the last bar of the section. Then the last two, then three. You are always playing <b>into</b> something you already know, and the ending is no longer the weak part.</p><p>It also fixes the problem where every bar is fine alone but the joins between them get stuck.</p>`
+      },
+      {
+        heading: `Short and Daily`,
+        html: `<p>Twenty minutes a day beats two hours once a week: the brain processes the movements between sessions, mostly during sleep.</p><p>A 20-minute plan:</p><ol><li>3 minutes: a scale or arpeggio in the key of your piece.</li><li>10 minutes: two hard bars, looped.</li><li>4 minutes: play the piece without stopping.</li><li>3 minutes: sight-reading, or something you simply enjoy.</li></ol><p>Your practice time and daily streak appear on the Pieces screen.</p>`
+      }
+    ],
+    quiz: [
+      { q: `You looped at 60% and missed a third of the notes. What now?`, options: [`Keep the same speed until it works`, `Slow down`, `Move on to the next bars`], answer: 1, explain: `Repeating with mistakes teaches the mistakes. Slow down until it is clean.` },
+      { q: `Why learn a section from the end backward?`, options: [`The end is always harder`, `To always play into something familiar`, `To remember the note names`], answer: 1, explain: `Your confidence grows as you go, and the joins get practiced.` },
+      { q: `Which works best over a week?`, options: [`Two hours on Saturday`, `20 minutes almost every day`, `An hour twice a week`], answer: 1, explain: `Short repetitions with breaks between them are remembered better.` }
     ]
   }
 ];

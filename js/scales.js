@@ -15,7 +15,10 @@ export const TYPES = {
   harmonic: { he: 'מינור הרמוני', en: 'Harmonic minor', steps: [2, 1, 2, 2, 1, 3, 1] },
   melodic: { he: 'מינור מלודי', en: 'Melodic minor', steps: [2, 1, 2, 2, 2, 2, 1] }, // ascending; descends as natural minor
   chromatic: { he: 'כרומטי', en: 'Chromatic', steps: null },
+  arpMajor: { he: "ארפג'ו מז'ור", en: 'Major arpeggio', steps: [4, 3, 5], letters: [2, 2, 3] },
+  arpMinor: { he: "ארפג'ו מינור", en: 'Minor arpeggio', steps: [3, 4, 5], letters: [2, 2, 3] },
 };
+const isMajor = type => type === 'major' || type === 'arpMajor';
 
 // Standard one-octave fingerings, ascending, tonic to tonic (ABRSM). [right hand, left hand]
 const MAJOR_FING = {
@@ -28,13 +31,17 @@ const MINOR_FING = { // natural, harmonic and melodic minor share these
   G: ['12312345', '54321321'], C: ['12312345', '54321321'], F: ['12341234', '54321321'],
   'F#': ['34123123', '43213214'], 'C#': ['34123123', '32143213'],
 };
+const W = ['1235', '5421'], W3 = ['1235', '5321'], BK = ['4124', '2142']; // arpeggios from a white key, and from a black one
+const ARP_MAJOR = { C: W, G: W, F: W, D: W3, A: W3, E: W3, B: W3, 'F#': W3, Db: BK, Ab: BK, Eb: BK, Bb: ['4124', '3213'] };
+const ARP_MINOR = { A: W, E: W, B: W, D: W, G: W, C: W, F: W, 'F#': BK, 'C#': BK };
+const FING = { major: MAJOR_FING, arpMajor: ARP_MAJOR, arpMinor: ARP_MINOR };
 // key signature: number of sharps (+) or flats (−) of each major key
 const FIFTHS = { C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, 'F#': 6, 'C#': 7, F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6, Cb: -7 };
 const RELATIVE_MAJOR = { A: 'C', E: 'G', B: 'D', 'F#': 'A', 'C#': 'E', D: 'F', G: 'Bb', C: 'Eb', F: 'Ab' };
 
 export const MAJOR_KEYS = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'Db', 'Ab', 'Eb', 'Bb', 'F']; // circle of fifths
 export const MINOR_KEYS = ['A', 'E', 'B', 'F#', 'C#', 'D', 'G', 'C', 'F'];
-export const keysFor = type => (type === 'major' ? MAJOR_KEYS : type === 'chromatic' ? ['C'] : MINOR_KEYS);
+export const keysFor = type => (isMajor(type) ? MAJOR_KEYS : type === 'chromatic' ? ['C'] : MINOR_KEYS);
 const parse = k => ({ letter: k[0], alter: k[1] === '#' ? 1 : k[1] === 'b' ? -1 : 0 });
 export const keyHe = k => { const { letter, alter } = parse(k); return spellHe(letter, alter); };
 export const keyEn = k => { const { letter, alter } = parse(k); return spellEn(letter, alter); };
@@ -48,16 +55,16 @@ function signature(fifths) {
   return sig;
 }
 
-// One octave ascending (8 notes) as {letter, alter, octave, midi}; tonic placed in `octave`.
+// One octave ascending (8 notes; an arpeggio has 4) as {letter, alter, octave, midi}; tonic placed in `octave`.
 export function spell(key, type, octave) {
   const { letter, alter } = parse(key), steps = TYPES[type].steps;
   let midi = (octave + 1) * 12 + LETTER_PC[letter] + alter, li = LETTERS.indexOf(letter), oct = octave;
   const out = [{ letter, alter, octave: oct, midi }];
-  for (const s of steps) {
-    midi += s; li++; if (li === 7) { li = 0; oct++; }
+  steps.forEach((s, i) => {
+    midi += s; li += TYPES[type].letters?.[i] ?? 1; if (li >= 7) { li -= 7; oct++; }
     const L = LETTERS[li], natural = (oct + 1) * 12 + LETTER_PC[L];
     out.push({ letter: L, alter: midi - natural, octave: oct, midi });
-  }
+  });
   return out;
 }
 const fromMidi = (midi, flats) => { // chromatic spelling
@@ -78,14 +85,14 @@ export function scaleNotes(key, type, hand, octaves, startOctave) {
     all[0].finger = 1; all[all.length - 1].finger = 1;
     return all;
   }
-  const table = (type === 'major' ? MAJOR_FING : MINOR_FING)[key];
+  const table = (FING[type] || MINOR_FING)[key], size = TYPES[type].steps.length;
   const p = (table ? table[hand === 'R' ? 0 : 1] : '12312345').split('').map(Number);
   const up = [];
   for (let o = 0; o < octaves; o++) {
     const oct = spell(key, type, startOctave + o);
-    oct.slice(0, 7).forEach((n, i) => up.push({ ...n, finger: i === 0 && o > 0 ? (p[0] === 5 ? p[7] : p[0]) : p[i] }));
+    oct.slice(0, size).forEach((n, i) => up.push({ ...n, finger: i === 0 && o > 0 ? (p[0] === 5 ? p[size] : p[0]) : p[i] }));
   }
-  const top = spell(key, type, startOctave + octaves - 1)[7]; up.push({ ...top, finger: p[7] });
+  const top = spell(key, type, startOctave + octaves - 1)[size]; up.push({ ...top, finger: p[size] });
   // coming down: same fingers in reverse; melodic minor comes down as natural minor (same fingering)
   const down = [];
   for (let i = up.length - 2; i >= 0; i--) {
@@ -131,7 +138,7 @@ export function toMusicXML({ title, fifths = 0, rh = [], lh = [], beats = 4 }) {
 
 // A scale exercise as a practice "piece" (same shape as library entries, with the score inline).
 export function scalePiece(key, type, hands, octaves) {
-  const fifths = type === 'chromatic' ? 0 : FIFTHS[type === 'major' ? key : RELATIVE_MAJOR[key]] ?? 0;
+  const fifths = type === 'chromatic' ? 0 : FIFTHS[isMajor(type) ? key : RELATIVE_MAJOR[key]] ?? 0;
   const rhStart = 4, lhStart = 3; // tonic in the 4th octave for the right hand, an octave lower for the left
   const rh = hands === 'L' ? [] : scaleNotes(key, type, 'R', octaves, rhStart);
   const lh = hands === 'R' ? [] : scaleNotes(key, type, 'L', octaves, lhStart);
@@ -139,9 +146,10 @@ export function scalePiece(key, type, hands, octaves) {
   const name = type === 'chromatic' ? 'סולם כרומטי' : `${keyHe(key)} ${TYPES[type].he}`;
   const handsHe = { R: 'יד ימין', L: 'יד שמאל', both: 'שתי ידיים' }[hands];
   const handsEn = { R: 'Right hand', L: 'Left hand', both: 'Both hands' }[hands];
-  const titleEn = type === 'chromatic' ? 'Chromatic scale' : `${keyEn(key)} ${type === 'major' ? 'major' : type + ' minor'} scale`;
+  const arp = !!TYPES[type].letters;
+  const titleEn = type === 'chromatic' ? 'Chromatic scale' : arp ? `${keyEn(key)} ${isMajor(type) ? 'major' : 'minor'} arpeggio` : `${keyEn(key)} ${type === 'major' ? 'major' : type + ' minor'} scale`;
   return {
-    id: `scale-${type}-${key}-${hands}-${octaves}`, titleHe: `סולם ${name}`, title: titleEn,
+    id: `scale-${type}-${key}-${hands}-${octaves}`, titleHe: arp ? `ארפג'ו ${keyHe(key)} ${isMajor(type) ? "מז'ור" : 'מינור'}` : `סולם ${name}`, title: titleEn,
     composerHe: `${handsHe} · ${octaves === 1 ? 'אוקטבה אחת' : `${octaves} אוקטבות`}`,
     composer: `${handsEn} · ${octaves === 1 ? '1 octave' : `${octaves} octaves`}`, format: 'musicxml', scale: true,
     data: toMusicXML({ title: titleEn, fifths, rh, lh }),

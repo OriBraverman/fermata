@@ -26,6 +26,19 @@
   "license": "CC0 1.0"
  },
  {
+  "id": "beethoven-ode-to-joy",
+  "title": "Ode to Joy (theme from Symphony No. 9)",
+  "titleHe": "אודה לשמחה (מתוך הסימפוניה התשיעית)",
+  "composer": "L. van Beethoven",
+  "composerHe": "בטהובן",
+  "file": "beethoven-ode-to-joy.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/27986887/scores/5945055",
+  "license": "CC0 1.0"
+ },
+ {
   "id": "burgmuller-arabesque",
   "title": "Arabesque, Op. 100 No. 2",
   "titleHe": "ערבסק, אופ' 100 מס' 2",
@@ -49,6 +62,45 @@
   "level": 1,
   "hasFingering": true,
   "source": "https://musescore.com/user/33905371/scores/6403205",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "silent-night",
+  "title": "Silent Night",
+  "titleHe": "לילה שקט",
+  "composer": "F.X. Gruber",
+  "composerHe": "גרובר",
+  "file": "silent-night.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/31224879/scores/5861107",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "strauss-blue-danube-easy",
+  "title": "The Blue Danube (theme)",
+  "titleHe": "הדנובה הכחולה (נושא)",
+  "composer": "J. Strauss II",
+  "composerHe": "שטראוס",
+  "file": "strauss-blue-danube-easy.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33845474/scores/5944380",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "mozart-minuet-k2",
+  "title": "Minuet in F major, K. 2",
+  "titleHe": "מינואט בפה מז'ור, K. 2",
+  "composer": "W.A. Mozart",
+  "composerHe": "מוצרט",
+  "file": "mozart-minuet-k2.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/40687/scores/58882",
   "license": "CC0 1.0"
  },
  {
@@ -130,6 +182,71 @@
   "license": "CC0 1.0"
  },
  {
+  "id": "greensleeves",
+  "title": "Greensleeves",
+  "titleHe": "שרוולים ירוקים (Greensleeves)",
+  "composer": "Traditional English",
+  "composerHe": "עממי אנגלי",
+  "file": "greensleeves.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "hasFingering": true,
+  "source": "https://musescore.com/user/27702055/scores/6117714",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "twinkle",
+  "title": "Twinkle, Twinkle, Little Star",
+  "titleHe": "נצנץ כוכב קטן",
+  "composer": "Traditional French",
+  "composerHe": "עממי צרפתי",
+  "file": "twinkle.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "hasFingering": true,
+  "source": "https://musescore.com/user/110059/scores/1525331",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "amazing-grace",
+  "title": "Amazing Grace",
+  "titleHe": "חסד מופלא (Amazing Grace)",
+  "composer": "Traditional American",
+  "composerHe": "עממי אמריקאי",
+  "file": "amazing-grace.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "hasFingering": true,
+  "source": "https://musescore.com/user/2018/scores/1937",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "maoz-tzur",
+  "title": "Maoz Tzur (melody)",
+  "titleHe": "מעוז צור (מנגינה)",
+  "composer": "Traditional Jewish",
+  "composerHe": "עממי יהודי",
+  "file": "maoz-tzur.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/18819762/scores/5006138",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "hava-nagila",
+  "title": "Hava Nagila (melody)",
+  "titleHe": "הבה נגילה (מנגינה)",
+  "composer": "Traditional Jewish",
+  "composerHe": "עממי יהודי",
+  "file": "hava-nagila.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/10599137/scores/5075328",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
   "id": "bach-prelude-c-minor-999",
   "title": "Little Prelude in C minor, BWV 999",
   "titleHe": "פרלוד קטן בדו מינור, BWV 999",
@@ -154,6 +271,19 @@
   "hasFingering": false,
   "source": "https://musescore.com/user/101554/scores/117279",
   "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "burgmuller-clear-stream",
+  "title": "The Clear Stream, Op. 100 No. 7",
+  "titleHe": "הזרם הצלול, אופ' 100 מס' 7",
+  "composer": "F. Burgmüller",
+  "composerHe": "בורגמילר",
+  "file": "burgmuller-clear-stream.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": true,
+  "source": "https://musescore.com/user/33905371/scores/6344453",
+  "license": "CC0 1.0"
  },
  {
   "id": "chopin-prelude-7",
@@ -208,6 +338,32 @@
   "license": "CC0 1.0"
  },
  {
+  "id": "clementi-sonatina-36-1",
+  "title": "Sonatina in C major, Op. 36 No. 1 – I",
+  "titleHe": "סונטינה בדו מז'ור, אופ' 36 מס' 1 – פרק 1",
+  "composer": "M. Clementi",
+  "composerHe": "קלמנטי",
+  "file": "clementi-sonatina-36-1.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/2641386/scores/1041506",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "hatikvah",
+  "title": "Hatikvah",
+  "titleHe": "התקווה",
+  "composer": "S. Cohen",
+  "composerHe": "שמואל כהן",
+  "file": "hatikvah.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/460006/scores/4072086",
+  "license": "CC0 1.0"
+ },
+ {
   "id": "debussy-little-shepherd",
   "title": "The Little Shepherd (Children's Corner)",
   "titleHe": "הרועה הקטן (פינת הילדים)",
@@ -219,6 +375,32 @@
   "hasFingering": false,
   "source": "https://musescore.com/user/5/scores/29517",
   "license": "CC0 1.0"
+ },
+ {
+  "id": "diabelli-sonatina-168-1",
+  "title": "Sonatina in F major, Op. 168 No. 1 – I",
+  "titleHe": "סונטינה בפה מז'ור, אופ' 168 מס' 1 – פרק 1",
+  "composer": "A. Diabelli",
+  "composerHe": "דיאבלי",
+  "file": "diabelli-sonatina-168-1.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": true,
+  "source": "https://musescore.com/user/27021897/scores/6334153",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "flies-wiegenlied",
+  "title": "Wiegenlied (Lullaby), K. 350",
+  "titleHe": "שיר ערש, K. 350",
+  "composer": "B. Flies (attr. Mozart)",
+  "composerHe": "פליס (מיוחס למוצרט)",
+  "file": "flies-wiegenlied.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/3211221/scores/962866",
+  "license": "Public Domain (PDM 1.0)"
  },
  {
   "id": "grieg-arietta",
@@ -247,6 +429,32 @@
   "license": "CC0 1.0"
  },
  {
+  "id": "grieg-morning-mood",
+  "title": "Morning Mood (Peer Gynt)",
+  "titleHe": "בוקר (פר גינט)",
+  "composer": "E. Grieg",
+  "composerHe": "גריג",
+  "file": "grieg-morning-mood.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/24874741/scores/4812602",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "handel-sarabande",
+  "title": "Sarabande in D minor, HWV 437",
+  "titleHe": "סרבנדה ברה מינור, HWV 437",
+  "composer": "G.F. Handel",
+  "composerHe": "הנדל",
+  "file": "handel-sarabande.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": true,
+  "source": "https://musescore.com/user/50819/scores/83019",
+  "license": "CC0 1.0"
+ },
+ {
   "id": "kuhlau-sonatina-20-1",
   "title": "Sonatina in C major, Op. 20 No. 1 – I. Allegro",
   "titleHe": "סונטינה בדו מז'ור, אופ' 20 מס' 1 – פרק 1",
@@ -257,6 +465,32 @@
   "level": 2,
   "hasFingering": false,
   "source": "https://musescore.com/user/169715/scores/167583",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "carol-of-the-bells",
+  "title": "Carol of the Bells (Shchedryk)",
+  "titleHe": "שיר הפעמונים (שצ'דריק)",
+  "composer": "M. Leontovych",
+  "composerHe": "לאונטוביץ'",
+  "file": "carol-of-the-bells.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/6675881/scores/1660986",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "macdowell-wild-rose",
+  "title": "To a Wild Rose, Op. 51 No. 1",
+  "titleHe": "לוורד בר, אופ' 51 מס' 1",
+  "composer": "E. MacDowell",
+  "composerHe": "מקדאוול",
+  "file": "macdowell-wild-rose.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33644474/scores/5876486",
   "license": "CC0 1.0"
  },
  {
@@ -271,6 +505,19 @@
   "hasFingering": false,
   "source": "https://github.com/craigsapp/mozart-piano-sonatas/blob/main/kern/sonata11-1a.krn",
   "license": "CC BY-NC-SA 4.0"
+ },
+ {
+  "id": "pachelbel-canon",
+  "title": "Canon in D (easy)",
+  "titleHe": "קנון ברה מז'ור (קל)",
+  "composer": "J. Pachelbel",
+  "composerHe": "פכלבל",
+  "file": "pachelbel-canon.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": true,
+  "source": "https://musescore.com/user/3349846/scores/1376056",
+  "license": "Public Domain (PDM 1.0)"
  },
  {
   "id": "satie-gnossienne-1",
@@ -335,6 +582,71 @@
   "level": 2,
   "hasFingering": false,
   "source": "https://musescore.com/user/22249306/scores/4778176",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "schumann-sicilienne",
+  "title": "Sicilienne, Op. 68 No. 11",
+  "titleHe": "סיציליאנה, אופ' 68 מס' 11",
+  "composer": "R. Schumann",
+  "composerHe": "שומאן",
+  "file": "schumann-sicilienne.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": true,
+  "source": "https://musescore.com/user/31901603/scores/5930799",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "tchaikovsky-swan-lake",
+  "title": "Swan Lake (theme)",
+  "titleHe": "אגם הברבורים (נושא)",
+  "composer": "P.I. Tchaikovsky",
+  "composerHe": "צ'ייקובסקי",
+  "file": "tchaikovsky-swan-lake.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/30951925/scores/5964065",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "we-wish-you",
+  "title": "We Wish You a Merry Christmas",
+  "titleHe": "We Wish You a Merry Christmas",
+  "composer": "Traditional English",
+  "composerHe": "עממי אנגלי",
+  "file": "we-wish-you.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33417923/scores/5831983",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "korobeiniki",
+  "title": "Korobeiniki",
+  "titleHe": "קורובייניקי",
+  "composer": "Traditional Russian",
+  "composerHe": "עממי רוסי",
+  "file": "korobeiniki.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/31612550/scores/5881112",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "verdi-la-donna-e-mobile",
+  "title": "La donna è mobile (Rigoletto)",
+  "titleHe": "לה דונה א מובילה (ריגולטו)",
+  "composer": "G. Verdi",
+  "composerHe": "ורדי",
+  "file": "verdi-la-donna-e-mobile.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/101036/scores/5861778",
   "license": "CC0 1.0"
  },
  {
@@ -416,6 +728,19 @@
   "license": "CC0 1.0"
  },
  {
+  "id": "cpe-bach-solfeggietto",
+  "title": "Solfeggietto in C minor",
+  "titleHe": "סולפג'ייטו בדו מינור",
+  "composer": "C.P.E. Bach",
+  "composerHe": "ק.פ.ע. באך",
+  "file": "cpe-bach-solfeggietto.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/29238380/scores/5594990",
+  "license": "CC0 1.0"
+ },
+ {
   "id": "beethoven-fur-elise",
   "title": "Für Elise, WoO 59",
   "titleHe": "לאליזה",
@@ -466,6 +791,45 @@
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Beethoven/Piano_Sonatas/8-3/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
+ },
+ {
+  "id": "bizet-habanera",
+  "title": "Habanera (Carmen)",
+  "titleHe": "הבנרה (כרמן)",
+  "composer": "G. Bizet",
+  "composerHe": "ביזה",
+  "file": "bizet-habanera.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/7419661/scores/2473441",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "brahms-hungarian-5",
+  "title": "Hungarian Dance No. 5",
+  "titleHe": "ריקוד הונגרי מס' 5",
+  "composer": "J. Brahms",
+  "composerHe": "ברהמס",
+  "file": "brahms-hungarian-5.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/30572986/scores/6170806",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "burgmuller-agitato",
+  "title": "Agitato",
+  "titleHe": "אג'יטטו",
+  "composer": "F. Burgmüller",
+  "composerHe": "בורגמילר",
+  "file": "burgmuller-agitato.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/204733/scores/402716",
+  "license": "CC0 1.0"
  },
  {
   "id": "chopin-nocturne-c-sharp-minor",
@@ -572,6 +936,32 @@
   "license": "CC0 1.0"
  },
  {
+  "id": "czerny-299-1",
+  "title": "School of Velocity, Op. 299 No. 1",
+  "titleHe": "בית הספר למהירות, אופ' 299 מס' 1",
+  "composer": "C. Czerny",
+  "composerHe": "צ'רני",
+  "file": "czerny-299-1.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/37774/scores/55810",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "daquin-coucou",
+  "title": "Le Coucou",
+  "titleHe": "הקוקייה",
+  "composer": "L.-C. Daquin",
+  "composerHe": "דאקן",
+  "file": "daquin-coucou.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/27726/scores/62104",
+  "license": "CC0 1.0"
+ },
+ {
   "id": "debussy-arabesque-1",
   "title": "Arabesque No. 1, L. 66",
   "titleHe": "ערבסק מס' 1",
@@ -608,6 +998,84 @@
   "level": 3,
   "hasFingering": false,
   "source": "https://musescore.com/user/24069/scores/2749626",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "dvorak-humoresque",
+  "title": "Humoresque, Op. 101 No. 7",
+  "titleHe": "הומורסקה, אופ' 101 מס' 7",
+  "composer": "A. Dvořák",
+  "composerHe": "דבוז'ק",
+  "file": "dvorak-humoresque.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": true,
+  "source": "https://musescore.com/user/203038/scores/1486201",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "elgar-salut-damour",
+  "title": "Salut d'amour, Op. 12",
+  "titleHe": "ברכת אהבה (Salut d'amour), אופ' 12",
+  "composer": "E. Elgar",
+  "composerHe": "אלגר",
+  "file": "elgar-salut-damour.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/27344725/scores/5008111",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "elgar-nimrod",
+  "title": "Nimrod (Enigma Variations)",
+  "titleHe": "נמרוד (וריאציות אניגמה)",
+  "composer": "E. Elgar",
+  "composerHe": "אלגר",
+  "file": "elgar-nimrod.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/879881/scores/5062595",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "grieg-mountain-king",
+  "title": "In the Hall of the Mountain King (Peer Gynt)",
+  "titleHe": "בהיכל מלך ההרים (פר גינט)",
+  "composer": "E. Grieg",
+  "composerHe": "גריג",
+  "file": "grieg-mountain-king.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/1580161/scores/4836471",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "grieg-anitra",
+  "title": "Anitra's Dance (Peer Gynt)",
+  "titleHe": "הריקוד של אניטרה (פר גינט)",
+  "composer": "E. Grieg",
+  "composerHe": "גריג",
+  "file": "grieg-anitra.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/24069/scores/147716",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "handel-menuet-434",
+  "title": "Menuet in G minor, HWV 434",
+  "titleHe": "מינואט בסול מינור, HWV 434",
+  "composer": "G.F. Handel",
+  "composerHe": "הנדל",
+  "file": "handel-menuet-434.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/4887176/scores/6039484",
   "license": "CC0 1.0"
  },
  {
@@ -661,6 +1129,45 @@
   "hasFingering": false,
   "source": "https://github.com/craigsapp/joplin/blob/main/kern/entertainer.krn",
   "license": "CC BY-NC-SA 4.0"
+ },
+ {
+  "id": "joplin-pineapple-rag",
+  "title": "Pineapple Rag",
+  "titleHe": "פיינאפל ראג",
+  "composer": "S. Joplin",
+  "composerHe": "ג'ופלין",
+  "file": "joplin-pineapple-rag.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/428451/scores/332671",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "joplin-easy-winners",
+  "title": "The Easy Winners",
+  "titleHe": "האיזי וינרס",
+  "composer": "S. Joplin",
+  "composerHe": "ג'ופלין",
+  "file": "joplin-easy-winners.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/267666/scores/249321",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "liszt-consolation-4",
+  "title": "Consolation No. 4 in D-flat major",
+  "titleHe": "קונסולציה מס' 4 ברה במול מז'ור",
+  "composer": "F. Liszt",
+  "composerHe": "ליסט",
+  "file": "liszt-consolation-4.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33306646/scores/6346858",
+  "license": "CC0 1.0"
  },
  {
   "id": "mendelssohn-venetian-gondola",
@@ -741,6 +1248,45 @@
   "license": "CC BY-NC-SA 4.0"
  },
  {
+  "id": "pachelbel-canon-full",
+  "title": "Canon in D",
+  "titleHe": "קנון ברה מז'ור",
+  "composer": "J. Pachelbel",
+  "composerHe": "פכלבל",
+  "file": "pachelbel-canon-full.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/279246/scores/5653975",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "rameau-sauvages",
+  "title": "Les Sauvages",
+  "titleHe": "הפראים (Les Sauvages)",
+  "composer": "J.-P. Rameau",
+  "composerHe": "ראמו",
+  "file": "rameau-sauvages.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/4887176/scores/5969465",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "satie-gnossienne-3",
+  "title": "Gnossienne No. 3",
+  "titleHe": "גנוסיין מס' 3",
+  "composer": "E. Satie",
+  "composerHe": "סאטי",
+  "file": "satie-gnossienne-3.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/12463586/scores/3138556",
+  "license": "CC0 1.0"
+ },
+ {
   "id": "scarlatti-k27",
   "title": "Sonata in B minor, K. 27",
   "titleHe": "סונטה בסי מינור, K. 27",
@@ -765,6 +1311,19 @@
   "hasFingering": false,
   "source": "https://github.com/craigsapp/scarlatti-keyboard-sonatas/blob/main/kern/L366K001.krn",
   "license": "CC BY-NC-SA 4.0"
+ },
+ {
+  "id": "scarlatti-k208",
+  "title": "Sonata in A major, K. 208",
+  "titleHe": "סונטה בלה מז'ור, K. 208",
+  "composer": "D. Scarlatti",
+  "composerHe": "סקרלטי",
+  "file": "scarlatti-k208.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": true,
+  "source": "https://musescore.com/user/28364923/scores/5894834",
+  "license": "CC0 1.0"
  },
  {
   "id": "schubert-impromptu-90-3",
@@ -793,6 +1352,19 @@
   "license": "CC BY-NC-SA 4.0"
  },
  {
+  "id": "schubert-serenade",
+  "title": "Serenade (Ständchen), D. 957",
+  "titleHe": "סרנדה (Ständchen), D. 957",
+  "composer": "F. Schubert",
+  "composerHe": "שוברט",
+  "file": "schubert-serenade.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/2894671/scores/1976341",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
   "id": "tchaikovsky-october",
   "title": "October: Autumn Song, Op. 37a No. 10 (The Seasons)",
   "titleHe": "אוקטובר: שיר הסתיו (עונות השנה)",
@@ -804,6 +1376,19 @@
   "hasFingering": false,
   "source": "https://musescore.com/user/20994881/scores/5333841",
   "license": "CC0 1.0"
+ },
+ {
+  "id": "tchaikovsky-sugar-plum",
+  "title": "Dance of the Sugar Plum Fairy",
+  "titleHe": "ריקוד פיית הסוכר (מפצח האגוזים)",
+  "composer": "P.I. Tchaikovsky",
+  "composerHe": "צ'ייקובסקי",
+  "file": "tchaikovsky-sugar-plum.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/4541811/scores/1270291",
+  "license": "Public Domain (PDM 1.0)"
  },
  {
   "id": "beethoven-moonlight-3",
@@ -830,6 +1415,32 @@
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Beethoven/Piano_Sonatas/8-1/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
+ },
+ {
+  "id": "beethoven-tempest-3",
+  "title": "Sonata in D minor, Op. 31 No. 2 \"Tempest\" – III",
+  "titleHe": "סונטה ברה מינור, אופ' 31 מס' 2 \"הסערה\" – פרק 3",
+  "composer": "L. van Beethoven",
+  "composerHe": "בטהובן",
+  "file": "beethoven-tempest-3.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/30572986/scores/6360575",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "bizet-carmen-overture",
+  "title": "Carmen – Prelude",
+  "titleHe": "כרמן – פרלוד",
+  "composer": "G. Bizet",
+  "composerHe": "ביזה",
+  "file": "bizet-carmen-overture.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/171844/scores/5141531",
+  "license": "CC0 1.0"
  },
  {
   "id": "brahms-intermezzo-118-2",
@@ -923,6 +1534,45 @@
   "license": "CC0 1.0"
  },
  {
+  "id": "debussy-sarabande",
+  "title": "Sarabande (Pour le piano)",
+  "titleHe": "סרבנדה (Pour le piano)",
+  "composer": "C. Debussy",
+  "composerHe": "דביסי",
+  "file": "debussy-sarabande.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/4887176/scores/6168143",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "debussy-passepied",
+  "title": "Passepied (Suite bergamasque)",
+  "titleHe": "פספייה (סוויטה ברגמסקית)",
+  "composer": "C. Debussy",
+  "composerHe": "דביסי",
+  "file": "debussy-passepied.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/1397281/scores/1468996",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "debussy-cathedrale",
+  "title": "La cathédrale engloutie",
+  "titleHe": "הקתדרלה הטבועה",
+  "composer": "C. Debussy",
+  "composerHe": "דביסי",
+  "file": "debussy-cathedrale.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33306646/scores/6305197",
+  "license": "CC0 1.0"
+ },
+ {
   "id": "grieg-butterfly",
   "title": "Butterfly, Op. 43 No. 1 (Lyric Pieces)",
   "titleHe": "פרפר, אופ' 43 מס' 1 (קטעים ליריים)",
@@ -946,6 +1596,71 @@
   "level": 4,
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6282292",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "schubert-liszt-serenade",
+  "title": "Ständchen (Serenade), S. 560 No. 7",
+  "titleHe": "סרנדה (עיבוד ליסט), S. 560",
+  "composer": "Schubert / Liszt",
+  "composerHe": "שוברט / ליסט",
+  "file": "schubert-liszt-serenade.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/22249306/scores/4907304",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "offenbach-can-can",
+  "title": "Can-Can (Orpheus in the Underworld)",
+  "titleHe": "קאן-קאן (אורפאוס בשאול)",
+  "composer": "J. Offenbach",
+  "composerHe": "אופנבך",
+  "file": "offenbach-can-can.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/8518066/scores/5262237",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "jingle-bells-jazz",
+  "title": "Jingle Bells (jazz)",
+  "titleHe": "ג'ינגל בלס (ג'אז)",
+  "composer": "J. Pierpont",
+  "composerHe": "פיירפונט",
+  "file": "jingle-bells-jazz.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/17923356/scores/5893493",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "rachmaninoff-prelude-c-sharp-minor",
+  "title": "Prelude in C-sharp minor, Op. 3 No. 2",
+  "titleHe": "פרלוד בדו דיאז מינור, אופ' 3 מס' 2",
+  "composer": "S. Rachmaninoff",
+  "composerHe": "רחמנינוב",
+  "file": "rachmaninoff-prelude-c-sharp-minor.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33306646/scores/6177451",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "ravel-pavane",
+  "title": "Pavane pour une infante défunte",
+  "titleHe": "פאוואן לנסיכה שמתה",
+  "composer": "M. Ravel",
+  "composerHe": "ראוול",
+  "file": "ravel-pavane.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/13912781/scores/4810274",
   "license": "CC0 1.0"
  },
  {
@@ -1001,6 +1716,45 @@
   "license": "CC BY-NC-SA 4.0"
  },
  {
+  "id": "chopin-etude-10-5",
+  "title": "Étude in G-flat major, Op. 10 No. 5 \"Black Keys\"",
+  "titleHe": "אטיוד בסול במול מז'ור, אופ' 10 מס' 5 \"המקשים השחורים\"",
+  "composer": "F. Chopin",
+  "composerHe": "שופן",
+  "file": "chopin-etude-10-5.musicxml",
+  "format": "musicxml",
+  "level": 5,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33306646/scores/5815407",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "chopin-nocturne-48-1",
+  "title": "Nocturne in C minor, Op. 48 No. 1",
+  "titleHe": "נוקטורן בדו מינור, אופ' 48 מס' 1",
+  "composer": "F. Chopin",
+  "composerHe": "שופן",
+  "file": "chopin-nocturne-48-1.musicxml",
+  "format": "musicxml",
+  "level": 5,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33306646/scores/6224476",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "chopin-ballade-4",
+  "title": "Ballade No. 4 in F minor, Op. 52",
+  "titleHe": "בלדה מס' 4 בפה מינור, אופ' 52",
+  "composer": "F. Chopin",
+  "composerHe": "שופן",
+  "file": "chopin-ballade-4.musicxml",
+  "format": "musicxml",
+  "level": 5,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/24069/scores/970761",
+  "license": "CC0 1.0"
+ },
+ {
   "id": "liszt-la-campanella",
   "title": "La campanella (Grandes études de Paganini No. 3)",
   "titleHe": "לה קמפנלה",
@@ -1012,5 +1766,31 @@
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Liszt/Gran_Etudes_de_Paganini/2_La_campanella/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
+ },
+ {
+  "id": "rachmaninoff-moment-musical-4",
+  "title": "Moment musical in E minor, Op. 16 No. 4",
+  "titleHe": "מומנט מיוזיקל במי מינור, אופ' 16 מס' 4",
+  "composer": "S. Rachmaninoff",
+  "composerHe": "רחמנינוב",
+  "file": "rachmaninoff-moment-musical-4.musicxml",
+  "format": "musicxml",
+  "level": 5,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33306646/scores/6058350",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "scriabin-etude-8-12",
+  "title": "Étude in D-sharp minor, Op. 8 No. 12",
+  "titleHe": "אטיוד ברה דיאז מינור, אופ' 8 מס' 12",
+  "composer": "A. Scriabin",
+  "composerHe": "סקריאבין",
+  "file": "scriabin-etude-8-12.musicxml",
+  "format": "musicxml",
+  "level": 5,
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33306646/scores/6325171",
+  "license": "CC0 1.0"
  }
 ]

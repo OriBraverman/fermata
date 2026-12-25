@@ -3,6 +3,7 @@ import { WaitJudge } from './engine.js';
 import { Piano, Mic, listenMidi } from './audio.js';
 import { TYPES, keysFor, keyHe, keyEn, scalePiece, drillPiece, spell, spellHe, spellEn } from './scales.js';
 import { lang, t, setLang, applyLang } from './i18n.js';
+import { addPass, hardSpots, dayKey, logStats } from './progress.js';
 
 const VRV = 'https://cdn.jsdelivr.net/npm/verovio@6.3.0/dist/';
 const $ = s => document.querySelector(s);
@@ -31,7 +32,7 @@ $('#langBtn').onclick = () => {
 };
 
 // ---------- settings ----------
-const S = Object.assign({ hands: 'both', speed: 80, accomp: true, metro: true, octave: false, fingers: true, sens: 50, zoom: 46, layout: 'page' }, store.get('settings', {}));
+const S = Object.assign({ hands: 'both', speed: 80, accomp: true, metro: true, ladder: true, octave: false, fingers: true, sens: 50, zoom: 46, layout: 'page' }, store.get('settings', {}));
 const saveS = () => store.set('settings', S);
 
 // ---------- Verovio (Humdrum build only when a .krn file needs it) ----------
@@ -64,11 +65,12 @@ async function loadLibrary() {
   mine = await dbAll(); renderLibrary(); fromHash();
 }
 const levelBars = l => `<span class="lv" title="${esc(LEVELS()[l] || '')}" aria-label="${esc(t('levelLabel', LEVELS()[l] || ''))}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= l ? 'on' : ''}"></i>`).join('')}</span>`;
+const tempoTag = p => { const sp = store.get('tempo:' + p.id); return sp ? `<span class="tag">${esc(t('tempoBest', sp))}</span>` : ''; };
 function card(p, own) {
   return `<button class="card" data-id="${esc(p.id)}" data-own="${own ? 1 : ''}">
     <span class="who">${esc(pComposer(p) || t('importedFallback'))}</span>
     <span class="ttl">${esc(pTitle(p))}</span>${lang === 'he' && p.titleHe && p.title ? `<span class="en">${esc(p.title)}</span>` : ''}
-    <span class="ft">${p.level ? levelBars(p.level) + `<span>${esc(LEVELS()[p.level])}</span>` : ''}${p.hasFingering ? `<span class="tag">${esc(t('editorFingering'))}</span>` : ''}${p.local ? `<span class="tag">${esc(t('localTag'))}</span>` : ''}</span>
+    <span class="ft">${p.level ? levelBars(p.level) + `<span>${esc(LEVELS()[p.level])}</span>` : ''}${p.hasFingering ? `<span class="tag">${esc(t('editorFingering'))}</span>` : ''}${p.local ? `<span class="tag">${esc(t('localTag'))}</span>` : ''}${tempoTag(p)}</span>
     ${own ? `<span class="del" data-del="1" role="button" aria-label="${esc(t('deleteAria'))}">${icon('trash')}</span>` : ''}</button>`;
 }
 function renderLibrary() {
@@ -80,6 +82,8 @@ function renderLibrary() {
   $('#lib').innerHTML = list.length ? groups.map(([l, ps]) => `<section>${l ? `<div class="sect"><h2>${esc(LEVELS()[l])}</h2><span>${esc(t('piecesCount', ps.length))}</span></div>` : ''}<div class="grid">${ps.map(p => card(p)).join('')}</div></section>`).join('<div style="height:18px"></div>')
     : `<p class="foot">${esc(t('noPieces'))}</p>`;
   $('#mine').hidden = !mine.length; $('#mineGrid').innerHTML = mine.filter(p => !q || p.title.toLowerCase().includes(q)).map(p => card(p, true)).join('');
+  const { today, week, streak } = logStats(store.get('log', {}));
+  $('#log').hidden = !week; $('#log').innerHTML = `<span>${t('logLine', today, week, streak)}</span>`;
   // pieces practised recently, with how far you got
   const recent = store.get('recent', []).map(r => ({ r, p: catalog.find(c => c.id === r.id) || mine.find(c => c.id === r.id) })).filter(x => x.p).slice(0, 4);
   $('#recentWrap').hidden = !recent.length || !!q || !!level;
@@ -124,7 +128,7 @@ const appStarts = [];
 let seenStrikeT = -1e9, userStrikeT = -1e9;
 
 async function openPiece(meta, own) {
-  stopDemo(); clearTimeout(autoTimer);
+  stopDemo(); clearTimeout(autoTimer); barEnd();
   $('#library').hidden = true; $('#practice').hidden = false; $('#done').hidden = true;
   $('#title').textContent = pTitle(meta); $('#composer').textContent = lang === 'en' ? (pComposer(meta) || '') : [meta.composerHe || meta.composer, meta.titleHe && meta.title].filter(Boolean).join(' · ');
   $('#loading').hidden = false; $('#loading .spin').hidden = false; $('#loadingText').textContent = t('loadingScore'); $('#score').innerHTML = '';
@@ -155,7 +159,7 @@ async function openPiece(meta, own) {
   setStep(saved < P.steps.length ? saved : 0);
 }
 function leavePractice() {
-  stopDemo(); clearTimeout(autoTimer); stopListening(); $('#practice').hidden = true; $('#library').hidden = false; renderLibrary();
+  stopDemo(); clearTimeout(autoTimer); barEnd(); stopListening(); $('#practice').hidden = true; $('#library').hidden = false; renderLibrary();
 }
 // back to the section the exercise came from
 $('#back').onclick = () => { leavePractice(); showPane(P?.meta.scale ? 'scales' : P?.meta.drill ? 'drill' : 'pieces'); };
@@ -291,6 +295,34 @@ function nextIndex(i) {
   return next >= P.steps.length ? -1 : next;
 }
 function advance() { const next = nextIndex(idx); if (next < 0) return finish(); setStep(next); }
+// ---------- practice memory: hard bars per piece, and minutes per day ----------
+let barNow = -1, barStep = 0, barBad = 0, lastPlayT = 0;
+// step i played, with `bad` slips; moving to another bar (or looping back) closes the pass through the last one
+function barPass(i, bad) {
+  if (P.meta.scale || P.meta.drill) return;
+  const m = P.steps[i].measure; if (m !== barNow || i < barStep) barEnd();
+  barNow = m; barStep = i; barBad += bad;
+}
+function barEnd() { if (P && barNow >= 0) store.set('hard:' + P.meta.id, addPass(store.get('hard:' + P.meta.id, {}), barNow, barBad)); barNow = -1; barBad = 0; }
+const barName = i => parseInt(P.measures[i].n) || i + 1;
+function renderHard() {
+  const spots = hardSpots(store.get('hard:' + P.meta.id, {})).filter(s => P.measures[s.b]);
+  document.querySelectorAll('.hard').forEach(el => { el.hidden = !spots.length; el.innerHTML = `<span>${esc(t('hardLbl'))}</span>` + spots.map(s => `<button class="btn" data-a="${barName(s.a)}" data-b="${barName(s.b)}">${esc(t('hardBar', barName(s.a), barName(s.b)))}</button>`).join(''); });
+}
+document.querySelectorAll('.hard').forEach(el => (el.onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('#loopFrom').value = b.dataset.a; $('#loopTo').value = b.dataset.b; $('#loopBtn').setAttribute('aria-pressed', true);
+  $('#done').hidden = true; togglePanel(false); stopDemo(); mistakes = 0; $('#miss').textContent = 0;
+  setStep(Math.max(0, P.steps.findIndex(s => s.measure >= loopRange()[0])));
+}));
+// time at the piano: the gaps between right notes, not counting breaks
+function logPlay() {
+  const now = Date.now(), gap = (now - lastPlayT) / 1000; lastPlayT = now; if (gap > 10) return;
+  const log = store.get('log', {}), d = dayKey(new Date()); log[d] = +((log[d] || 0) + gap).toFixed(3); store.set('log', log);
+}
+// stuck: much slower than your own usual pace here
+function stuck(ms) { if (ms < 2500 || stepTimes.length < 8) return false; const s = [...stepTimes].sort((a, b) => a - b); return ms > 4 * s[s.length >> 1]; }
+
 // debug log of what the microphone hears and what the judge decides: window.__fermata.log
 const LOG = []; const log = e => { LOG.push(e); if (LOG.length > 600) LOG.shift(); };
 let lastMistakeT = -1e9;
@@ -306,12 +338,13 @@ function input(keys, src, fr) {
   // the wrong key is the loudest sound, and at most one per attack
   if (src === 'mic') wrong = fr.attack && !r.hit.length && now - lastMistakeT > 350 ? wrong.filter(m => fr.db[m] >= fr.maxDb - 3).slice(0, 1) : [];
   if (wrong.length) {
-    lastMistakeT = now; mistakes += wrong.length; $('#miss').textContent = mistakes; wrong.forEach(m => flash(m, 'bad', 400));
+    lastMistakeT = now; mistakes += wrong.length; $('#miss').textContent = mistakes; wrong.forEach(m => flash(m, 'bad', 400)); barPass(step, wrong.length);
     if (!hints && ++wrongHere >= 2) { showTargets(true); setTimeout(() => { if (idx === step) showTargets(); }, 1300); }
   }
   log({ t: Math.round(now), src, step, want: targetsOf(P.steps[step]), keys, hit: r.hit, wrong, accepted: r.accepted, stale: r.stale });
   if (r.accepted) {
     if (!startedAt) startedAt = performance.now();
+    logPlay(); barPass(step, stuck(now - stepShownAt) ? 1 : 0);
     stepTimes.push(now - stepShownAt);
     if (!hints) { const m = P.steps[step].notes[0].midi; $('#status').hidden = false; $('#heard').textContent = t('correctNote', `${NAMES()[m % 12]}${Math.floor(m / 12) - 1}`); }
     const s = P.steps[idx];
@@ -329,7 +362,7 @@ function finish() {
     $('#dTime').textContent = t('secsShort', avg.toFixed(1)); $('#dTime').nextElementSibling.textContent = t('statPerNote');
     const best = store.get('best:' + P.meta.id); if (!best || avg < best) store.set('best:' + P.meta.id, +avg.toFixed(2));
   } else $('#dTime').nextElementSibling.textContent = t('statTime');
-  $('#done').hidden = false;
+  barEnd(); renderHard(); $('#done').hidden = false;
 }
 $('#again').onclick = () => {
   $('#done').hidden = true; mistakes = 0; startedAt = 0; $('#miss').textContent = 0; stepTimes = [];
@@ -364,7 +397,7 @@ function stopDemo() { if (TM) tempoStop(); if (demoTimer) { clearTimeout(demoTim
 const WIN = 220, LAT = 120; // ponytail: fixed latency estimate; add a calibration slider if timing feels off on some devices
 let TM = null, TMfrom = 0, lastTempo = false;
 $('#tempo').onclick = () => { if (TM) { tempoStop(); setStep(idx); } else tempoStart(); };
-async function tempoStart() {
+async function tempoStart(msg = '') {
   stopDemo(); audio(); $('#done').hidden = true; togglePanel(false);
   if (!mic?.on && !midiOn) { await startListening(); if (!mic?.on) return; }
   const [a, b] = loopRange(), from = loopOn() ? Math.max(0, P.steps.findIndex(s => s.measure >= a)) : idx;
@@ -377,7 +410,7 @@ async function tempoStart() {
   const t0 = performance.now() + (s0.q - firstBeat) * qms + 150;
   const T = i => t0 + (P.steps[i].t - s0.t) * k;
   document.querySelectorAll('#score .tm-ok, #score .tm-miss').forEach(el => el.classList.remove('tm-ok', 'tm-miss'));
-  TM = { from, end, T, t0, qms, beat: firstBeat, q0: s0.q, sched: from, next: from, graded: from, got: new Map(), ok: 0, n: 0, timer: 0, started: false };
+  TM = { from, end, T, t0, qms, beat: firstBeat, q0: s0.q, sched: from, next: from, graded: from, got: new Map(), ok: 0, n: 0, timer: 0, started: false, msg };
   TMfrom = from; mistakes = 0; $('#miss').textContent = 0; TM.res = new Map();
   $('#fall').hidden = false; cancelAnimationFrame(fallRaf); fallRaf = requestAnimationFrame(drawFall);
   $('#tempo').classList.add('on'); $('#tempo').innerHTML = icon('stop', t('stop'));
@@ -399,7 +432,7 @@ function tempoTick() {
   // the count-in, then the beat
   for (let at; (at = TM.t0 + (TM.beat - TM.q0) * TM.qms) < ahead && (TM.beat < TM.q0 || (S.metro && TM.sched < end)); TM.beat++)
     if (at > now - 20) click(Math.max(0, at - now) / 1000, TM.beat < TM.q0);
-  if (now < TM.t0 - 60) { $('#status').hidden = false; $('#heard').textContent = t('readyCount', Math.ceil((TM.t0 - now) / TM.qms)); }
+  if (now < TM.t0 - 60) { $('#status').hidden = false; $('#heard').textContent = (TM.msg && TM.msg + ' · ') + t('readyCount', Math.ceil((TM.t0 - now) / TM.qms)); }
   else if (!TM.started) { TM.started = true; $('#heard').textContent = t('go'); }
   // the other hand, on time
   for (; TM.sched < end && T(TM.sched) < ahead; TM.sched++) {
@@ -451,7 +484,7 @@ function drawFall() {
 function tempoGrade(i) {
   const s = P.steps[i], need = targetsOf(s); if (!need.length) return;
   const got = TM.got.get(i), ok = !!got && need.every(m => got.has(m));
-  TM.n++; if (ok) TM.ok++; TM.res.set(i, ok);
+  TM.n++; if (ok) TM.ok++; TM.res.set(i, ok); barPass(i, ok ? 0 : 1);
   for (const n of s.notes) if (playable(n)) document.getElementById(n.id)?.classList.add(ok ? 'tm-ok' : 'tm-miss');
 }
 const same = (a, b) => a === b || (S.octave && !P.meta.drill && (a - b) % 12 === 0);
@@ -469,18 +502,25 @@ function tempoInput(keys, src, fr) {
     if (!TM.got.has(best)) TM.got.set(best, new Set()); TM.got.get(best).add(w); hit.push(m); flash(m, 'hit', 250);
     const d = at - TM.T(best); $('#heard').textContent = Math.abs(d) < 70 ? t('onTime') : d < 0 ? t('tooEarly') : t('tooLate');
   }
+  if (hit.length) logPlay();
   let wrong = keys.filter(m => !hit.includes(m));
   if (src === 'mic') wrong = fr.attack && !hit.length && now - lastMistakeT > 350 ? wrong.filter(m => fr.db[m] >= fr.maxDb - 3).slice(0, 1) : [];
   if (wrong.length) { lastMistakeT = now; mistakes += wrong.length; $('#miss').textContent = mistakes; wrong.forEach(m => flash(m, 'bad', 400)); }
   log({ t: Math.round(now), src, tempo: true, keys, hit, wrong });
 }
 function tempoFinish() {
-  const { ok, n } = TM; tempoStop(); lastTempo = true;
+  const { ok, n, from, end } = TM; tempoStop(); lastTempo = true; barEnd();
   const pct = n ? Math.round(ok / n * 100) : 0;
+  if (pct >= 90 && from === 0 && end === P.steps.length && S.hands === 'both' && !P.meta.scale && S.speed > store.get('tempo:' + P.meta.id, 0)) store.set('tempo:' + P.meta.id, S.speed);
+  // a loop goes round again: faster after a clean run, slower after a rough one, until it's clean at full speed (or you stopped playing)
+  if (loopOn() && S.ladder && ok && !(pct >= 90 && S.speed >= 100)) {
+    setSpeed(S.speed + (pct >= 90 ? 5 : pct < 60 ? -5 : 0));
+    return tempoStart(t('ladderMsg', ok, n, S.speed));
+  }
   $('#done h3').textContent = pct >= 90 ? t('doneGreat') : pct >= 70 ? t('doneNice') : t('doneKeepGoing');
   $('#dSteps').textContent = `${ok}/${n}`; $('#dSteps').nextElementSibling.textContent = t('statOnTime');
   $('#dTime').textContent = pct + '%'; $('#dTime').nextElementSibling.textContent = t('statAccuracy', S.speed);
-  $('#dMiss').textContent = mistakes; $('#done').hidden = false;
+  $('#dMiss').textContent = mistakes; renderHard(); $('#done').hidden = false;
 }
 
 // ---------- microphone ----------
@@ -529,6 +569,7 @@ document.querySelectorAll('[data-layout]').forEach(b => {
 });
 function togglePanel(open) {
   const p = $('#panel'); open ??= p.hidden; p.hidden = !open; $('#setBtn').setAttribute('aria-expanded', open);
+  if (open && P) renderHard();
   if (open) p.style.setProperty('--panel-top', ($('.controls').getBoundingClientRect().bottom - $('#practice').getBoundingClientRect().top + 6) + 'px');
 }
 $('#setBtn').onclick = () => togglePanel();
@@ -538,11 +579,13 @@ $('#loopFrom').onchange = $('#loopTo').onchange = () => { if (loopOn()) { const 
 const bindRange = (id, key, fmt) => { const el = $('#' + id); el.value = S[key]; if (fmt) fmt(); el.oninput = () => { S[key] = +el.value; saveS(); fmt?.(); }; };
 bindRange('speed', 'speed', () => ($('#speedV').textContent = $('#spdV').textContent = S.speed + '%'));
 // −/+ on the practice screen, 5% at a time
-document.querySelector('.spd').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; $('#speed').value = S.speed = Math.max(30, Math.min(130, S.speed + +b.dataset.d)); $('#speed').oninput(); };
+document.querySelector('.spd').onclick = e => { const b = e.target.closest('[data-d]'); if (b) setSpeed(S.speed + +b.dataset.d); };
+function setSpeed(v) { $('#speed').value = Math.max(30, Math.min(130, v)); $('#speed').oninput(); }
 bindRange('sens', 'sens', () => { if (mic?.detector) mic.detector.aboveFloorDb = 20 - S.sens / 100 * 12; });
 const bindCheck = (id, key, after) => { const el = $('#' + id); el.checked = S[key]; el.onchange = () => { S[key] = el.checked; saveS(); after?.(); }; };
 bindCheck('accomp', 'accomp');
 bindCheck('metro', 'metro');
+bindCheck('ladder', 'ladder');
 bindCheck('octave', 'octave', () => P && setStep(idx));
 bindCheck('fingers', 'fingers', () => P && (renderScore(), showTargets()));
 $('#zoomIn').onclick = () => { S.zoom = Math.min(90, S.zoom + 6); saveS(); renderScore(); };
@@ -581,7 +624,7 @@ async function renderScaleUI() {
     const accs = notes.slice(0, 7).filter(n => n.alter);
     const accText = accs.length ? `<b>${esc(accs[0].alter > 0 ? t('sharpsCount', accs.length) : t('flatsCount', accs.length))}</b>${SC.type === 'harmonic' || SC.type === 'melodic' ? t('includingRaised') : ''}` : `<b>${esc(t('noAcc'))}</b>`;
     $('#scInfo').innerHTML = `<b>${esc(t('scaleNotesLbl'))}</b> ${notes.map(n => esc(sp(n.letter, n.alter))).join(' – ')}<br><b>${esc(t('scaleStepsLbl'))}</b> ${esc(pattern)}<br>`
-      + accText
+      + (TYPES[SC.type].letters ? '' : accText)
       + (SC.type === 'melodic' ? t('melodicNote') : '');
   }
   store.set('scale', SC);
@@ -627,10 +670,13 @@ async function openLesson(id) {
     <div class="lessnav">${ls[i - 1] ? `<a class="btn" href="#lesson-${esc(ls[i - 1].id)}">${icon('back')}<span>${esc(ls[i - 1].title)}</span></a>` : '<span></span>'}
       ${ls[i + 1] ? `<a class="btn primary" href="#lesson-${esc(ls[i + 1].id)}"><span>${esc(ls[i + 1].title)}</span></a>` : ''}</div>`;
   scrollTo(0, 0);
-  for (const box of el.querySelectorAll('[data-ex]')) { try { box.innerHTML = await snippet(l.sections[+box.dataset.ex].example.abc, 40); } catch { box.textContent = ''; } }
+  for (const box of el.querySelectorAll('[data-ex]')) { const ex = l.sections[+box.dataset.ex].example; try { box.innerHTML = await snippet(ex.abc, 40); ex.steps = buildSteps(snipTk).steps; } catch { box.textContent = ''; } }
   el.onclick = e => {
     const p = e.target.closest('[data-play]');
-    if (p) { const keys = l.sections[+p.dataset.play].example.keys || []; audio(); keys.forEach((k, j) => [].concat(k).forEach(m => sound(m, 0.9, j * 0.55))); return; }
+    if (p) { // the pitches come from `keys` (the ABC importer gets some accidentals wrong), the rhythm from the score, at about 92 a minute
+      const { keys = [], steps } = l.sections[+p.dataset.play].example, st = steps?.length === keys.length ? steps : null; audio();
+      keys.forEach((k, j) => [].concat(k).forEach(m => sound(m, st ? Math.max(...st[j].notes.map(n => n.dur)) * 1.3 / 1000 : 0.9, st ? st[j].t * 1.3 / 1000 : j * 0.55))); return;
+    }
     const o = e.target.closest('[data-o]'); if (!o) return;
     const qEl = o.closest('[data-q]'), q = l.quiz[+qEl.dataset.q], ok = +o.dataset.o === q.answer;
     o.classList.add(ok ? 'ok' : 'no'); if (ok) { qEl.querySelectorAll('[data-o]').forEach(b => (b.disabled = true)); qEl.querySelector('.why').hidden = false; }
