@@ -9,20 +9,24 @@ const STEP = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 }, ALTER = { s: 1, f: -
 // (Asking Verovio for each note's MIDI pitch costs ~1.5 ms per note — far too slow for big pieces.)
 export function parseMei(mei) {
   const staffOf = new Map(), skip = new Set(), finger = new Map(), measures = [], pitch = new Map();
-  const octaves = [], sounding = new Set(), chordFirst = new Map(), layerOf = new Map();
+  const octaves = [], sounding = new Set(), chordFirst = new Map(), layerOf = new Map(), spaceAt = new Map();
+  const ppq = +/\sppq="(\d+)"/.exec(mei)?.[1] || 0; let into = 0; // how far into the bar this layer is, in ppq units
   const stack = []; let cur = null, chord = null, layer = 1; // the <note> / <chord> / <layer> we are inside
-  const re = /<(\/?)(staff|layer|note|rest|chord|tie|measure|accid|octave)\b([^>]*?)(\/?)>/g; let m;
+  const re = /<(\/?)(staff|layer|note|rest|mRest|space|chord|tie|measure|accid|octave)\b([^>]*?)(\/?)>/g; let m;
   const attr = (s, a) => { const r = new RegExp(`\\s${a.replace('.', '\\.')}="([^"]*)"`).exec(s); return r ? r[1] : null; };
   const done = n => { if (n && n.pname in STEP && n.oct != null) pitch.set(n.id, (n.oct + 1) * 12 + STEP[n.pname] + Math.round(n.alt)); };
   while ((m = re.exec(mei))) {
     const [, close, tag, attrs, self] = m;
     if (tag === 'staff') { if (close) stack.pop(); else if (!self) stack.push(+attr(attrs, 'n') || 1); continue; }
     if (tag === 'note' && close) { done(cur); cur = null; continue; }
+    if (tag === 'layer') { if (!close) { layer = +attr(attrs, 'n') || 1; into = 0; } continue; }
+    // an 8va line may start or end on an invisible <space>, which has no entry in the timemap: work out its place in the bar
+    if (tag === 'space' && ppq) spaceAt.set(attr(attrs, 'xml:id'), { measure: measures[measures.length - 1]?.id, q: into / ppq });
+    if (!close && !chord && !attrs.includes('grace=')) into += +attr(attrs, 'dur.ppq') || 0;
     if (tag === 'chord') { chord = close || self ? null : attr(attrs, 'xml:id'); if (chord) layerOf.set(chord, layer); continue; }
-    if (tag === 'layer') { if (!close) layer = +attr(attrs, 'n') || 1; continue; }
     if (close) continue;
     const id = attr(attrs, 'xml:id');
-    if (tag === 'rest') { if (id) layerOf.set(id, layer); continue; }
+    if (tag === 'rest' || tag === 'mRest' || tag === 'space') { if (id) layerOf.set(id, layer); continue; }
     if (id) layerOf.set(id, layer);
     if (tag === 'measure') { measures.push({ id, n: attr(attrs, 'n') || String(measures.length + 1) }); continue; }
     if (tag === 'tie') { const e = attr(attrs, 'endid'); if (e) skip.add(e.replace('#', '')); continue; }
@@ -44,24 +48,29 @@ export function parseMei(mei) {
     const sid = attr(m[1], 'startid'), digit = /[1-5]/.exec(m[2].replace(/<[^>]*>/g, ''));
     if (sid && digit) for (const s of sid.split(/\s+/)) finger.set(s.replace('#', ''), +digit[0]);
   }
-  return { staffOf, skip, finger, measures, pitch, octaves, sounding, chordFirst, layerOf, transposed: /trans\.semi=/.test(mei) };
+  return { staffOf, skip, finger, measures, pitch, octaves, sounding, chordFirst, layerOf, spaceAt, transposed: /trans\.semi=/.test(mei) };
 }
 
 // tk: a loaded VerovioToolkit. Returns { steps, measures, hasFingering }.
 export function buildSteps(tk) {
-  const { staffOf, skip, finger, measures, pitch, octaves, sounding, chordFirst, layerOf, transposed } = parseMei(tk.getMEI());
+  const { staffOf, skip, finger, measures, pitch, octaves, sounding, chordFirst, layerOf, spaceAt, transposed } = parseMei(tk.getMEI());
   const mIndex = new Map(measures.map((ms, i) => [ms.id, i]));
   const tm = tk.renderToTimemap({ includeMeasures: true, includeRests: true }); // rests: an 8va line may start on one
-  const onAt = new Map(), offAt = new Map();
-  for (const e of tm) { for (const id of e.on || []) if (!onAt.has(id)) onAt.set(id, e.tstamp); for (const id of e.off || []) if (!offAt.has(id)) offAt.set(id, e.tstamp); }
+  const onAt = new Map(), offAt = new Map(), onQ = new Map(), measureQ = new Map(); // onQ: rests too
+  for (const e of tm) {
+    if (e.measureOn && !measureQ.has(e.measureOn)) measureQ.set(e.measureOn, e.qstamp);
+    for (const id of e.on || []) if (!onAt.has(id)) onAt.set(id, e.tstamp);
+    for (const id of [...e.on || [], ...e.restsOn || []]) if (!onQ.has(id)) onQ.set(id, e.qstamp);
+    for (const id of e.off || []) if (!offAt.has(id)) offAt.set(id, e.tstamp);
+  }
   // 8va / 8vb / 15ma: shift the notes in that staff and voice sounding from the line's start to its end
   let exact = transposed; const shift = new Map();
-  const at = id => onAt.get(id) ?? onAt.get(chordFirst.get(id));
+  const at = id => { const s = spaceAt.get(id); return onQ.get(id) ?? onQ.get(chordFirst.get(id)) ?? (s && measureQ.has(s.measure) ? measureQ.get(s.measure) + s.q : null); };
   for (const o of octaves) {
     const a = at(o.start), b = at(o.end), ly = layerOf.get(o.start);
     if (a == null || b == null || b < a || !(o.dis === 8 || o.dis === 15)) { exact = true; break; } // unusual encoding: ask Verovio per note (slow)
-    const d = (o.dis === 15 ? 24 : 12) * (o.down ? -1 : 1);
-    for (const [id, t] of onAt) if (t >= a && t <= b && staffOf.get(id) === o.staff && layerOf.get(id) === ly && !sounding.has(id)) shift.set(id, d);
+    const d = (o.dis === 15 ? 24 : 12) * (o.down ? -1 : 1), eps = layerOf.get(o.end) === ly ? 1e-6 : -1e-6; // ends on another voice's note: this voice's next one isn't under the line
+    for (const [id, q] of onQ) if (q >= a - 1e-6 && q <= b + eps && staffOf.get(id) === o.staff && layerOf.get(id) === ly && !sounding.has(id)) shift.set(id, d);
   }
   const steps = []; let measure = 0;
   for (const e of tm) {

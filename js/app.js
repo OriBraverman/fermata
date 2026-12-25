@@ -25,14 +25,16 @@ $('#langBtn').onclick = () => {
   $('#demo').innerHTML = icon('play', t('play'));
   $('#tempo').innerHTML = icon('metro', t('tempo'));
   if (catalog.length) $('#countChip').textContent = t('countChip', catalog.length);
-  renderLibrary();
+  renderStyles(); renderLibrary();
   if (pane === 'scales') renderScaleUI();
   if (pane === 'drill') renderDrillBest();
   if (pane === 'theory') { if (!$('#lesson').hidden && curLesson) openLesson(curLesson); else renderLessonList(); }
 };
 
 // ---------- settings ----------
-const S = Object.assign({ hands: 'both', speed: 80, accomp: true, metro: true, ladder: true, octave: false, fingers: true, sens: 50, zoom: 46, layout: 'page' }, store.get('settings', {}));
+const S = Object.assign({ hands: 'both', speed: 80, accomp: true, metro: true, ladder: true, octave: false, fingers: true, sens: 50, zoom: 0, layout: 'page' }, store.get('settings', {}));
+if (S.zoom === 46) S.zoom = 0; // 0: automatic, by screen width
+const phone = () => innerWidth <= 520, zoom = () => S.zoom || (phone() ? 36 : 46);
 const saveS = () => store.set('settings', S);
 
 // ---------- Verovio (Humdrum build only when a .krn file needs it) ----------
@@ -56,42 +58,48 @@ async function dbPut(v) { const d = await idb(); return new Promise(r => { const
 async function dbDel(id) { const d = await idb(); return new Promise(r => { const t = d.transaction('files', 'readwrite'); t.objectStore('files').delete(id); t.oncomplete = r; }); }
 
 // ---------- library ----------
-let catalog = [], mine = [], level = 0;
+let catalog = [], mine = [], level = 0, style = '', loaded = false;
 async function loadLibrary() {
-  try { catalog = await (await fetch('library/catalog.json')).json(); } catch { catalog = []; }
+  const get = async () => (await fetch('library/catalog.json')).json();
+  catalog = await get().catch(get).catch(() => []); // a weak connection gets a second try
   // songs kept only on this computer (local/, not on GitHub): their own catalog, if it's there
   try { catalog.push(...(await (await fetch('local/catalog.json')).json()).map(p => ({ ...p, local: true }))); } catch { }
   $('#countChip').textContent = t('countChip', catalog.length);
-  mine = await dbAll(); renderLibrary(); fromHash();
+  mine = await dbAll(); loaded = true; renderStyles(); renderLibrary(); fromHash();
 }
+function renderStyles() { $('#styles').innerHTML = Object.entries(t('styles')).map(([k, name]) => `<button data-s="${k}" aria-pressed="${k === style}">${esc(name)}</button>`).join(''); }
 const levelBars = l => `<span class="lv" title="${esc(LEVELS()[l] || '')}" aria-label="${esc(t('levelLabel', LEVELS()[l] || ''))}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= l ? 'on' : ''}"></i>`).join('')}</span>`;
 const tempoTag = p => { const sp = store.get('tempo:' + p.id); return sp ? `<span class="tag">${esc(t('tempoBest', sp))}</span>` : ''; };
-function card(p, own) {
+function card(p, own, showLevel = true) {
   return `<button class="card" data-id="${esc(p.id)}" data-own="${own ? 1 : ''}">
     <span class="who">${esc(pComposer(p) || t('importedFallback'))}</span>
     <span class="ttl">${esc(pTitle(p))}</span>${lang === 'he' && p.titleHe && p.title ? `<span class="en">${esc(p.title)}</span>` : ''}
-    <span class="ft">${p.level ? levelBars(p.level) + `<span>${esc(LEVELS()[p.level])}</span>` : ''}${p.hasFingering ? `<span class="tag">${esc(t('editorFingering'))}</span>` : ''}${p.local ? `<span class="tag">${esc(t('localTag'))}</span>` : ''}${tempoTag(p)}</span>
+    <span class="ft">${p.level && showLevel ? levelBars(p.level) + `<span>${esc(LEVELS()[p.level])}</span>` : ''}${p.hasFingering ? `<span class="tag ed">${esc(t('editorFingering'))}</span>` : ''}${p.local ? `<span class="tag">${esc(t('localTag'))}</span>` : ''}${tempoTag(p)}</span>
     ${own ? `<span class="del" data-del="1" role="button" aria-label="${esc(t('deleteAria'))}">${icon('trash')}</span>` : ''}</button>`;
 }
 function renderLibrary() {
   const q = $('#q').value.trim().toLowerCase();
-  const ok = p => (!level || p.level === level) && (!q || [p.title, p.titleHe, p.composer, p.composerHe].some(s => s && s.toLowerCase().includes(q)));
+  const ok = p => (!level || p.level === level) && (!style || p.style?.split(' ').includes(style)) && (!q || [p.title, p.titleHe, p.composer, p.composerHe].some(s => s && s.toLowerCase().includes(q)));
   const list = catalog.filter(ok);
-  // grouped by level; one flat grid while searching or filtering
-  const groups = q || level ? [[0, list]] : [1, 2, 3, 4, 5].map(l => [l, list.filter(p => p.level === l)]).filter(g => g[1].length);
-  $('#lib').innerHTML = list.length ? groups.map(([l, ps]) => `<section>${l ? `<div class="sect"><h2>${esc(LEVELS()[l])}</h2><span>${esc(t('piecesCount', ps.length))}</span></div>` : ''}<div class="grid">${ps.map(p => card(p)).join('')}</div></section>`).join('<div style="height:18px"></div>')
-    : `<p class="foot">${esc(t('noPieces'))}</p>`;
+  // grouped by level, a dozen of each with the styles taking turns; one flat grid while searching or filtering
+  const FEW = 12, mix = ps => { const g = {}, o = []; ps.forEach(p => (g[p.style] ||= []).push(p)); for (let i = 0; o.length < ps.length; i++) for (const k in g) if (g[k][i]) o.push(g[k][i]); return o; };
+  const groups = q || level || style ? [[0, list]] : [1, 2, 3, 4, 5].map(l => [l, mix(list.filter(p => p.level === l))]).filter(g => g[1].length);
+  $('#lib').innerHTML = list.length ? groups.map(([l, ps]) => `<section>${l ? `<div class="sect"><h2>${esc(LEVELS()[l])}</h2><span>${esc(t('piecesCount', ps.length))}</span></div>` : ''}<div class="grid">${(l ? ps.slice(0, FEW) : ps).map(p => card(p, false, !l)).join('')}</div>${l && ps.length > FEW ? `<button class="btn more" data-more="${l}">${esc(t('showAll', ps.length))}</button>` : ''}</section>`).join('<div style="height:22px"></div>')
+    : `<p class="foot">${esc(t(loaded ? 'noPieces' : 'loadingShort'))}</p>`;
   $('#mine').hidden = !mine.length; $('#mineGrid').innerHTML = mine.filter(p => !q || p.title.toLowerCase().includes(q)).map(p => card(p, true)).join('');
   const { today, week, streak } = logStats(store.get('log', {}));
-  $('#log').hidden = !week; $('#log').innerHTML = `<span>${t('logLine', today, week, streak)}</span>`;
+  $('#log').innerHTML = week ? t('logLine', today, week, streak) : '';
   // pieces practised recently, with how far you got
   const recent = store.get('recent', []).map(r => ({ r, p: catalog.find(c => c.id === r.id) || mine.find(c => c.id === r.id) })).filter(x => x.p).slice(0, 4);
-  $('#recentWrap').hidden = !recent.length || !!q || !!level;
+  $('#recentWrap').hidden = !recent.length || !!q || !!level || !!style; $('#hero').hidden = !!store.get('recent', []).length || !!q || !!level || !!style; // the introduction is for newcomers
   $('#recent').innerHTML = recent.map(({ r, p }) => `<button class="card" data-id="${esc(p.id)}" data-own="${p.data ? 1 : ''}"><span class="play">${icon('play')}</span>
     <span class="grow"><span class="who">${esc(pComposer(p) || '')}</span><span class="ttl">${esc(pTitle(p))}</span><span class="bar"><i style="width:${Math.round(r.pct * 100)}%"></i></span></span></button>`).join('');
 }
 $('#q').oninput = renderLibrary;
-$('#levels').onclick = e => { const b = e.target.closest('button'); if (!b) return; level = +b.dataset.l; $('#levels').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderLibrary(); };
+function setLevel(l) { level = l; $('#levels').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.l === l)); renderLibrary(); }
+$('#levels').onclick = e => { const b = e.target.closest('button'); if (b) setLevel(+b.dataset.l); };
+$('#styles').onclick = e => { const b = e.target.closest('button'); if (!b) return; style = b.dataset.s; $('#styles').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderLibrary(); };
+$('#lib').onclick = e => { const b = e.target.closest('[data-more]'); if (b) { setLevel(+b.dataset.more); $('.filters').scrollIntoView(); } };
 document.addEventListener('click', async e => {
   const c = e.target.closest('.card[data-id]'); if (!c) return;
   if (e.target.closest('[data-del]')) { const p = mine.find(x => x.id === c.dataset.id); if (await ask(t('confirmDelete', p.title))) { await dbDel(p.id); mine = await dbAll(); renderLibrary(); } return; }
@@ -139,6 +147,8 @@ async function openPiece(meta, own) {
     const tk = await toolkit(fmt === 'krn');
     let data = own ? meta.data : null;
     if (!own) { const r = await fetch((meta.local ? 'local/' : 'library/') + meta.file); data = fmt === 'mxl' ? await r.arrayBuffer() : await r.text(); }
+    if (typeof data === 'string') data = data.replace(/<(part-name|part-abbreviation)([^>]*)>[^<]*</g, '<$1$2><').replace(/\*Ipiano/g, '*') // "Piano" before the first staff only takes room
+      .replace(/(<words[^>]*>)[\s=\ue000-\uf8ff]*[=\ue000-\uf8ff]\s*\d*\s*(?=<\/words>)/g, '$1'); // music-font symbols typed as text would show as empty boxes
     tk.setOptions({ breaks: 'auto' });
     const ok = fmt === 'mxl' ? tk.loadZipDataBuffer(data) : tk.loadData(data);
     if (!ok) throw new Error('load');
@@ -148,12 +158,12 @@ async function openPiece(meta, own) {
   } catch (err) {
     $('#loadingText').textContent = t('loadError'); $('#loading .spin').hidden = true; console.error(err); return;
   }
-  $('#loopFrom').value = 1; $('#loopTo').value = 4;
+  $('#loopFrom').value = barName(0); $('#loopTo').value = barName(Math.min(3, P.measures.length - 1)); $('#loopBtn').setAttribute('aria-pressed', false); LD = null;
   hints = !meta.drill; wrongHere = 0; stepTimes = [];
   $('#status').hidden = !mic?.on; if (mic?.on) $('#heard').textContent = t('playHighlighted');
   document.querySelector('.controls .seg:not(.spd)').hidden = !!(meta.scale || meta.drill); // the exercise already fixes the hands
-  $('#tempo').hidden = !!meta.drill; // reading drills are about finding the note, not timing
-  buildKeyboard(); renderScore();
+  $('#tempo').hidden = $('#loopBtn').hidden = !!meta.drill; // reading drills are about finding the note, not timing
+  buildKeyboard(); renderScore(); renderLoop();
   const saved = meta.scale || meta.drill ? 0 : store.get('pos:' + meta.id, 0);
   idx = 0; mistakes = 0; startedAt = 0; loops = 0; $('#miss').textContent = 0;
   setStep(saved < P.steps.length ? saved : 0);
@@ -175,7 +185,7 @@ addEventListener('hashchange', fromHash);
 // ---------- score rendering ----------
 function renderScore() {
   const tk = P.tk, w = $('#scorewrap').clientWidth - 8;
-  tk.setOptions({ scale: S.zoom, pageWidth: Math.max(600, Math.round(w * 100 / S.zoom)), pageHeight: 60000, adjustPageHeight: true, adjustPageWidth: S.layout === 'line',
+  tk.setOptions({ scale: zoom(), pageWidth: Math.max(600, Math.round(w * 100 / zoom())), pageHeight: 60000, adjustPageHeight: true, adjustPageWidth: S.layout === 'line',
     breaks: S.layout === 'line' ? 'none' : 'auto', header: 'none', footer: 'none', pageMarginLeft: 40, pageMarginRight: 40, pageMarginTop: 40, pageMarginBottom: 40, svgAdditionalAttribute: [] });
   tk.setOptions({ spacingLinear: 0.25 }); tk.redoLayout();
   let html = ''; for (let p = 1; p <= tk.getPageCount(); p++) html += tk.renderToSVG(p);
@@ -188,22 +198,47 @@ function renderScore() {
   $('#score').querySelectorAll('g.fing').forEach(g => (g.style.display = S.fingers && hints ? '' : 'none'));
   // editors often hide dozens of bare metronome marks to shape rubato; show only the first one
   [...$('#score').querySelectorAll('g.tempo')].filter(g => !/[A-Za-z֐-׿]{2}/.test(g.textContent)).slice(1).forEach(g => (g.style.display = 'none'));
-  highlight(true);
+  markBars(); highlight(true);
+}
+// tint the looped bars, and draw a thin line above the ones that are hard for you
+function markBars() {
+  document.querySelectorAll('#score .mark-loop, #score .mark-hard').forEach(el => el.remove());
+  const [a, b] = loopOn() ? loopRange() : [1, 0], hard = new Set(hardList().flatMap(s => P.measures.slice(s.a, s.b + 1))), todo = [];
+  P.measures.forEach((m, i) => {
+    const loop = i >= a && i <= b; if (!loop && !hard.has(m)) return;
+    const g = document.getElementById(m.id), lines = g ? [...g.querySelectorAll(':scope > .staff > path')] : []; if (!lines.length) return;
+    const top = lines[0].getBBox(), end = lines[lines.length - 1].getBBox(), sp = lines[1] ? lines[1].getBBox().y - top.y : 180;
+    if (loop) todo.push([g, 'mark-loop', top.x, top.y - sp * 2, top.width, end.y - top.y + sp * 4]);
+    if (hard.has(m)) todo.push([g, 'mark-hard', top.x + sp / 2, top.y - sp * 2.4, top.width - sp, sp * 0.4]);
+  });
+  for (const [g, cls, x, y, width, height] of todo) {
+    const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); r.setAttribute('class', cls);
+    for (const [k, v] of Object.entries({ x, y, width, height })) r.setAttribute(k, v);
+    g.prepend(r);
+  }
 }
 // draw computed fingers for notes the score gives none
 function addFingerLabels() {
   // measure every notehead first, then insert: interleaving reads and writes re-lays out the page each time
   const todo = [];
-  for (const s of P.steps) for (const n of s.notes) {
-    if (!n.auto || !n.finger) continue;
-    const g = document.getElementById(n.id); if (!g) continue;
-    const b = (g.querySelector('.notehead') || g).getBBox(); if (b.height) todo.push([g, b, n]);
+  for (const s of P.steps) for (const hand of ['R', 'L']) {
+    // a chord's fingers go in one stack, above the top note or below the bottom one, in the order of the notes
+    const heads = [];
+    for (const n of s.notes) {
+      if (n.hand !== hand || !n.auto || !n.finger) continue;
+      const g = document.getElementById(n.id); if (!g) continue;
+      const b = (g.querySelector('.notehead') || g).getBBox(); if (b.height) heads.push([g, b, n]);
+    }
+    if (heads.length) todo.push(heads.sort((x, y) => (hand === 'R' ? x[2].midi - y[2].midi : y[2].midi - x[2].midi)));
   }
-  for (const [g, b, n] of todo) {
-    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    t.setAttribute('class', 'afing'); t.setAttribute('x', b.x + b.width / 2); t.setAttribute('font-size', b.height * 1.15);
-    t.setAttribute('y', n.hand === 'R' ? b.y - b.height * 0.5 : b.y + b.height * 2.1); t.textContent = n.finger;
-    g.appendChild(t);
+  for (const heads of todo) {
+    const R = heads[0][2].hand === 'R', edge = R ? Math.min(...heads.map(h => h[1].y)) : Math.max(...heads.map(h => h[1].y + h[1].height));
+    heads.forEach(([g, b, n], i) => {
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('class', 'afing'); t.setAttribute('x', b.x + b.width / 2); t.setAttribute('font-size', b.height * 1.15);
+      t.setAttribute('y', R ? edge - b.height * (0.5 + i) : edge + b.height * (1.1 + i)); t.textContent = n.finger;
+      g.appendChild(t);
+    });
   }
 }
 let lit = [];
@@ -237,11 +272,15 @@ function buildKeyboard() {
     else { el.className = 'key wk'; if (m % 12 === 0) el.insertAdjacentHTML('beforeend', `<span class="nm">${NAMES()[0]}${Math.floor(m / 12) - 1}</span>`); }
     kb.appendChild(el); keyEls.set(m, el);
   }
+  kb.style.width = W * 13 + 'px'; // on a narrow screen the keys keep a readable width, and the keyboard scrolls to where you play
 }
 function showTargets(force = false) {
   keyEls.forEach(el => el.classList.remove('tgt', 'R', 'L'));
   const s = P.steps[idx]; if (!s || (!hints && !force)) return;
   for (const n of s.notes) { const el = keyEls.get(n.midi); if (!el) continue; el.classList.add('tgt', n.hand); el.querySelector('.badge').textContent = S.fingers ? n.finger : ''; }
+  const wrap = $('#kb').parentElement, w = wrap.clientWidth; if ($('#kb').offsetWidth <= w) return;
+  const xs = s.notes.map(n => keyEls.get(n.midi)?.offsetLeft).filter(x => x !== undefined), lo = Math.min(...xs) - 20, hi = Math.max(...xs) + 34;
+  if (lo < wrap.scrollLeft || hi > wrap.scrollLeft + w) wrap.scrollTo({ left: (lo + hi - w) / 2, behavior: 'smooth' });
 }
 function flash(m, cls, ms = 300) { const el = keyEls.get(m); if (!el) return; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); }
 $('#kb').addEventListener('pointerdown', e => { const k = e.target.closest('.key'); if (!k) return; e.preventDefault(); const m = +k.dataset.m; flash(m, 'down', 150); sound(m, 0.8); input([m], 'tap'); });
@@ -305,16 +344,31 @@ function barPass(i, bad) {
 }
 function barEnd() { if (P && barNow >= 0) store.set('hard:' + P.meta.id, addPass(store.get('hard:' + P.meta.id, {}), barNow, barBad)); barNow = -1; barBad = 0; }
 const barName = i => parseInt(P.measures[i].n) || i + 1;
+const hardList = () => hardSpots(store.get('hard:' + P.meta.id, {})).filter(s => P.measures[s.b]);
+// in the loop strip (with a word on what will appear there), and at the end of a run, where the hardest one is the next thing to do
 function renderHard() {
-  const spots = hardSpots(store.get('hard:' + P.meta.id, {})).filter(s => P.measures[s.b]);
-  document.querySelectorAll('.hard').forEach(el => { el.hidden = !spots.length; el.innerHTML = `<span>${esc(t('hardLbl'))}</span>` + spots.map(s => `<button class="btn" data-a="${barName(s.a)}" data-b="${barName(s.b)}">${esc(t('hardBar', barName(s.a), barName(s.b)))}</button>`).join(''); });
+  const spots = hardList(), name = s => t('hardBar', barName(s.a), barName(s.b)), btn = (s, cls, text) => `<button class="btn${cls}" data-a="${s.a}" data-b="${s.b}">${esc(text)}</button>`;
+  const strip = $('#loopbar .hard'), end = $('#done .hard');
+  strip.hidden = !!(P.meta.scale || P.meta.drill); strip.innerHTML = spots.length ? `<span>${esc(t('hardLbl'))}</span>` + spots.map(s => btn(s, '', name(s))).join('') : `<span>${esc(t('hardNone'))}</span>`;
+  end.hidden = !spots.length; end.innerHTML = spots.map((s, i) => (i ? btn(s, '', name(s)) : btn(s, ' primary', t('hardGo', name(s))))).join('');
 }
-document.querySelectorAll('.hard').forEach(el => (el.onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  $('#loopFrom').value = b.dataset.a; $('#loopTo').value = b.dataset.b; $('#loopBtn').setAttribute('aria-pressed', true);
-  $('#done').hidden = true; togglePanel(false); stopDemo(); mistakes = 0; $('#miss').textContent = 0;
-  setStep(Math.max(0, P.steps.findIndex(s => s.measure >= loopRange()[0])));
-}));
+document.querySelectorAll('.hard').forEach(el => (el.onclick = e => { const b = e.target.closest('button'); if (b) { $('#done').hidden = true; openLoop(+b.dataset.a, +b.dataset.b); } }));
+
+// ---------- the loop strip: bars a to b, your hard bars, and the speed ladder ----------
+let LD = null; // the ladder: { lo: the slowest speed so far, msg: how the last round went }
+const loopStart = () => Math.max(0, P.steps.findIndex(s => s.measure >= loopRange()[0]));
+function openLoop(a, b) {
+  $('#loopFrom').value = barName(a); $('#loopTo').value = barName(b); $('#loopBtn').setAttribute('aria-pressed', true);
+  stopDemo(); togglePanel(false); mistakes = 0; $('#miss').textContent = 0; LD = null; renderLoop(); markBars(); setStep(loopStart());
+}
+function closeLoop() { stopDemo(); $('#loopBtn').setAttribute('aria-pressed', false); renderLoop(); markBars(); setStep(idx); }
+function renderLoop() {
+  $('#practice').classList.toggle('run', !!TM); $('#loopbar').hidden = !loopOn(); if (!loopOn()) return;
+  renderHard();
+  const lo = Math.min(LD?.lo ?? 100, S.speed, 100);
+  $('#ladderNow').textContent = S.speed + '%'; $('#ladderMsg').textContent = $('#ladderSub').textContent = LD?.msg || t('ladderHint');
+  $('#rungs').innerHTML = Array.from({ length: Math.ceil((100 - lo) / 5) + 1 }, (_, i) => { const v = lo + i * 5; return `<i class="${v + 5 <= S.speed ? 'ok' : v <= S.speed ? 'now' : ''}"></i>`; }).join('');
+}
 // time at the piano: the gaps between right notes, not counting breaks
 function logPlay() {
   const now = Date.now(), gap = (now - lastPlayT) / 1000; lastPlayT = now; if (gap > 10) return;
@@ -371,7 +425,7 @@ $('#again').onclick = () => {
   setStep(0);
 };
 $('#toLib').onclick = () => { $('#done').hidden = true; $('#back').click(); };
-$('#restart').onclick = () => { stopDemo(); mistakes = 0; startedAt = 0; $('#miss').textContent = 0; setStep(loopOn() ? Math.max(0, P.steps.findIndex(s => s.measure >= loopRange()[0])) : 0); };
+$('#restart').onclick = () => { stopDemo(); mistakes = 0; startedAt = 0; $('#miss').textContent = 0; setStep(loopOn() ? loopStart() : 0); };
 
 // ---------- demo playback ----------
 $('#demo').onclick = () => {
@@ -400,7 +454,7 @@ $('#tempo').onclick = () => { if (TM) { tempoStop(); setStep(idx); } else tempoS
 async function tempoStart(msg = '') {
   stopDemo(); audio(); $('#done').hidden = true; togglePanel(false);
   if (!mic?.on && !midiOn) { await startListening(); if (!mic?.on) return; }
-  const [a, b] = loopRange(), from = loopOn() ? Math.max(0, P.steps.findIndex(s => s.measure >= a)) : idx;
+  const [, b] = loopRange(), from = loopOn() ? loopStart() : idx;
   let end = P.steps.length; if (loopOn()) { const e = P.steps.findIndex(s => s.measure > b); if (e > from) end = e; }
   const k = 100 / S.speed, s0 = P.steps[from];
   // the length of a quarter note, from the first two steps that are apart
@@ -410,16 +464,17 @@ async function tempoStart(msg = '') {
   const t0 = performance.now() + (s0.q - firstBeat) * qms + 150;
   const T = i => t0 + (P.steps[i].t - s0.t) * k;
   document.querySelectorAll('#score .tm-ok, #score .tm-miss').forEach(el => el.classList.remove('tm-ok', 'tm-miss'));
-  TM = { from, end, T, t0, qms, beat: firstBeat, q0: s0.q, sched: from, next: from, graded: from, got: new Map(), ok: 0, n: 0, timer: 0, started: false, msg };
+  TM = { from, end, T, t0, qms, beat: firstBeat, q0: s0.q, sched: from, next: from, graded: from, got: new Map(), ok: 0, n: 0, timer: 0, started: false };
   TMfrom = from; mistakes = 0; $('#miss').textContent = 0; TM.res = new Map();
   $('#fall').hidden = false; cancelAnimationFrame(fallRaf); fallRaf = requestAnimationFrame(drawFall);
   $('#tempo').classList.add('on'); $('#tempo').innerHTML = icon('stop', t('stop'));
-  showStep(from);
+  if (loopOn()) LD = { lo: Math.min(LD?.lo ?? 100, S.speed), msg };
+  renderLoop(); showStep(from);
   TM.timer = setInterval(tempoTick, 20); tempoTick();
 }
 function tempoStop() {
   if (!TM) return; clearInterval(TM.timer); TM = null; cancelAnimationFrame(fallRaf); $('#fall').hidden = true;
-  $('#tempo').classList.remove('on'); $('#tempo').innerHTML = icon('metro', t('tempo'));
+  $('#tempo').classList.remove('on'); $('#tempo').innerHTML = icon('metro', t('tempo')); renderLoop();
 }
 // a short noise tick: the mic's tonality check ignores it, so it never sounds like a key
 let tickBuf = null;
@@ -432,7 +487,7 @@ function tempoTick() {
   // the count-in, then the beat
   for (let at; (at = TM.t0 + (TM.beat - TM.q0) * TM.qms) < ahead && (TM.beat < TM.q0 || (S.metro && TM.sched < end)); TM.beat++)
     if (at > now - 20) click(Math.max(0, at - now) / 1000, TM.beat < TM.q0);
-  if (now < TM.t0 - 60) { $('#status').hidden = false; $('#heard').textContent = (TM.msg && TM.msg + ' · ') + t('readyCount', Math.ceil((TM.t0 - now) / TM.qms)); }
+  if (now < TM.t0 - 60) { $('#status').hidden = false; $('#heard').textContent = t('readyCount', Math.ceil((TM.t0 - now) / TM.qms)); }
   else if (!TM.started) { TM.started = true; $('#heard').textContent = t('go'); }
   // the other hand, on time
   for (; TM.sched < end && T(TM.sched) < ahead; TM.sched++) {
@@ -514,8 +569,8 @@ function tempoFinish() {
   if (pct >= 90 && from === 0 && end === P.steps.length && S.hands === 'both' && !P.meta.scale && S.speed > store.get('tempo:' + P.meta.id, 0)) store.set('tempo:' + P.meta.id, S.speed);
   // a loop goes round again: faster after a clean run, slower after a rough one, until it's clean at full speed (or you stopped playing)
   if (loopOn() && S.ladder && ok && !(pct >= 90 && S.speed >= 100)) {
-    setSpeed(S.speed + (pct >= 90 ? 5 : pct < 60 ? -5 : 0));
-    return tempoStart(t('ladderMsg', ok, n, S.speed));
+    const was = S.speed; setSpeed(was + (pct >= 90 ? 5 : pct < 60 ? -5 : 0)); markBars();
+    return tempoStart(t('ladderMsg', ok, n, S.speed, S.speed - was));
   }
   $('#done h3').textContent = pct >= 90 ? t('doneGreat') : pct >= 70 ? t('doneNice') : t('doneKeepGoing');
   $('#dSteps').textContent = `${ok}/${n}`; $('#dSteps').nextElementSibling.textContent = t('statOnTime');
@@ -569,15 +624,25 @@ document.querySelectorAll('[data-layout]').forEach(b => {
 });
 function togglePanel(open) {
   const p = $('#panel'); open ??= p.hidden; p.hidden = !open; $('#setBtn').setAttribute('aria-expanded', open);
-  if (open && P) renderHard();
-  if (open) p.style.setProperty('--panel-top', ($('.controls').getBoundingClientRect().bottom - $('#practice').getBoundingClientRect().top + 6) + 'px');
+  if (open) p.style.setProperty('--panel-top', ($('.ptop').getBoundingClientRect().bottom - $('#practice').getBoundingClientRect().top + 6) + 'px');
 }
 $('#setBtn').onclick = () => togglePanel();
 $('#scorewrap').addEventListener('pointerdown', () => togglePanel(false));
-$('#loopBtn').onclick = () => { const on = !loopOn(); $('#loopBtn').setAttribute('aria-pressed', on); if (on) { togglePanel(true); const [a] = loopRange(); setStep(Math.max(0, P.steps.findIndex(s => s.measure >= a))); } };
-$('#loopFrom').onchange = $('#loopTo').onchange = () => { if (loopOn()) { const [a] = loopRange(); setStep(Math.max(0, P.steps.findIndex(s => s.measure >= a))); } };
+// opens on the bars it had, or on four bars from where you are
+$('#loopBtn').onclick = () => {
+  if (loopOn()) return closeLoop();
+  const m = P.steps[idx]?.measure ?? 0, [a, b] = loopRange(); if (m >= a && m <= b) openLoop(a, b); else openLoop(m, Math.min(m + 3, P.measures.length - 1));
+};
+$('#ladderGo').onclick = () => { S.ladder = $('#ladder').checked = true; saveS(); LD = null; if (S.speed >= 100) setSpeed(70); tempoStart(); }; // from full speed there is nowhere to go up
+// the bar you change stays inside the piece, and pushes the other end when they meet
+const loopEdit = id => { const last = P.measures.length - 1, v = barIndex(+$('#' + id).value, id === 'loopTo'); let [a, b] = [barIndex(+$('#loopFrom').value, false), barIndex(+$('#loopTo').value, true)]; if (a > b) a = b = Math.min(last, v); openLoop(a, b); };
+$('#loopFrom').onchange = $('#loopTo').onchange = e => loopEdit(e.target.id);
+$('#loopbar').addEventListener('click', e => {
+  const b = e.target.closest('[data-for]'); if (!b) return; const id = b.dataset.for;
+  $('#' + id).value = barName(Math.max(0, Math.min(P.measures.length - 1, barIndex(+$('#' + id).value, id === 'loopTo') + +b.dataset.d))); loopEdit(id);
+});
 const bindRange = (id, key, fmt) => { const el = $('#' + id); el.value = S[key]; if (fmt) fmt(); el.oninput = () => { S[key] = +el.value; saveS(); fmt?.(); }; };
-bindRange('speed', 'speed', () => ($('#speedV').textContent = $('#spdV').textContent = S.speed + '%'));
+bindRange('speed', 'speed', () => { $('#speedV').textContent = $('#spdV').textContent = S.speed + '%'; if (P) renderLoop(); });
 // −/+ on the practice screen, 5% at a time
 document.querySelector('.spd').onclick = e => { const b = e.target.closest('[data-d]'); if (b) setSpeed(S.speed + +b.dataset.d); };
 function setSpeed(v) { $('#speed').value = Math.max(30, Math.min(130, v)); $('#speed').oninput(); }
@@ -588,8 +653,8 @@ bindCheck('metro', 'metro');
 bindCheck('ladder', 'ladder');
 bindCheck('octave', 'octave', () => P && setStep(idx));
 bindCheck('fingers', 'fingers', () => P && (renderScore(), showTargets()));
-$('#zoomIn').onclick = () => { S.zoom = Math.min(90, S.zoom + 6); saveS(); renderScore(); };
-$('#zoomOut').onclick = () => { S.zoom = Math.max(22, S.zoom - 6); saveS(); renderScore(); };
+$('#zoomIn').onclick = () => { S.zoom = Math.min(90, zoom() + 6); saveS(); renderScore(); };
+$('#zoomOut').onclick = () => { S.zoom = Math.max(22, zoom() - 6); saveS(); renderScore(); };
 
 // ---------- sections ----------
 let pane = 'pieces';

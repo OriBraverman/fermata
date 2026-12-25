@@ -16,7 +16,7 @@ Real sheet music, both hands, chords. Runs in the browser on a tablet, phone or 
 
 ### בעברית
 
-פרמטה היא אפליקציית תרגול פסנתר חינמית שעובדת בדפדפן, גם בטאבלט. היא מציגה תווים אמיתיים לשתי הידיים, מקשיבה לפסנתר שלך דרך המיקרופון או כבל MIDI, ומחכה עד שתנגן את הצליל או האקורד הנכון. על המקלדת שבמסך מסומנים הקלידים הבאים, כל אחד עם מספר האצבע המומלצת. בספרייה 138 יצירות ושירים, ממנגינות מוכרות ועד שופן, ליסט ורחמנינוב, ואפשר גם לייבא קבצים משלך. היא זוכרת באילו תיבות אתה נתקע, ופותחת עליהן לולאה שמאיצה לבד ככל שאתה משתפר. יש בה גם תרגול סולמות וארפג'ו עם האצבוע הסטנדרטי, אימון קריאת תווים במפתח פה ובמפתח סול, ושיעורי תאוריה של המוזיקה בעברית ובאנגלית.
+פרמטה היא אפליקציית תרגול פסנתר חינמית שעובדת בדפדפן, גם בטאבלט. היא מציגה תווים אמיתיים לשתי הידיים, מקשיבה לפסנתר שלך דרך המיקרופון או כבל MIDI, ומחכה עד שתנגן את הצליל או האקורד הנכון. על המקלדת שבמסך מסומנים הקלידים הבאים, כל אחד עם מספר האצבע המומלצת. בספרייה 197 יצירות ושירים, מבארוק ועד רגטיים, ומשירי עם מכל העולם ועד שופן, ליסט ורחמנינוב, ואפשר גם לייבא קבצים משלך. היא זוכרת באילו תיבות אתה נתקע, ופותחת עליהן לולאה שמאיצה לבד ככל שאתה משתפר. יש בה גם תרגול סולמות וארפג'ו עם האצבוע הסטנדרטי, אימון קריאת תווים במפתח פה ובמפתח סול, ושיעורי תאוריה של המוזיקה בעברית ובאנגלית.
 
 </div>
 
@@ -28,19 +28,19 @@ Real sheet music, both hands, chords. Runs in the browser on a tablet, phone or 
 - **Fingering everywhere.** It shows the editor's fingering when the score has it, and works out a fingering when it doesn't.
 - **Tempo mode (בקצב):** after a one-bar count-in, the score moves on by itself at the speed you choose (−/+ in 5% steps), with a metronome and the other hand playing along. The coming notes fall onto their keys above the keyboard, each as long as it's held, in its hand's colour and with its finger, so you always see what's next. You hear whether each note was on time, early or late. Notes turn green or red in the score, and you get an on-time score at the end. Works with loops, for one passage at a time.
 - **Practice tools:** hands separately (the other hand plays along), loop any range of bars, listen to a passage at any speed on a sampled concert grand, and tap any note in the score to start there.
-- **Hard bars:** it remembers the bars where you hit wrong keys, got stuck or missed notes, and offers to loop them in one tap. Play a bar cleanly a few times and it drops off the list.
-- **Speed ladder:** in tempo mode, a loop goes round again by itself: 5% faster after a clean round (90% on time), slower after a rough one, until you play it at full speed.
+- **Hard bars:** it remembers the bars where you hit wrong keys, got stuck or missed notes, marks them in the score, and offers to loop them in one tap. Play a bar cleanly a few times and it drops off the list.
+- **Speed ladder:** the Loop button opens a strip with the bars, your hard bars, and *Practice with speed-up*. The loop then goes round by itself: 5% faster after a clean round (90% on time), slower after a rough one, with each step on a ladder up to full speed.
 - **Practice log:** minutes today and this week, days in a row, and the fastest speed at which you played each piece in time. Kept only in your browser.
 - **Scales and arpeggios:** major, natural, harmonic and melodic minor, and chromatic scales, and major and minor arpeggios, in every key on the circle of fifths. Practise one hand or both, over one or two octaves, with the standard fingering for each key, in the same wait mode as the pieces.
 - **Note-reading drill:** a note appears on the staff (bass, treble or both) and you play it. There are no hints on the keyboard, and the right key lights up only after two wrong tries. It tracks your average time per note, and it's the fastest way to get fluent in the bass clef.
 - **Music theory lessons** in English and Hebrew, 14 of them, from the bass clef to seventh chords, cadences, left-hand patterns, polyrhythm, pedalling and how to practise. Each comes with notation examples you can listen to and a short self-check.
-- **138 pieces built in**, from easy to virtuoso: Bach, Mozart, Beethoven, Chopin, Liszt, Debussy, Ravel, Rachmaninoff, Joplin and more, plus well-known melodies, folk songs and carols.
+- **197 pieces built in**, from easy to virtuoso, by level and by style: Baroque, Classical, Romantic, Impressionist and modern, ragtime, early blues and tango, études (Czerny, Burgmüller, Duvernoy, Chopin), holiday songs, and folk songs from Ireland, Japan, China, Korea, France, Russia and the Jewish tradition.
 - **Bring your own scores:** MusicXML (`.musicxml`, `.mxl`, e.g. exported from MuseScore), Humdrum (`.krn`), MEI or ABC. Imported files stay in your browser.
 - Remembers where you stopped in each piece. Each piece has its own link, e.g. [`#chopin-prelude-4`](https://oribraverman.github.io/fermata/#chopin-prelude-4).
 
 <table><tr>
-<td><img src="docs/library.png" alt="The library, grouped by level" width="520"></td>
-<td><img src="docs/tablet.png" alt="Bach Invention No. 1 on a tablet in portrait" width="300"></td>
+<td><img src="docs/library.png" alt="The library, with levels and styles" width="540"></td>
+<td><img src="docs/loop.png" alt="A loop on a phone: the bars, your hard bars, and the speed-up button" width="200"></td>
 </tr></table>
 
 ## Getting started
@@ -65,7 +65,9 @@ For the keys the score expects, the check is score-informed. A key's neighbours 
 
 The detector was tuned against real Salamander grand-piano recordings, rendered with room reverb and noise (`test/harness.html`). Triads in both hands, repeated notes and chords, a melody over a held bass, and a noisy, reverberant room are all recognised, and wrong chords are rejected.
 
-**Known limits:** fast chromatic runs low in the bass sometimes need a note played twice. Rarely, a note that is an overtone of a bass note still ringing (E3 right after A2) is accepted a moment early. A MIDI connection has neither problem.
+It keeps up with scales and Alberti basses at 6 notes a second from C2 up, and it doesn't take a repeated bass note for the octave above it.
+
+**Known limits:** very fast octave tremolos, and broken chords faster than about 6 notes a second over notes that still ring, can need a note played again. A chord with a semitone clash over a ringing low bass can be accepted with one wrong note. A MIDI connection has none of these problems.
 
 ## Under the hood
 
@@ -82,7 +84,7 @@ Plain HTML/JS modules with no build step. Verovio and the piano samples load fro
 | `js/progress.js` | hard bars and the practice log |
 | `js/scales.js` | scales and arpeggios (spelling, key signatures, standard fingerings) and reading drills, generated as MusicXML |
 | `js/lessons.js` | the theory lessons: Hebrew and English text, ABC notation examples, self-check questions |
-| `library/` | the 138 pieces plus `catalog.json` (titles in Hebrew and English, level, source, licence) |
+| `library/` | the 197 pieces plus `catalog.json` (titles in Hebrew and English, level, style, source, licence) |
 
 ### Run locally
 
@@ -113,13 +115,13 @@ VEROVIO_DIR=/tmp/vrv node test/lessons.test.mjs
 
 `lessons.test.mjs` checks that the two languages match, that every notation example has the intended pitches and full bars, and that quiz answers and links are valid.
 
-`library.test.mjs` loads every piece (`library.test.mjs 0/4` … `3/4` runs it in four parallel parts) and checks the fast pitch extraction against Verovio's own MIDI output (29,178 notes, 0 mismatches). The automatic fingering is checked against standard fingerings for scales, five-finger positions, triads and octaves. Open `test/harness.html` through a local server to run the microphone detector on rendered piano audio.
+`library.test.mjs` loads every piece (`library.test.mjs 0/4` … `3/4` runs it in four parallel parts) and checks the fast pitch extraction against Verovio's own MIDI output (42,181 notes, 0 mismatches). The automatic fingering is checked against standard fingerings for scales, five-finger positions, triads and octaves. Open `test/harness.html` through a local server to run the microphone detector on rendered piano audio.
 
 ## Credits and licences
 
 The code is [MIT licensed](LICENSE). The scores and samples below keep their own licences.
 
-- **Scores:** 119 pieces are CC0 or public domain, from the [PDMX](https://zenodo.org/records/15571083) dataset of MuseScore public-domain scores (only scores without a licence conflict). 12 are CC BY-NC-SA 4.0, from the [ASAP](https://github.com/fosfrancesco/asap-dataset) dataset. 7 Humdrum files are CC BY-NC-SA 4.0 from [Craig Sapp](https://github.com/craigsapp)'s repositories. The exact source and licence of every piece are in `library/catalog.json` and shown in the app.
+- **Scores:** 178 pieces are CC0 or public domain, from the [PDMX](https://zenodo.org/records/15571083) dataset of MuseScore public-domain scores (only scores without a licence conflict). For nine of them, the traditional or public-domain melody comes from there and the simple left hand was written for Fermata. 12 are CC BY-NC-SA 4.0, from the [ASAP](https://github.com/fosfrancesco/asap-dataset) dataset. 7 Humdrum files are CC BY-NC-SA 4.0 from [Craig Sapp](https://github.com/craigsapp)'s repositories. The exact source and licence of every piece are in `library/catalog.json` and shown in the app.
 - **Piano sound:** Salamander Grand Piano by Alexander Holm, CC BY 3.0, served by [Tone.js](https://tonejs.github.io/).
 - **Notation engraving:** [Verovio](https://www.verovio.org) (LGPL-3.0).
 - **Fonts:** Rubik and Frank Ruhl Libre (SIL OFL), via Google Fonts.

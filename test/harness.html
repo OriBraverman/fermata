@@ -71,6 +71,12 @@ const tests = {
   // the chord holds the octave or twelfth of the bass that was just played
   'stride': seqSteps([36, [52, 55, 60], 43, [52, 55, 60], 41, [53, 57, 60], 36, [52, 55, 60]], 0.3).map(s => ({ ...s, dur: 0.28 })),
   'waltz': seqSteps([45, [52, 57, 60], [52, 57, 60], 40, [52, 56, 62], [52, 56, 62], 45, [52, 57, 60], [52, 57, 60]], 0.35).map(s => ({ ...s, dur: 0.3 })),
+  // fast and low: neighbouring keys overlap in the spectrum, and the last notes still ring
+  'left hand Alberti, 6/s': seqSteps([48, 55, 52, 55, 48, 55, 52, 55, 47, 55, 50, 55, 48, 55, 52, 55, 41, 48, 45, 48, 43, 50, 47, 50, 41, 48, 45, 48], 0.17).map(s => ({ ...s, dur: 0.2 })),
+  'low scale, 6/s': seqSteps([36, 38, 40, 41, 43, 45, 47, 48, 50, 52, 53, 55, 57, 59, 60, 59, 57, 55, 53, 52, 50, 48, 47, 45, 43, 41, 40, 38, 36], 0.17).map(s => ({ ...s, dur: 0.18 })),
+  'broken octaves, 4/s': seqSteps([36, 48, 38, 50, 40, 52, 41, 53, 43, 55, 41, 53, 40, 52, 38, 50, 36, 48], 0.25).map(s => ({ ...s, dur: 0.24 })),
+  'repeated bass, 3/s': seqSteps([41, 41, 41, 36, 36, 36, 41, 41], 0.3).map(s => ({ ...s, dur: 0.25 })),
+  'octave above a held bass': [[43, 55], [36, 48], [45, 57], [48, 60], [60, 72], [45, 64], [36, 55]].flatMap(([a, b], i) => [{ t: 0.5 + i * 1.6, keys: [a], dur: 1.4 }, { t: 1.2 + i * 1.6, keys: [b], dur: 0.6, vel: 0.6 }]),
 };
 const why = new URLSearchParams(location.search).get('why');
 if (why) { // for each step: best frame in the 300 ms after it starts — why was it (not) detected?
@@ -111,6 +117,9 @@ const wrong = [
   { t: 22.6, keys: [45], dur: 1.5, vel: 0.8 }, { t: 23.1, keys: [], expect: [45], wrong: true },
   { t: 24.8, keys: [76, 52], dur: 1.5, vel: 0.8 }, { t: 25.3, keys: [], expect: [76], wrong: true },
   { t: 27.0, keys: [55, 59, 62], dur: 1.5, vel: 0.8 }, { t: 27.5, keys: [], expect: [55, 62], wrong: true },
+  // the bass again while its octave or twelfth is expected, and the upper note again while the lower one is
+  ...[[43, 55], [36, 48], [45, 57], [48, 60], [60, 72], [45, 64], [36, 55], [48, 67], [45, 52], [55, 43], [60, 48], [57, 50]].flatMap(([a, b], i) => [
+    { t: 29 + i * 1.7, keys: [a], dur: 0.5 }, { t: 29.6 + i * 1.7, keys: [a], expect: [b], wrong: true, dur: 0.5 }]),
 ];
 if (!only || only === 'wrong') { const x = await render(wrong); const r = judgeRun(x, wrong, { trace: only === "wrong" }); log(`${r.falseAcc.length || r.missed.length ? 'FAIL' : 'ok  '} wrong notes rejected: false accepts at ${JSON.stringify(r.falseAcc)}, missed real ${JSON.stringify(r.missed.filter(i => !wrong[i].wrong))}`); }
 // quiet room + loud noise

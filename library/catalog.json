@@ -8,6 +8,7 @@
   "file": "bach-musette-d.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/32440595/scores/5611836",
   "license": "CC0 1.0"
@@ -21,6 +22,7 @@
   "file": "beethoven-sonatina-g.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "classical",
   "hasFingering": true,
   "source": "https://musescore.com/user/32731100/scores/5907036",
   "license": "CC0 1.0"
@@ -34,6 +36,7 @@
   "file": "beethoven-ode-to-joy.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://musescore.com/user/27986887/scores/5945055",
   "license": "CC0 1.0"
@@ -47,6 +50,7 @@
   "file": "burgmuller-arabesque.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "romantic etude",
   "hasFingering": true,
   "source": "https://musescore.com/user/9292486/scores/5849868",
   "license": "CC0 1.0"
@@ -60,6 +64,7 @@
   "file": "burgmuller-pastorale.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "romantic etude",
   "hasFingering": true,
   "source": "https://musescore.com/user/33905371/scores/6403205",
   "license": "CC0 1.0"
@@ -73,6 +78,7 @@
   "file": "silent-night.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "holiday",
   "hasFingering": false,
   "source": "https://musescore.com/user/31224879/scores/5861107",
   "license": "CC0 1.0"
@@ -86,6 +92,7 @@
   "file": "strauss-blue-danube-easy.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/33845474/scores/5944380",
   "license": "CC0 1.0"
@@ -99,6 +106,7 @@
   "file": "mozart-minuet-k2.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://musescore.com/user/40687/scores/58882",
   "license": "CC0 1.0"
@@ -112,6 +120,7 @@
   "file": "petzold-minuet-g.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/35348/scores/53447",
   "license": "Public Domain (PDM 1.0)"
@@ -125,6 +134,7 @@
   "file": "petzold-minuet-g-minor.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/30544023/scores/6261350",
   "license": "CC0 1.0"
@@ -138,6 +148,7 @@
   "file": "schumann-melody.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "romantic",
   "hasFingering": true,
   "source": "https://musescore.com/user/31901603/scores/5837129",
   "license": "CC0 1.0"
@@ -151,6 +162,7 @@
   "file": "schumann-soldiers-march.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "romantic",
   "hasFingering": true,
   "source": "https://musescore.com/user/31901603/scores/5860733",
   "license": "CC0 1.0"
@@ -164,6 +176,7 @@
   "file": "schumann-happy-farmer.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/1121756/scores/948631",
   "license": "Public Domain (PDM 1.0)"
@@ -177,6 +190,7 @@
   "file": "schumann-wild-rider.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/1601076/scores/6200587",
   "license": "CC0 1.0"
@@ -190,6 +204,7 @@
   "file": "greensleeves.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "folk",
   "hasFingering": true,
   "source": "https://musescore.com/user/27702055/scores/6117714",
   "license": "CC0 1.0"
@@ -203,6 +218,7 @@
   "file": "twinkle.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "folk",
   "hasFingering": true,
   "source": "https://musescore.com/user/110059/scores/1525331",
   "license": "CC0 1.0"
@@ -216,6 +232,7 @@
   "file": "amazing-grace.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "folk",
   "hasFingering": true,
   "source": "https://musescore.com/user/2018/scores/1937",
   "license": "CC0 1.0"
@@ -229,6 +246,7 @@
   "file": "maoz-tzur.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "folk holiday",
   "hasFingering": false,
   "source": "https://musescore.com/user/18819762/scores/5006138",
   "license": "Public Domain (PDM 1.0)"
@@ -242,8 +260,135 @@
   "file": "hava-nagila.musicxml",
   "format": "musicxml",
   "level": 1,
+  "style": "folk",
   "hasFingering": false,
   "source": "https://musescore.com/user/10599137/scores/5075328",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "foster-oh-susanna",
+  "title": "Oh! Susanna",
+  "titleHe": "הו סוזנה",
+  "composer": "S. Foster",
+  "composerHe": "פוסטר",
+  "file": "foster-oh-susanna.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/27413747/scores/5206349",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "sakura",
+  "title": "Sakura Sakura",
+  "titleHe": "סאקורה (פריחת הדובדבן)",
+  "composer": "Traditional Japanese",
+  "composerHe": "עממי יפני",
+  "file": "sakura.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/15615216/scores/5962393",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "arirang",
+  "title": "Arirang",
+  "titleHe": "אריראנג",
+  "composer": "Traditional Korean",
+  "composerHe": "עממי קוריאני",
+  "file": "arirang.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/16420611/scores/5124521",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "a-la-claire-fontaine",
+  "title": "À la claire fontaine",
+  "titleHe": "ליד המעיין הצלול",
+  "composer": "Traditional French",
+  "composerHe": "עממי צרפתי",
+  "file": "a-la-claire-fontaine.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/259021/scores/5057874",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "frere-jacques",
+  "title": "Frère Jacques",
+  "titleHe": "אחינו יעקב",
+  "composer": "Traditional French",
+  "composerHe": "עממי צרפתי",
+  "file": "frere-jacques.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/71366/scores/92425",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "duvernoy-176-1",
+  "title": "Elementary Study, Op. 176 No. 1",
+  "titleHe": "אטיוד למתחילים, אופ' 176 מס' 1",
+  "composer": "J.B. Duvernoy",
+  "composerHe": "דיוורנואה",
+  "file": "duvernoy-176-1.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "style": "classical etude",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/75150/scores/144446",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "duvernoy-176-6",
+  "title": "Elementary Study, Op. 176 No. 6",
+  "titleHe": "אטיוד למתחילים, אופ' 176 מס' 6",
+  "composer": "J.B. Duvernoy",
+  "composerHe": "דיוורנואה",
+  "file": "duvernoy-176-6.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "style": "classical etude",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/75150/scores/1691766",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "purcell-hole-in-the-wall",
+  "title": "Hole in the Wall",
+  "titleHe": "חור בקיר",
+  "composer": "H. Purcell",
+  "composerHe": "פרסל",
+  "file": "purcell-hole-in-the-wall.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "style": "baroque",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/16113282/scores/4884288",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "sevivon",
+  "title": "Sevivon, Sov Sov Sov",
+  "titleHe": "סביבון סוב סוב סוב",
+  "composer": "Traditional Jewish",
+  "composerHe": "עממי יהודי",
+  "file": "sevivon.musicxml",
+  "format": "musicxml",
+  "level": 1,
+  "style": "folk holiday",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33131263/scores/5743946",
   "license": "Public Domain (PDM 1.0)"
  },
  {
@@ -255,6 +400,7 @@
   "file": "bach-prelude-c-minor-999.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/5/scores/4526",
   "license": "CC0 1.0"
@@ -268,6 +414,7 @@
   "file": "bach-wtc1-prelude-1.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/101554/scores/117279",
   "license": "Public Domain (PDM 1.0)"
@@ -281,6 +428,7 @@
   "file": "burgmuller-clear-stream.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic etude",
   "hasFingering": true,
   "source": "https://musescore.com/user/33905371/scores/6344453",
   "license": "CC0 1.0"
@@ -294,6 +442,7 @@
   "file": "chopin-prelude-7.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6264321",
   "license": "CC0 1.0"
@@ -307,6 +456,7 @@
   "file": "chopin-prelude-20.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6279391",
   "license": "CC0 1.0"
@@ -320,6 +470,7 @@
   "file": "chopin-prelude-4.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6261482",
   "license": "CC0 1.0"
@@ -333,6 +484,7 @@
   "file": "chopin-waltz-a-minor.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/30544023/scores/6237086",
   "license": "CC0 1.0"
@@ -346,6 +498,7 @@
   "file": "clementi-sonatina-36-1.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://musescore.com/user/2641386/scores/1041506",
   "license": "Public Domain (PDM 1.0)"
@@ -359,6 +512,7 @@
   "file": "hatikvah.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "folk",
   "hasFingering": false,
   "source": "https://musescore.com/user/460006/scores/4072086",
   "license": "CC0 1.0"
@@ -372,6 +526,7 @@
   "file": "debussy-little-shepherd.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/5/scores/29517",
   "license": "CC0 1.0"
@@ -385,6 +540,7 @@
   "file": "diabelli-sonatina-168-1.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "classical",
   "hasFingering": true,
   "source": "https://musescore.com/user/27021897/scores/6334153",
   "license": "CC0 1.0"
@@ -398,6 +554,7 @@
   "file": "flies-wiegenlied.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://musescore.com/user/3211221/scores/962866",
   "license": "Public Domain (PDM 1.0)"
@@ -411,6 +568,7 @@
   "file": "grieg-arietta.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": true,
   "source": "https://musescore.com/user/32334741/scores/5595942",
   "license": "CC0 1.0"
@@ -424,6 +582,7 @@
   "file": "grieg-folk-melody.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": true,
   "source": "https://musescore.com/user/31901603/scores/5852102",
   "license": "CC0 1.0"
@@ -437,6 +596,7 @@
   "file": "grieg-morning-mood.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/24874741/scores/4812602",
   "license": "CC0 1.0"
@@ -450,6 +610,7 @@
   "file": "handel-sarabande.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "baroque",
   "hasFingering": true,
   "source": "https://musescore.com/user/50819/scores/83019",
   "license": "CC0 1.0"
@@ -463,6 +624,7 @@
   "file": "kuhlau-sonatina-20-1.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://musescore.com/user/169715/scores/167583",
   "license": "CC0 1.0"
@@ -476,6 +638,7 @@
   "file": "carol-of-the-bells.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "holiday",
   "hasFingering": false,
   "source": "https://musescore.com/user/6675881/scores/1660986",
   "license": "CC0 1.0"
@@ -489,6 +652,7 @@
   "file": "macdowell-wild-rose.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/33644474/scores/5876486",
   "license": "CC0 1.0"
@@ -502,6 +666,7 @@
   "file": "mozart-k331-theme.krn",
   "format": "krn",
   "level": 2,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://github.com/craigsapp/mozart-piano-sonatas/blob/main/kern/sonata11-1a.krn",
   "license": "CC BY-NC-SA 4.0"
@@ -515,6 +680,7 @@
   "file": "pachelbel-canon.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "baroque",
   "hasFingering": true,
   "source": "https://musescore.com/user/3349846/scores/1376056",
   "license": "Public Domain (PDM 1.0)"
@@ -528,6 +694,7 @@
   "file": "satie-gnossienne-1.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/22713506/scores/5179301",
   "license": "CC0 1.0"
@@ -541,6 +708,7 @@
   "file": "satie-gymnopedie-1.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/12387036/scores/5472726",
   "license": "CC0 1.0"
@@ -554,6 +722,7 @@
   "file": "satie-gymnopedie-2.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/32246940/scores/6319492",
   "license": "CC0 1.0"
@@ -567,6 +736,7 @@
   "file": "satie-gymnopedie-3.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/32246940/scores/6319493",
   "license": "CC0 1.0"
@@ -580,6 +750,7 @@
   "file": "schumann-kinderszenen.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/22249306/scores/4778176",
   "license": "CC0 1.0"
@@ -593,6 +764,7 @@
   "file": "schumann-sicilienne.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": true,
   "source": "https://musescore.com/user/31901603/scores/5930799",
   "license": "CC0 1.0"
@@ -606,6 +778,7 @@
   "file": "tchaikovsky-swan-lake.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/30951925/scores/5964065",
   "license": "CC0 1.0"
@@ -619,6 +792,7 @@
   "file": "we-wish-you.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "holiday",
   "hasFingering": false,
   "source": "https://musescore.com/user/33417923/scores/5831983",
   "license": "CC0 1.0"
@@ -632,6 +806,7 @@
   "file": "korobeiniki.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "folk",
   "hasFingering": false,
   "source": "https://musescore.com/user/31612550/scores/5881112",
   "license": "CC0 1.0"
@@ -645,9 +820,206 @@
   "file": "verdi-la-donna-e-mobile.musicxml",
   "format": "musicxml",
   "level": 2,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/101036/scores/5861778",
   "license": "CC0 1.0"
+ },
+ {
+  "id": "when-the-saints",
+  "title": "When the Saints Go Marching In",
+  "titleHe": "כשהקדושים צועדים",
+  "composer": "Traditional American",
+  "composerHe": "עממי אמריקאי",
+  "file": "when-the-saints.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "ragtime",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/28386963/scores/6052271",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "frankie-and-johnny",
+  "title": "Frankie and Johnny",
+  "titleHe": "פרנקי וג'וני",
+  "composer": "Traditional American",
+  "composerHe": "עממי אמריקאי",
+  "file": "frankie-and-johnny.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "ragtime",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/138202/scores/1304131",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "jasmine-flower",
+  "title": "Mo Li Hua (Jasmine Flower)",
+  "titleHe": "מו לי הואה (פרח היסמין)",
+  "composer": "Traditional Chinese",
+  "composerHe": "עממי סיני",
+  "file": "jasmine-flower.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/34952947/scores/6377348",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "marseillaise",
+  "title": "La Marseillaise",
+  "titleHe": "המרסייז",
+  "composer": "C.J. Rouget de Lisle",
+  "composerHe": "דה ליל",
+  "file": "marseillaise.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/28830197/scores/5145162",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "kalinka",
+  "title": "Kalinka",
+  "titleHe": "קלינקה",
+  "composer": "I. Larionov",
+  "composerHe": "לריונוב",
+  "file": "kalinka.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33360752/scores/5936071",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "cumparsita",
+  "title": "La Cumparsita (part A)",
+  "titleHe": "לה קומפרסיטה (חלק א')",
+  "composer": "G. Matos Rodríguez",
+  "composerHe": "מאטוס רודריגס",
+  "file": "cumparsita.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "ragtime",
+  "hasFingering": true,
+  "source": "https://musescore.com/user/1255171/scores/1206896",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "burgmuller-petite-reunion",
+  "title": "La petite réunion, Op. 100 No. 4",
+  "titleHe": "המפגש הקטן, אופ' 100 מס' 4",
+  "composer": "F. Burgmüller",
+  "composerHe": "בורגמילר",
+  "file": "burgmuller-petite-reunion.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "romantic etude",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/16229841/scores/4908200",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "duvernoy-176-18",
+  "title": "Elementary Study, Op. 176 No. 18",
+  "titleHe": "אטיוד למתחילים, אופ' 176 מס' 18",
+  "composer": "J.B. Duvernoy",
+  "composerHe": "דיוורנואה",
+  "file": "duvernoy-176-18.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "classical etude",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/75150/scores/6103506",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "streabbog-violette",
+  "title": "La Violette",
+  "titleHe": "הסיגלית",
+  "composer": "L. Streabbog",
+  "composerHe": "סטריבוג",
+  "file": "streabbog-violette.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "romantic",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/2978471/scores/1121166",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "couperin-tambourins",
+  "title": "Les Tambourins",
+  "titleHe": "התופים",
+  "composer": "F. Couperin",
+  "composerHe": "קופרן",
+  "file": "couperin-tambourins.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "baroque",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/8293926/scores/6254817",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "bartok-evening-village",
+  "title": "Evening in the Village",
+  "titleHe": "ערב בכפר",
+  "composer": "B. Bartók",
+  "composerHe": "בארטוק",
+  "file": "bartok-evening-village.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "modern folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/15380246/scores/5597836",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "gurlitt-traumerei",
+  "title": "Träumerei",
+  "titleHe": "חלום",
+  "composer": "C. Gurlitt",
+  "composerHe": "גורליט",
+  "file": "gurlitt-traumerei.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "romantic",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/15479/scores/26659",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "oyfn-pripetshik",
+  "title": "Oyfn Pripetshik",
+  "titleHe": "אויפן פריפעטשיק (על האח)",
+  "composer": "M. Warshawsky",
+  "composerHe": "ורשבסקי",
+  "file": "oyfn-pripetshik.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/8727372/scores/4584384",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "raisins-and-almonds",
+  "title": "Raisins and Almonds (Rozhinkes mit Mandlen)",
+  "titleHe": "צימוקים ושקדים",
+  "composer": "A. Goldfaden",
+  "composerHe": "גולדפאדן",
+  "file": "raisins-and-almonds.musicxml",
+  "format": "musicxml",
+  "level": 2,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/11322522/scores/5003860",
+  "license": "Public Domain (PDM 1.0)"
  },
  {
   "id": "bach-invention-1",
@@ -658,6 +1030,7 @@
   "file": "bach-invention-1.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/32770492/scores/6320274",
   "license": "CC0 1.0"
@@ -671,6 +1044,7 @@
   "file": "bach-invention-13.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/17895506/scores/4383966",
   "license": "CC0 1.0"
@@ -684,6 +1058,7 @@
   "file": "bach-invention-2.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/29423/scores/164278",
   "license": "CC0 1.0"
@@ -697,6 +1072,7 @@
   "file": "bach-invention-4.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/29423/scores/158775",
   "license": "Public Domain (PDM 1.0)"
@@ -710,6 +1086,7 @@
   "file": "bach-invention-8.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": true,
   "source": "https://musescore.com/user/13713991/scores/5617569",
   "license": "CC0 1.0"
@@ -723,6 +1100,7 @@
   "file": "bach-wtc1-prelude-2.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/30572986/scores/6113877",
   "license": "CC0 1.0"
@@ -736,6 +1114,7 @@
   "file": "cpe-bach-solfeggietto.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://musescore.com/user/29238380/scores/5594990",
   "license": "CC0 1.0"
@@ -749,6 +1128,7 @@
   "file": "beethoven-fur-elise.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://musescore.com/user/27431759/scores/5036717",
   "license": "CC0 1.0"
@@ -762,6 +1142,7 @@
   "file": "beethoven-moonlight-1.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://musescore.com/user/7408361/scores/5300478",
   "license": "CC0 1.0"
@@ -775,6 +1156,7 @@
   "file": "beethoven-pathetique-2.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Beethoven/Piano_Sonatas/8-2/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
@@ -788,6 +1170,7 @@
   "file": "beethoven-pathetique-3.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Beethoven/Piano_Sonatas/8-3/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
@@ -801,6 +1184,7 @@
   "file": "bizet-habanera.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/7419661/scores/2473441",
   "license": "Public Domain (PDM 1.0)"
@@ -814,6 +1198,7 @@
   "file": "brahms-hungarian-5.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/30572986/scores/6170806",
   "license": "CC0 1.0"
@@ -827,6 +1212,7 @@
   "file": "burgmuller-agitato.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic etude",
   "hasFingering": false,
   "source": "https://musescore.com/user/204733/scores/402716",
   "license": "CC0 1.0"
@@ -840,6 +1226,7 @@
   "file": "chopin-nocturne-c-sharp-minor.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": true,
   "source": "https://musescore.com/user/32306455/scores/5615774",
   "license": "CC0 1.0"
@@ -853,6 +1240,7 @@
   "file": "chopin-nocturne-72-1.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/24069/scores/5037212",
   "license": "CC0 1.0"
@@ -866,6 +1254,7 @@
   "file": "chopin-nocturne-9-2.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/3797871/scores/5575313",
   "license": "CC0 1.0"
@@ -879,6 +1268,7 @@
   "file": "chopin-prelude-1.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/24069/scores/865356",
   "license": "CC0 1.0"
@@ -892,6 +1282,7 @@
   "file": "chopin-prelude-15.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/150129/scores/151627",
   "license": "CC0 1.0"
@@ -905,6 +1296,7 @@
   "file": "chopin-waltz-69-2.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/1397281/scores/1652096",
   "license": "CC0 1.0"
@@ -918,6 +1310,7 @@
   "file": "chopin-waltz-64-2.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/32770492/scores/6110150",
   "license": "CC0 1.0"
@@ -931,6 +1324,7 @@
   "file": "chopin-waltz-64-1.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/18424101/scores/5305991",
   "license": "CC0 1.0"
@@ -944,6 +1338,7 @@
   "file": "czerny-299-1.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "classical etude",
   "hasFingering": false,
   "source": "https://musescore.com/user/37774/scores/55810",
   "license": "CC0 1.0"
@@ -957,6 +1352,7 @@
   "file": "daquin-coucou.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/27726/scores/62104",
   "license": "CC0 1.0"
@@ -970,6 +1366,7 @@
   "file": "debussy-arabesque-1.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/24069/scores/5077352",
   "license": "CC0 1.0"
@@ -983,6 +1380,7 @@
   "file": "debussy-flaxen-hair.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/339551/scores/5125937",
   "license": "CC0 1.0"
@@ -996,6 +1394,7 @@
   "file": "debussy-reverie.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/24069/scores/2749626",
   "license": "CC0 1.0"
@@ -1009,6 +1408,7 @@
   "file": "dvorak-humoresque.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": true,
   "source": "https://musescore.com/user/203038/scores/1486201",
   "license": "Public Domain (PDM 1.0)"
@@ -1022,6 +1422,7 @@
   "file": "elgar-salut-damour.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/27344725/scores/5008111",
   "license": "CC0 1.0"
@@ -1035,6 +1436,7 @@
   "file": "elgar-nimrod.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/879881/scores/5062595",
   "license": "CC0 1.0"
@@ -1048,6 +1450,7 @@
   "file": "grieg-mountain-king.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/1580161/scores/4836471",
   "license": "CC0 1.0"
@@ -1061,6 +1464,7 @@
   "file": "grieg-anitra.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/24069/scores/147716",
   "license": "CC0 1.0"
@@ -1074,6 +1478,7 @@
   "file": "handel-menuet-434.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/4887176/scores/6039484",
   "license": "CC0 1.0"
@@ -1087,6 +1492,7 @@
   "file": "joplin-elite-syncopations.krn",
   "format": "krn",
   "level": 3,
+  "style": "ragtime",
   "hasFingering": false,
   "source": "https://github.com/craigsapp/joplin/blob/main/kern/elite.krn",
   "license": "CC BY-NC-SA 4.0"
@@ -1100,6 +1506,7 @@
   "file": "joplin-maple-leaf-rag.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "ragtime",
   "hasFingering": false,
   "source": "https://musescore.com/user/116681/scores/145724",
   "license": "Public Domain (PDM 1.0)"
@@ -1113,6 +1520,7 @@
   "file": "joplin-solace.krn",
   "format": "krn",
   "level": 3,
+  "style": "ragtime",
   "hasFingering": false,
   "source": "https://github.com/craigsapp/joplin/blob/main/kern/solace.krn",
   "license": "CC BY-NC-SA 4.0"
@@ -1126,6 +1534,7 @@
   "file": "joplin-entertainer.krn",
   "format": "krn",
   "level": 3,
+  "style": "ragtime",
   "hasFingering": false,
   "source": "https://github.com/craigsapp/joplin/blob/main/kern/entertainer.krn",
   "license": "CC BY-NC-SA 4.0"
@@ -1139,6 +1548,7 @@
   "file": "joplin-pineapple-rag.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "ragtime",
   "hasFingering": false,
   "source": "https://musescore.com/user/428451/scores/332671",
   "license": "Public Domain (PDM 1.0)"
@@ -1152,6 +1562,7 @@
   "file": "joplin-easy-winners.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "ragtime",
   "hasFingering": false,
   "source": "https://musescore.com/user/267666/scores/249321",
   "license": "CC0 1.0"
@@ -1165,6 +1576,7 @@
   "file": "liszt-consolation-4.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6346858",
   "license": "CC0 1.0"
@@ -1178,6 +1590,7 @@
   "file": "mendelssohn-venetian-gondola.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/24069/scores/5367027",
   "license": "CC0 1.0"
@@ -1191,6 +1604,7 @@
   "file": "mozart-fantasia-k397.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://musescore.com/user/32602905/scores/5920311",
   "license": "CC0 1.0"
@@ -1204,6 +1618,7 @@
   "file": "mozart-k331-3.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Mozart/Piano_Sonatas/11-3/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
@@ -1217,6 +1632,7 @@
   "file": "mozart-k545-1.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://musescore.com/user/5/scores/539",
   "license": "CC0 1.0"
@@ -1230,6 +1646,7 @@
   "file": "mozart-k545-2.krn",
   "format": "krn",
   "level": 3,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://github.com/craigsapp/mozart-piano-sonatas/blob/main/kern/sonata16-2.krn",
   "license": "CC BY-NC-SA 4.0"
@@ -1243,6 +1660,7 @@
   "file": "mozart-k545-3.krn",
   "format": "krn",
   "level": 3,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://github.com/craigsapp/mozart-piano-sonatas/blob/main/kern/sonata16-3.krn",
   "license": "CC BY-NC-SA 4.0"
@@ -1256,6 +1674,7 @@
   "file": "pachelbel-canon-full.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/279246/scores/5653975",
   "license": "CC0 1.0"
@@ -1269,6 +1688,7 @@
   "file": "rameau-sauvages.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://musescore.com/user/4887176/scores/5969465",
   "license": "CC0 1.0"
@@ -1282,6 +1702,7 @@
   "file": "satie-gnossienne-3.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/12463586/scores/3138556",
   "license": "CC0 1.0"
@@ -1295,6 +1716,7 @@
   "file": "scarlatti-k27.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": true,
   "source": "https://musescore.com/user/4527746/scores/2180221",
   "license": "CC0 1.0"
@@ -1308,6 +1730,7 @@
   "file": "scarlatti-k1.krn",
   "format": "krn",
   "level": 3,
+  "style": "baroque",
   "hasFingering": false,
   "source": "https://github.com/craigsapp/scarlatti-keyboard-sonatas/blob/main/kern/L366K001.krn",
   "license": "CC BY-NC-SA 4.0"
@@ -1321,6 +1744,7 @@
   "file": "scarlatti-k208.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "baroque",
   "hasFingering": true,
   "source": "https://musescore.com/user/28364923/scores/5894834",
   "license": "CC0 1.0"
@@ -1334,6 +1758,7 @@
   "file": "schubert-impromptu-90-3.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Schubert/Impromptu_op.90_D.899/3/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
@@ -1347,6 +1772,7 @@
   "file": "schubert-moment-musical-3.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Schubert/Moment_musical_no_3/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
@@ -1360,6 +1786,7 @@
   "file": "schubert-serenade.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/2894671/scores/1976341",
   "license": "Public Domain (PDM 1.0)"
@@ -1373,6 +1800,7 @@
   "file": "tchaikovsky-october.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/20994881/scores/5333841",
   "license": "CC0 1.0"
@@ -1386,9 +1814,262 @@
   "file": "tchaikovsky-sugar-plum.musicxml",
   "format": "musicxml",
   "level": 3,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/4541811/scores/1270291",
   "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "joplin-stoptime",
+  "title": "Stoptime Rag",
+  "titleHe": "סטופטיים ראג",
+  "composer": "S. Joplin",
+  "composerHe": "ג'ופלין",
+  "file": "joplin-stoptime.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "ragtime",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/40274/scores/69479",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "joplin-weeping-willow",
+  "title": "Weeping Willow",
+  "titleHe": "ערבה בוכייה",
+  "composer": "S. Joplin",
+  "composerHe": "ג'ופלין",
+  "file": "joplin-weeping-willow.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "ragtime",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/174697/scores/172019",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "mills-georgia-camp-meeting",
+  "title": "At a Georgia Camp Meeting",
+  "titleHe": "מפגש מחנה בג'ורג'יה (קייקווק)",
+  "composer": "K. Mills",
+  "composerHe": "מילס",
+  "file": "mills-georgia-camp-meeting.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "ragtime",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/102315/scores/131463",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "swallowtail-jig",
+  "title": "Swallowtail Jig",
+  "titleHe": "ג'יג זנב הסנונית",
+  "composer": "Traditional Irish",
+  "composerHe": "עממי אירי",
+  "file": "swallowtail-jig.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/29138667/scores/5149019",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "king-of-the-fairies",
+  "title": "King of the Fairies",
+  "titleHe": "מלך הפיות",
+  "composer": "Traditional Irish",
+  "composerHe": "עממי אירי",
+  "file": "king-of-the-fairies.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/29138667/scores/5149225",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "rights-of-man",
+  "title": "The Rights of Man",
+  "titleHe": "זכויות האדם",
+  "composer": "Traditional Irish",
+  "composerHe": "עממי אירי",
+  "file": "rights-of-man.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/29138667/scores/5426671",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "irish-butterfly-jig",
+  "title": "The Butterfly",
+  "titleHe": "הפרפר",
+  "composer": "Traditional Irish",
+  "composerHe": "עממי אירי",
+  "file": "irish-butterfly-jig.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/29138667/scores/5823024",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "spanish-romance",
+  "title": "Spanish Romance (Romance anónimo)",
+  "titleHe": "רומנסה ספרדית",
+  "composer": "Anonymous",
+  "composerHe": "אנונימי",
+  "file": "spanish-romance.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "folk",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/22591/scores/5371941",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "pieczonka-tarantella",
+  "title": "Tarantella in A minor",
+  "titleHe": "טרנטלה בלה מינור",
+  "composer": "A. Pieczonka",
+  "composerHe": "פיצ'ונקה",
+  "file": "pieczonka-tarantella.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "romantic",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/13667701/scores/5881904",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "czerny-299-2",
+  "title": "School of Velocity, Op. 299 No. 2",
+  "titleHe": "אסכולת המהירות, אופ' 299 מס' 2",
+  "composer": "C. Czerny",
+  "composerHe": "צ'רני",
+  "file": "czerny-299-2.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "classical etude",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/37774/scores/55816",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "czerny-299-3",
+  "title": "School of Velocity, Op. 299 No. 3",
+  "titleHe": "אסכולת המהירות, אופ' 299 מס' 3",
+  "composer": "C. Czerny",
+  "composerHe": "צ'רני",
+  "file": "czerny-299-3.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "classical etude",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/37774/scores/55817",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "bach-974-adagio",
+  "title": "Adagio from Concerto BWV 974 (after Marcello)",
+  "titleHe": "אדג'ו מהקונצ'רטו BWV 974 (לפי מרצ'לו)",
+  "composer": "J.S. Bach",
+  "composerHe": "באך",
+  "file": "bach-974-adagio.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "baroque",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/35348/scores/53267",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "scarlatti-k213",
+  "title": "Sonata K. 213",
+  "titleHe": "סונטה K. 213",
+  "composer": "D. Scarlatti",
+  "composerHe": "סקרלטי",
+  "file": "scarlatti-k213.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "baroque",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/11461076/scores/6362494",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "field-nocturne-10",
+  "title": "Nocturne No. 10 in E minor",
+  "titleHe": "נוקטורן מס' 10 במי מינור",
+  "composer": "J. Field",
+  "composerHe": "פילד",
+  "file": "field-nocturne-10.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "romantic",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/24069/scores/5691777",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "tchaikovsky-album-waltz",
+  "title": "Waltz (Children's Album)",
+  "titleHe": "ואלס (אלבום לילדים)",
+  "composer": "P.I. Tchaikovsky",
+  "composerHe": "צ'ייקובסקי",
+  "file": "tchaikovsky-album-waltz.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "romantic",
+  "hasFingering": true,
+  "source": "https://musescore.com/user/927326/scores/912266",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "tchaikovsky-march-lark",
+  "title": "March: Song of the Lark",
+  "titleHe": "מרץ: שירת העפרוני",
+  "composer": "P.I. Tchaikovsky",
+  "composerHe": "צ'ייקובסקי",
+  "file": "tchaikovsky-march-lark.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "romantic",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/5963031/scores/6136819",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "schumann-carnaval-chopin",
+  "title": "Carnaval: Chopin",
+  "titleHe": "קרנבל: שופן",
+  "composer": "R. Schumann",
+  "composerHe": "שומאן",
+  "file": "schumann-carnaval-chopin.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "romantic",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/24069/scores/1116201",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "chopin-mazurka-30-1",
+  "title": "Mazurka, Op. 30 No. 1",
+  "titleHe": "מזורקה, אופ' 30 מס' 1",
+  "composer": "F. Chopin",
+  "composerHe": "שופן",
+  "file": "chopin-mazurka-30-1.musicxml",
+  "format": "musicxml",
+  "level": 3,
+  "style": "romantic",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33605534/scores/6200435",
+  "license": "CC0 1.0"
  },
  {
   "id": "beethoven-moonlight-3",
@@ -1399,6 +2080,7 @@
   "file": "beethoven-moonlight-3.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Beethoven/Piano_Sonatas/14-3/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
@@ -1412,6 +2094,7 @@
   "file": "beethoven-pathetique-1.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Beethoven/Piano_Sonatas/8-1/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
@@ -1425,6 +2108,7 @@
   "file": "beethoven-tempest-3.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "classical",
   "hasFingering": false,
   "source": "https://musescore.com/user/30572986/scores/6360575",
   "license": "CC0 1.0"
@@ -1438,6 +2122,7 @@
   "file": "bizet-carmen-overture.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/171844/scores/5141531",
   "license": "CC0 1.0"
@@ -1451,6 +2136,7 @@
   "file": "brahms-intermezzo-118-2.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/31390628/scores/6067369",
   "license": "CC0 1.0"
@@ -1464,6 +2150,7 @@
   "file": "chopin-fantaisie-impromptu.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6219891",
   "license": "CC0 1.0"
@@ -1477,6 +2164,7 @@
   "file": "chopin-nocturne-27-2.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/24069/scores/4910730",
   "license": "CC0 1.0"
@@ -1490,6 +2178,7 @@
   "file": "chopin-etude-10-12.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic etude",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/5807005",
   "license": "CC0 1.0"
@@ -1503,6 +2192,7 @@
   "file": "chopin-etude-10-3.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic etude",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6075555",
   "license": "CC0 1.0"
@@ -1516,6 +2206,7 @@
   "file": "debussy-clair-de-lune.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/16916841/scores/4794868",
   "license": "CC0 1.0"
@@ -1529,6 +2220,7 @@
   "file": "debussy-doctor-gradus.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/5/scores/29514",
   "license": "CC0 1.0"
@@ -1542,6 +2234,7 @@
   "file": "debussy-sarabande.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/4887176/scores/6168143",
   "license": "CC0 1.0"
@@ -1555,6 +2248,7 @@
   "file": "debussy-passepied.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/1397281/scores/1468996",
   "license": "CC0 1.0"
@@ -1568,6 +2262,7 @@
   "file": "debussy-cathedrale.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6305197",
   "license": "CC0 1.0"
@@ -1581,6 +2276,7 @@
   "file": "grieg-butterfly.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/28449664/scores/5194291",
   "license": "CC0 1.0"
@@ -1594,6 +2290,7 @@
   "file": "liszt-liebestraum-3.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6282292",
   "license": "CC0 1.0"
@@ -1607,6 +2304,7 @@
   "file": "schubert-liszt-serenade.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/22249306/scores/4907304",
   "license": "CC0 1.0"
@@ -1620,6 +2318,7 @@
   "file": "offenbach-can-can.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/8518066/scores/5262237",
   "license": "CC0 1.0"
@@ -1633,6 +2332,7 @@
   "file": "jingle-bells-jazz.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "holiday",
   "hasFingering": false,
   "source": "https://musescore.com/user/17923356/scores/5893493",
   "license": "CC0 1.0"
@@ -1646,6 +2346,7 @@
   "file": "rachmaninoff-prelude-c-sharp-minor.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6177451",
   "license": "CC0 1.0"
@@ -1659,6 +2360,7 @@
   "file": "ravel-pavane.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "modern",
   "hasFingering": false,
   "source": "https://musescore.com/user/13912781/scores/4810274",
   "license": "CC0 1.0"
@@ -1672,9 +2374,206 @@
   "file": "schubert-impromptu-90-4.musicxml",
   "format": "musicxml",
   "level": 4,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Schubert/Impromptu_op.90_D.899/4/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
+ },
+ {
+  "id": "scott-frog-legs-rag",
+  "title": "Frog Legs Rag",
+  "titleHe": "פרוג לגס ראג",
+  "composer": "J. Scott",
+  "composerHe": "סקוט",
+  "file": "scott-frog-legs-rag.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "ragtime",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/389566/scores/976516",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "bowman-12th-street-rag",
+  "title": "12th Street Rag",
+  "titleHe": "ראג הרחוב ה־12",
+  "composer": "E.L. Bowman",
+  "composerHe": "באומן",
+  "file": "bowman-12th-street-rag.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "ragtime",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/40274/scores/61218",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "johnson-dill-pickles",
+  "title": "Dill Pickles Rag",
+  "titleHe": "ראג המלפפונים החמוצים",
+  "composer": "C.L. Johnson",
+  "composerHe": "ג'ונסון",
+  "file": "johnson-dill-pickles.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "ragtime",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/12154/scores/20932",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "smith-pinetop-boogie",
+  "title": "Pinetop's Boogie Woogie",
+  "titleHe": "הבוגי ווגי של פיינטופ",
+  "composer": "C. \"Pinetop\" Smith",
+  "composerHe": "פיינטופ סמית",
+  "file": "smith-pinetop-boogie.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "ragtime",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/969081/scores/2178611",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "nazareth-carioca",
+  "title": "Carioca",
+  "titleHe": "קריוקה",
+  "composer": "E. Nazareth",
+  "composerHe": "נזארת",
+  "file": "nazareth-carioca.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "ragtime",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/13824426/scores/5713491",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "czerny-740-1",
+  "title": "Art of Finger Dexterity, Op. 740 No. 1",
+  "titleHe": "אמנות זריזות האצבעות, אופ' 740 מס' 1",
+  "composer": "C. Czerny",
+  "composerHe": "צ'רני",
+  "file": "czerny-740-1.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "classical etude",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/1977/scores/5982358",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "chopin-etude-25-7",
+  "title": "Étude Op. 25 No. 7",
+  "titleHe": "אטיוד אופ' 25 מס' 7",
+  "composer": "F. Chopin",
+  "composerHe": "שופן",
+  "file": "chopin-etude-25-7.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "romantic etude",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33306646/scores/6064729",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "handel-passacaille-432",
+  "title": "Passacaille from Suite No. 7, HWV 432",
+  "titleHe": "פסקליה מסוויטה מס' 7, HWV 432",
+  "composer": "G.F. Handel",
+  "composerHe": "הנדל",
+  "file": "handel-passacaille-432.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "baroque",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/4887176/scores/5912365",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "rameau-la-poule",
+  "title": "La Poule",
+  "titleHe": "התרנגולת",
+  "composer": "J.-P. Rameau",
+  "composerHe": "ראמו",
+  "file": "rameau-la-poule.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "baroque",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/4887176/scores/5963492",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "bach-sinfonia-3",
+  "title": "Sinfonia No. 3, BWV 789",
+  "titleHe": "סינפוניה מס' 3, BWV 789",
+  "composer": "J.S. Bach",
+  "composerHe": "באך",
+  "file": "bach-sinfonia-3.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "baroque",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/2675376/scores/4863284",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "bach-french-suite-5-gigue",
+  "title": "French Suite No. 5: Gigue",
+  "titleHe": "סוויטה צרפתית מס' 5: ג'יג",
+  "composer": "J.S. Bach",
+  "composerHe": "באך",
+  "file": "bach-french-suite-5-gigue.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "baroque",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/600566/scores/3499141",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "bach-italian-concerto-2",
+  "title": "Italian Concerto: Andante",
+  "titleHe": "הקונצ'רטו האיטלקי: אנדנטה",
+  "composer": "J.S. Bach",
+  "composerHe": "באך",
+  "file": "bach-italian-concerto-2.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "baroque",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/264071/scores/245136",
+  "license": "Public Domain (PDM 1.0)"
+ },
+ {
+  "id": "mendelssohn-19-1",
+  "title": "Song Without Words, Op. 19 No. 1",
+  "titleHe": "שיר בלי מילים, אופ' 19 מס' 1",
+  "composer": "F. Mendelssohn",
+  "composerHe": "מנדלסון",
+  "file": "mendelssohn-19-1.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "romantic",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/24069/scores/4889297",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "chopin-nocturne-9-1",
+  "title": "Nocturne, Op. 9 No. 1",
+  "titleHe": "נוקטורן, אופ' 9 מס' 1",
+  "composer": "F. Chopin",
+  "composerHe": "שופן",
+  "file": "chopin-nocturne-9-1.musicxml",
+  "format": "musicxml",
+  "level": 4,
+  "style": "romantic",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33306646/scores/6306868",
+  "license": "CC0 1.0"
  },
  {
   "id": "chopin-ballade-1",
@@ -1685,6 +2584,7 @@
   "file": "chopin-ballade-1.musicxml",
   "format": "musicxml",
   "level": 5,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Chopin/Ballades/1/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
@@ -1698,6 +2598,7 @@
   "file": "chopin-polonaise-53.musicxml",
   "format": "musicxml",
   "level": 5,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Chopin/Polonaises/53/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
@@ -1711,6 +2612,7 @@
   "file": "chopin-etude-25-11.musicxml",
   "format": "musicxml",
   "level": 5,
+  "style": "romantic etude",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Chopin/Etudes_op_25/11/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
@@ -1724,6 +2626,7 @@
   "file": "chopin-etude-10-5.musicxml",
   "format": "musicxml",
   "level": 5,
+  "style": "romantic etude",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/5815407",
   "license": "CC0 1.0"
@@ -1737,6 +2640,7 @@
   "file": "chopin-nocturne-48-1.musicxml",
   "format": "musicxml",
   "level": 5,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6224476",
   "license": "CC0 1.0"
@@ -1750,6 +2654,7 @@
   "file": "chopin-ballade-4.musicxml",
   "format": "musicxml",
   "level": 5,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/24069/scores/970761",
   "license": "CC0 1.0"
@@ -1763,6 +2668,7 @@
   "file": "liszt-la-campanella.musicxml",
   "format": "musicxml",
   "level": 5,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://github.com/fosfrancesco/asap-dataset/blob/master/Liszt/Gran_Etudes_de_Paganini/2_La_campanella/xml_score.musicxml",
   "license": "CC BY-NC-SA 4.0"
@@ -1776,6 +2682,7 @@
   "file": "rachmaninoff-moment-musical-4.musicxml",
   "format": "musicxml",
   "level": 5,
+  "style": "romantic",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6058350",
   "license": "CC0 1.0"
@@ -1789,8 +2696,65 @@
   "file": "scriabin-etude-8-12.musicxml",
   "format": "musicxml",
   "level": 5,
+  "style": "romantic etude",
   "hasFingering": false,
   "source": "https://musescore.com/user/33306646/scores/6325171",
   "license": "CC0 1.0"
+ },
+ {
+  "id": "czerny-740-50",
+  "title": "Art of Finger Dexterity, Op. 740 No. 50",
+  "titleHe": "אמנות זריזות האצבעות, אופ' 740 מס' 50",
+  "composer": "C. Czerny",
+  "composerHe": "צ'רני",
+  "file": "czerny-740-50.musicxml",
+  "format": "musicxml",
+  "level": 5,
+  "style": "classical etude",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/34051195/scores/6028645",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "chopin-etude-10-4",
+  "title": "Étude Op. 10 No. 4",
+  "titleHe": "אטיוד אופ' 10 מס' 4",
+  "composer": "F. Chopin",
+  "composerHe": "שופן",
+  "file": "chopin-etude-10-4.musicxml",
+  "format": "musicxml",
+  "level": 5,
+  "style": "romantic etude",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33306646/scores/5820504",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "chopin-etude-10-1",
+  "title": "Étude Op. 10 No. 1",
+  "titleHe": "אטיוד אופ' 10 מס' 1",
+  "composer": "F. Chopin",
+  "composerHe": "שופן",
+  "file": "chopin-etude-10-1.musicxml",
+  "format": "musicxml",
+  "level": 5,
+  "style": "romantic etude",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/33306646/scores/6040694",
+  "license": "CC0 1.0"
+ },
+ {
+  "id": "scriabin-nocturne-left",
+  "title": "Nocturne for the Left Hand, Op. 9",
+  "titleHe": "נוקטורן ליד שמאל, אופ' 9",
+  "composer": "A. Scriabin",
+  "composerHe": "סקריאבין",
+  "file": "scriabin-nocturne-left.musicxml",
+  "format": "musicxml",
+  "level": 5,
+  "style": "romantic",
+  "hasFingering": false,
+  "source": "https://musescore.com/user/1397281/scores/2590311",
+  "license": "Public Domain (PDM 1.0)"
  }
 ]

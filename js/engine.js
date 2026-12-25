@@ -49,7 +49,7 @@ export class Salience {
         const tol = f * (2 ** ((20 + 2 * h) / 1200) - 1); // ±(20+2h) cents, at least one bin
         // partials narrower than a semitone in FFT bins can't tell neighbouring keys apart: weight them down
         const resolvable = Math.min(1, (f * 0.0595 / binHz) / 3);
-        parts.push({ lo: Math.max(1, Math.floor((f - Math.max(tol, binHz)) / binHz)), hi: Math.ceil((f + Math.max(tol, binHz)) / binHz), w: resolvable / h ** 0.5 });
+        parts.push({ lo: Math.max(1, Math.floor((f - Math.max(tol, binHz)) / binHz)), hi: Math.ceil((f + Math.max(tol, binHz)) / binHz), w: resolvable / h ** 0.5, h, apart: resolvable >= 0.8 });
       }
       this.keys.push(parts);
     }
@@ -82,6 +82,7 @@ export class Detector {
     this.hi = 0; this.last = new Float64Array(128).fill(-1e9); this.db = new Float32Array(128); this.floor = null;
     this.rise = new Float32Array(128); this.peakT = new Float64Array(128).fill(-1e9);
     this.armed = new Uint8Array(128).fill(1); // one onset per attack: re-armed once the rise is over
+    this.fresh = new Float32Array(n / 2); this.heardT = this.bumpT = -1e9;
     this.eHist = []; // short-time energy of recent hops, for broadband attack detection
     this.targets = new Set(); this.magHist = []; // the last few spectra
     this.onDb = new Float32Array(128).fill(-200); this.dipDb = new Float32Array(128).fill(-200); // level at a key's last onset, and its lowest since
@@ -98,12 +99,24 @@ export class Detector {
   // `prev`: keys of the step just played. Right after it, a target a fourth/fifth/octave away from them may be
   // nothing but their overtones (A4's 2nd harmonic is D4's 3rd), so for a moment such a target must also
   // sound on its own partials — the ones those notes can't produce.
+  // `parts`: for each target, the partials that can tell whether its sound is new (see isNew):
+  //   mine/nb  its own and its semitone neighbours', only where the FFT can tell the two apart (low keys: the upper ones)
+  //   co/rest  those no other target shares, and the others
+  //   solo     those neither the other targets nor the notes just played share
+  //   under    what only a lower note just played has: if that jumps, the lower note was struck again, not this one
   setTargets(midis, prev = []) {
     const key = midis.join(',') + '|' + prev.join(','); if (key === this.targetKey) return; this.targetKey = key;
-    this.targets = new Set(midis); this.nbParts = new Map(); this.ownIdx = new Map(); this.ownHist = new Map(); this.targetsT = null;
+    this.targets = new Set(midis); this.parts = new Map(); this.ownIdx = new Map(); this.ownHist = new Map(); this.targetsT = null;
     for (const m of this.targets) {
       const others = [...this.targets].filter(o => o !== m);
-      this.nbParts.set(m, [m - 1, m + 1].filter(n => n >= LOW && n <= HIGH && !this.targets.has(n)).map(n => this.sal.exclusive(n, others)));
+      const apart = p => p.apart, all = this.sal.keys[m - LOW] || [], co = this.sal.exclusive(m, others).filter(apart).slice(0, 8);
+      this.parts.set(m, {
+        mine: all.filter(apart), nb: [m - 1, m + 1].filter(n => n >= LOW && n <= HIGH && !this.targets.has(n)).map(n => this.sal.exclusive(n, others).filter(apart)),
+        co: others.length && co.length >= 3 ? co : null, rest: all.filter(p => !co.includes(p)),
+        solo: others.length || prev.some(p => p !== m) ? this.sal.exclusive(m, [...others, ...prev.filter(p => p !== m)]).filter(apart).slice(0, 8) : [],
+        above: prev.some(p => LINKED.includes(p - m)),
+        under: prev.filter(p => LINKED.includes(m - p) && !this.targets.has(p)).map(p => this.sal.exclusive(p, midis).filter(x => x.w > 0.05).slice(0, 8)).filter(ps => ps.length >= 3),
+      });
       const rel = prev.filter(p => RELATED.includes(Math.abs(m - p)) && !this.targets.has(p));
       if (!rel.length) continue;
       const mine = this.sal.keys[m - LOW] || [], excl = new Set(this.sal.exclusive(m, rel));
@@ -112,6 +125,22 @@ export class Detector {
     }
   }
   partialsAt(k, idx, mag) { const ps = this.sal.keys[k - LOW]; return ps ? this.sal.sum(idx.filter(i => i < ps.length).map(i => ps[i]), mag) : 0; }
+  // do these partials of key m beat the same partials of its semitone neighbours in the new sound?
+  leads(m, ps, by) { const idx = ps.map(p => p.h - 1), f = this.fresh; return this.sal.sum(ps, f) > by * Math.max(this.partialsAt(m - 1, idx, f), this.partialsAt(m + 1, idx, f)); }
+  // Was target m struck just now? Looks only at what the spectrum gained over the last 100 ms (`fresh`), where notes
+  // still ringing drop out: that separates neighbouring low keys, which overlap in the spectrum itself, and shows
+  // which of two notes an octave apart was played.
+  isNew(m, mag, t) {
+    const { mine, nb, co, solo, under } = this.parts.get(m), f = this.fresh, sum = (ps, g) => this.sal.sum(ps, g), gain = sum(mine, f), all = sum(mine, mag);
+    const lead = Math.min(...nb.map(ps => gain / (sum(ps, f) + 1e-9))), share = ps => sum(ps, f) / (sum(ps, mag) + 1e-9);
+    if (lead < 1.5 || under.some(ps => gain < 1.4 * sum(ps, f))) return false;
+    if (co && (share(co) < 0.4 || !this.leads(m, co, 1.3))) return false;
+    // the same key again while it still rings: only part of its sound is new, but far more than next to it, and on most partials
+    if (this.rise[m] > 2 && gain > 0.3 * all && lead > 2.2 && this.partialsUp(m, mag) >= 4 && (!solo.length || this.leads(m, solo, 2))) return true;
+    if (solo.length && (share(solo) < 0.4 || !this.leads(m, solo, solo.length < 2 ? 1 : gain > 0.45 * all && lead > 2 ? 1.2 : 1.5))) return false;
+    // mostly new; or, right after a rise in loudness, a clear part of it
+    return gain > 0.56 * all || (t - this.bumpT < 200 && ((gain > 0.35 * all && lead > 2.5) || (gain > 0.12 * all && solo.length >= 3 && share(solo) > 0.7)));
+  }
   // How tonal key m sounds: its first partials' peaks against the spectrum just beside them, in dB.
   // A real string gives sharp peaks (15–30 dB); the noise burst of a key strike is flat (a few dB).
   tonality(m, mag) {
@@ -119,7 +148,8 @@ export class Detector {
     for (const p of (this.sal.keys[m - LOW] || []).slice(0, 6)) {
       if (p.w <= 0.05) continue;
       let pk = 0; for (let b = p.lo; b <= p.hi; b++) if (mag[b] > pk) pk = mag[b];
-      const w = p.hi - p.lo + 1; let s = 0, c = 0;
+      const n = p.hi - p.lo + 1, w = Math.min(n, Math.max(1, Math.floor((midiHz(m) * this.n / this.sr - n) / 3))); // low keys: stay clear of the next partial
+      let s = 0, c = 0;
       for (let b = p.lo - 2 * w; b < p.lo - w; b++) if (b > 0) { s += mag[b]; c++; }
       for (let b = p.hi + w + 1; b <= p.hi + 2 * w; b++) if (b < mag.length) { s += mag[b]; c++; }
       if (!c) continue;
@@ -134,6 +164,7 @@ export class Detector {
     let es = 0; for (let i = timeData.length - 1024; i < timeData.length; i++) es += timeData[i] * timeData[i];
     const prevE = this.eHist.length ? this.eHist.reduce((a, b) => a + b) / this.eHist.length : es;
     if (es > this.attackRatio * prevE + 1e-6) this.attackT = t;
+    if (es > 1.3 * prevE + 1e-6) this.bumpT = t;
     const attack = t - (this.attackT ?? -1e9) < 160; // the spectrum lags the attack by a few hops
     this.eHist.push(es); if (this.eHist.length > 4) this.eHist.shift();
     this.attackNow = es > this.attackRatio * prevE + 1e-6;
@@ -141,8 +172,10 @@ export class Detector {
     // note over ringing ones still counts). Overtones building up inside the FFT window are not strikes.
     if (es > 1.6 * (this.eHist[this.eHist.length - 2] ?? es) + 1e-6) this.strikeT = t;
     if (this.targetsT == null) this.targetsT = t;
+    const old = this.magHist[0], fresh = this.fresh;
     const mag = this.spec.compute(timeData), sal = this.sal.compute(mag), db = this.db;
     for (let m = LOW; m <= HIGH; m++) db[m] = 20 * Math.log10(sal[m] + 1e-9);
+    if (old && this.targets.size) for (let b = 0; b < mag.length; b++) fresh[b] = Math.max(0, mag[b] - old[b]);
     // noise floor: 30th percentile of key saliences, tracked slowly
     const sorted = Array.from(db.subarray(LOW, HIGH + 1)).sort((a, b) => a - b), q = sorted[Math.floor(sorted.length * 0.3)];
     this.floor = this.floor == null ? q : this.floor + (q - this.floor) * (q < this.floor ? 0.5 : 0.08);
@@ -150,8 +183,8 @@ export class Detector {
     for (let m = LOW; m <= HIGH; m++) { let mn = Infinity; for (const v of this.hist[m]) if (v < mn) mn = v; rise[m] = db[m] - mn; }
     let maxDb = -200; for (let m = LOW; m <= HIGH; m++) if (db[m] > maxDb) maxDb = db[m];
     for (let m = LOW; m <= HIGH; m++) {
-      const tgt = this.targets.has(m);
-      const nb = tgt ? Math.max(-200, ...this.nbParts.get(m).map(ps => 20 * Math.log10(this.sal.sum(ps, mag) + 1e-9)))
+      const tgt = this.targets.has(m), parts = this.parts?.get(m);
+      const nb = tgt ? Math.max(-200, ...parts.nb.map(ps => 20 * Math.log10(this.sal.sum(ps, mag) + 1e-9)))
         : Math.max(m > LOW ? db[m - 1] : -200, m < HIGH ? db[m + 1] : -200);
       let ownOk = true, ownJump = false;
       if (tgt && this.ownIdx.has(m)) {
@@ -171,9 +204,13 @@ export class Detector {
         if (t - this.targetsT < 450) ownOk = own > 1.2 * nbOwn || ownJump;
         h.push([o, n]); if (h.length > this.historyFrames) h.shift();
       }
-      const peak = ownOk && db[m] > nb + this.neighbourDb && db[m] > this.floor + this.aboveFloorDb + (m < 40 ? 4 : 0) && db[m] > maxDb - (tgt ? this.targetRangeDb : 22);
+      const loud = db[m] > this.floor + this.aboveFloorDb + (m < 40 ? 4 : 0) && db[m] > maxDb - (tgt ? this.targetRangeDb : 22);
+      const peak = ownOk && loud && (tgt ? 20 * Math.log10(this.sal.sum(parts.mine, mag) + 1e-9) : db[m]) > nb + this.neighbourDb;
       const newPeak = peak && t - this.peakT[m] > 250 && rise[m] > 3;
       if (peak) this.peakT[m] = t;
+      if (tgt && old && loud && t - this.last[m] > 250 && this.isNew(m, mag, t) && this.tonality(m, mag) > this.tonalDb) {
+        this.pending.delete(m); this.armed[m] = 0; onsets.push(m); this.last[m] = this.heardT = t; this.onDb[m] = this.dipDb[m] = db[m]; continue;
+      }
       // confirm last frame's candidate: it must still be a tonal peak (a strike's noise burst is gone by then)
       if (this.pending.has(m)) {
         this.pending.delete(m);
@@ -182,18 +219,24 @@ export class Detector {
         // against it. A strike lifts most of the key's partials at once (4–8 of the first 8) and the whole key with
         // them; a swell lifts one to three, and the key as a whole hardly at all.
         const held = this.onDb[m] - this.dipDb[m] < 10;
-        const again = !held || this.strikeT > this.last[m] || (rise[m] > 2 && this.partialsUp(m, mag) >= 3);
+        if (tgt) {
+          const share = ps => this.sal.sum(ps, fresh) / (this.sal.sum(ps, mag) + 1e-9), was = ps => Math.min(...this.magHist.map(g => this.sal.sum(ps, g)));
+          if (parts.co && share(parts.co) < 0.3 * share(parts.rest)) continue; // only what the rest of the chord explains
+          if (parts.above && parts.solo.length >= 3 && !this.leads(m, parts.solo, 1.05)) { this.armed[m] = 1; continue; } // the higher note again
+          if (parts.under.some(ps => { const now = this.sal.sum(ps, mag); return now > 1.19 * was(ps) && now > 0.32 * sal[m] && this.sal.sum(parts.mine, fresh) < 4 * this.sal.sum(ps, fresh); })) continue; // the lower note again
+        }
+        const again = !held || this.strikeT > this.last[m] || (rise[m] > 2 && this.partialsUp(m, mag) >= (t - this.bumpT < 200 ? 3 : 4));
         if (ton > this.tonalDb && again) { onsets.push(m); this.last[m] = t; this.onDb[m] = this.dipDb[m] = db[m]; } else this.armed[m] = 1;
         continue;
       }
       if (rise[m] < (tgt ? 1.5 : this.riseDb * 0.4) && !newPeak && !ownJump) { this.armed[m] = 1; continue; }
-      const restrike = peak && (rise[m] > this.riseDb || (attack && rise[m] > 2.5) || (tgt && rise[m] > 3) || ownJump);
+      const restrike = peak && (rise[m] > this.riseDb || (attack && rise[m] > 2.5) || (tgt && (rise[m] > 3 || (rise[m] > 2 && t - this.bumpT < 200 && this.partialsUp(m, mag) >= 5))) || ownJump);
       if (this.armed[m] && (newPeak || restrike) && t - this.last[m] > this.refractoryMs) { this.pending.add(m); this.armed[m] = 0; }
     }
     for (let m = LOW; m <= HIGH; m++) { this.hist[m][this.hi] = db[m]; if (db[m] < this.dipDb[m]) this.dipDb[m] = db[m]; }
     this.magHist.push(Float32Array.from(mag)); if (this.magHist.length > this.historyFrames) this.magHist.shift();
     this.hi = (this.hi + 1) % this.historyFrames;
-    return { onsets, db, floor: this.floor, rms, attack, maxDb, checked, strikeT: this.strikeT };
+    return { onsets, db, floor: this.floor, rms, attack, maxDb, checked, strikeT: Math.max(this.strikeT, this.heardT) };
   }
 }
 
@@ -205,6 +248,7 @@ export function explainedBy(m, sources, db) {
 }
 
 const RELATED = [5, 7, 12, 17, 19, 24, 28, 31]; // fourth, fifth, octave and their compounds: shared overtones
+const LINKED = [...new Set([...RELATED, ...OVERTONE])];
 const OCTAVES = [12, 24, 36]; // an octave shares *all* its partials: only a fresh strike can tell
 
 // Wait mode: accepts the step once every expected key had an onset within `windowMs`.
