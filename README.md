@@ -35,11 +35,12 @@ Real sheet music, both hands, chords. Runs in the browser on a tablet, phone or 
 - **Note-reading drill:** a note appears on the staff (bass, treble or both) and you play it. There are no hints on the keyboard, and the right key lights up only after two wrong tries. It tracks your average time per note, and it's the fastest way to get fluent in the bass clef.
 - **Music theory lessons** in English and Hebrew, 14 of them, from the bass clef to seventh chords, cadences, left-hand patterns, polyrhythm, pedalling and how to practise. Each comes with notation examples you can listen to and a short self-check.
 - **197 pieces built in**, from easy to virtuoso, by level and by style: Baroque, Classical, Romantic, Impressionist and modern, ragtime, early blues and tango, études (Czerny, Burgmüller, Duvernoy, Chopin), holiday songs, and folk songs from Ireland, Japan, China, Korea, France, Russia and the Jewish tradition.
+- **A cover for every piece**, drawn from its own opening like a music-box disc: time goes around, pitch goes outwards, each hand has its colour, and the background comes from the key. The part you have already practised lights up, and the practice screen takes the piece's colour.
 - **Bring your own scores:** MusicXML (`.musicxml`, `.mxl`, e.g. exported from MuseScore), Humdrum (`.krn`), MEI or ABC. Imported files stay in your browser.
 - Remembers where you stopped in each piece. Each piece has its own link, e.g. [`#chopin-prelude-4`](https://oribraverman.github.io/fermata/#chopin-prelude-4).
 
 <table><tr>
-<td><img src="docs/library.png" alt="The library, with levels and styles" width="540"></td>
+<td><img src="docs/library.png" alt="The library: every piece has a cover drawn from its own notes, on a shelf for each style" width="540"></td>
 <td><img src="docs/loop.png" alt="A loop on a phone: the bars, your hard bars, and the speed-up button" width="200"></td>
 </tr></table>
 
@@ -81,10 +82,11 @@ Plain HTML/JS modules with no build step. Verovio and the piano samples load fro
 | `js/score.js` | score → practice steps via Verovio's timemap and MEI (pitches, ties, grace notes, 8va lines, fingering, bars) |
 | `js/fingering.js` | automatic fingering: dynamic programming over a Parncutt-style hand-span cost model |
 | `js/audio.js` | sampled grand piano, microphone capture, Web MIDI |
+| `js/cover.js` | the covers: reads the opening notes and the key, and draws the disc |
 | `js/progress.js` | hard bars and the practice log |
 | `js/scales.js` | scales and arpeggios (spelling, key signatures, standard fingerings) and reading drills, generated as MusicXML |
 | `js/lessons.js` | the theory lessons: Hebrew and English text, ABC notation examples, self-check questions |
-| `library/` | the 197 pieces plus `catalog.json` (titles in Hebrew and English, level, style, source, licence) |
+| `library/` | the 197 pieces plus `catalog.json` (titles in Hebrew and English, level, style, source, licence) and `covers.json` (made by `tools/covers.mjs`) |
 
 ### Run locally
 
@@ -101,6 +103,7 @@ npx serve .
 ```bash
 node test/fingering.test.mjs
 node test/progress.test.mjs
+node test/cover.test.mjs
 ```
 
 ```bash
@@ -110,6 +113,8 @@ VEROVIO_DIR=/tmp/vrv node test/library.test.mjs
 VEROVIO_DIR=/tmp/vrv node test/scales.test.mjs
 VEROVIO_DIR=/tmp/vrv node test/lessons.test.mjs
 ```
+
+After adding a piece to the catalog, run `VEROVIO_DIR=/tmp/vrv node tools/covers.mjs` to give it a cover; `cover.test.mjs` fails until you do.
 
 `scales.test.mjs` checks spelling (E♯ in F♯ major, B♯ in C♯ minor), the sounding pitches through Verovio, and the standard fingerings, and loads all 183 scale and arpeggio exercises plus the reading drills.
 
@@ -124,4 +129,4 @@ The code is [MIT licensed](LICENSE). The scores and samples below keep their own
 - **Scores:** 178 pieces are CC0 or public domain, from the [PDMX](https://zenodo.org/records/15571083) dataset of MuseScore public-domain scores (only scores without a licence conflict). For nine of them, the traditional or public-domain melody comes from there and the simple left hand was written for Fermata. 12 are CC BY-NC-SA 4.0, from the [ASAP](https://github.com/fosfrancesco/asap-dataset) dataset. 7 Humdrum files are CC BY-NC-SA 4.0 from [Craig Sapp](https://github.com/craigsapp)'s repositories. The exact source and licence of every piece are in `library/catalog.json` and shown in the app.
 - **Piano sound:** Salamander Grand Piano by Alexander Holm, CC BY 3.0, served by [Tone.js](https://tonejs.github.io/).
 - **Notation engraving:** [Verovio](https://www.verovio.org) (LGPL-3.0).
-- **Fonts:** Rubik and Frank Ruhl Libre (SIL OFL), via Google Fonts.
+- **Font:** Rubik (SIL OFL), via Google Fonts.

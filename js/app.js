@@ -4,6 +4,7 @@ import { Piano, Mic, listenMidi } from './audio.js';
 import { TYPES, keysFor, keyHe, keyEn, scalePiece, drillPiece, spell, spellHe, spellEn } from './scales.js';
 import { lang, t, setLang, applyLang } from './i18n.js';
 import { addPass, hardSpots, dayKey, logStats } from './progress.js';
+import { coverOf, coverColours, drawCover } from './cover.js';
 
 const VRV = 'https://cdn.jsdelivr.net/npm/verovio@6.3.0/dist/';
 const $ = s => document.querySelector(s);
@@ -24,8 +25,7 @@ $('#langBtn').onclick = () => {
   $('#listen').innerHTML = icon('mic', t('listen'));
   $('#demo').innerHTML = icon('play', t('play'));
   $('#tempo').innerHTML = icon('metro', t('tempo'));
-  if (catalog.length) $('#countChip').textContent = t('countChip', catalog.length);
-  renderStyles(); renderLibrary();
+  renderLibrary();
   if (pane === 'scales') renderScaleUI();
   if (pane === 'drill') renderDrillBest();
   if (pane === 'theory') { if (!$('#lesson').hidden && curLesson) openLesson(curLesson); else renderLessonList(); }
@@ -58,51 +58,63 @@ async function dbPut(v) { const d = await idb(); return new Promise(r => { const
 async function dbDel(id) { const d = await idb(); return new Promise(r => { const t = d.transaction('files', 'readwrite'); t.objectStore('files').delete(id); t.oncomplete = r; }); }
 
 // ---------- library ----------
-let catalog = [], mine = [], level = 0, style = '', loaded = false;
+let catalog = [], mine = [], covers = {}, level = 0, style = '', loaded = false;
+const SHELVES = ['romantic', 'ragtime', 'folk', 'baroque', 'modern', 'classical', 'etude', 'holiday'];
 async function loadLibrary() {
-  const get = async () => (await fetch('library/catalog.json')).json();
-  catalog = await get().catch(get).catch(() => []); // a weak connection gets a second try
+  const get = async f => (await fetch(f)).json(), cat = () => get('library/catalog.json');
+  [catalog, covers] = await Promise.all([cat().catch(cat).catch(() => []), get('library/covers.json').catch(() => ({}))]); // a weak connection gets a second try
   // songs kept only on this computer (local/, not on GitHub): their own catalog, if it's there
-  try { catalog.push(...(await (await fetch('local/catalog.json')).json()).map(p => ({ ...p, local: true }))); } catch { }
-  $('#countChip').textContent = t('countChip', catalog.length);
-  mine = await dbAll(); loaded = true; renderStyles(); renderLibrary(); fromHash();
+  try { catalog.push(...(await get('local/catalog.json')).map(p => ({ ...p, local: true }))); } catch { }
+  mine = await dbAll(); loaded = true; renderLibrary(); fromHash();
 }
-function renderStyles() { $('#styles').innerHTML = Object.entries(t('styles')).map(([k, name]) => `<button data-s="${k}" aria-pressed="${k === style}">${esc(name)}</button>`).join(''); }
-const levelBars = l => `<span class="lv" title="${esc(LEVELS()[l] || '')}" aria-label="${esc(t('levelLabel', LEVELS()[l] || ''))}">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= l ? 'on' : ''}"></i>`).join('')}</span>`;
-const tempoTag = p => { const sp = store.get('tempo:' + p.id); return sp ? `<span class="tag">${esc(t('tempoBest', sp))}</span>` : ''; };
-function card(p, own, showLevel = true) {
-  return `<button class="card" data-id="${esc(p.id)}" data-own="${own ? 1 : ''}">
-    <span class="who">${esc(pComposer(p) || t('importedFallback'))}</span>
-    <span class="ttl">${esc(pTitle(p))}</span>${lang === 'he' && p.titleHe && p.title ? `<span class="en">${esc(p.title)}</span>` : ''}
-    <span class="ft">${p.level && showLevel ? levelBars(p.level) + `<span>${esc(LEVELS()[p.level])}</span>` : ''}${p.hasFingering ? `<span class="tag ed">${esc(t('editorFingering'))}</span>` : ''}${p.local ? `<span class="tag">${esc(t('localTag'))}</span>` : ''}${tempoTag(p)}</span>
+// your own files and local songs get their cover the first time you open them
+const coverFor = id => covers[id] || store.get('cover:' + id);
+// covers are drawn as they come near the screen
+const near = new IntersectionObserver(es => es.forEach(({ isIntersecting, target: c }) => { if (isIntersecting) { near.unobserve(c); drawCover(c, coverFor(c.dataset.cover), { done: +(c.dataset.done ?? 1) }); } }), { rootMargin: '300px' });
+function tile(p, own, done) {
+  const best = store.get('tempo:' + p.id), tag = p.local ? t('localTag') : best ? t('tempoBest', best) : '';
+  return `<button class="tile" data-id="${esc(p.id)}" data-own="${own ? 1 : ''}" title="${esc(p.title)}"><span class="cover"><canvas data-cover="${esc(p.id)}"${done == null ? '' : ` data-done="${done}"`}></canvas>${tag ? `<span class="tag">${esc(tag)}</span>` : ''}</span>
+    <b>${esc(pTitle(p))}</b><small>${esc([pComposer(p) || t('importedFallback'), LEVELS()[p.level]].filter(Boolean).join(' · '))}</small>
     ${own ? `<span class="del" data-del="1" role="button" aria-label="${esc(t('deleteAria'))}">${icon('trash')}</span>` : ''}</button>`;
+}
+const arrow = (d, name) => `<button class="btn icon arrow" data-go="${d}" aria-label="${esc(t(name + 'Aria'))}"><svg class="i i-${d < 0 ? 'back' : 'next'}"><use href="#i-back"/></svg></button>`;
+const shelf = (title, tiles, more = '') => `<section class="shelf"><div class="sect"><h2>${esc(title)}</h2>${more}${tiles.length > 5 ? arrow(-1, 'prev') + arrow(1, 'next') : ''}</div><div class="row">${tiles.join('')}</div></section>`;
+// the piece you are in the middle of; for a newcomer, what this is
+function renderHero(r, p) {
+  const el = $('#hero'), cover = coverFor(p ? p.id : 'chopin-etude-10-1'), title = p ? pTitle(p) : t('heroTitle'), { today, week, streak } = logStats(store.get('log', {}));
+  el.className = p ? '' : 'new'; el.style.setProperty('--cbg', coverColours(cover).bg);
+  el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="txt">${p ? `<small>${esc(t('recentTitle'))}</small>` : ''}<h1${title.length > 26 ? ' class="long"' : ''}>${esc(title)}</h1><p>${esc(p ? pComposer(p) || '' : t('heroBody'))}</p>
+    <div class="go">${p ? `<button class="btn" data-id="${esc(p.id)}" data-own="${p.data ? 1 : ''}">${icon('play', esc(t('keepPlaying')))}</button><span>${r.bar ? esc(t('barOf', r.bar, r.of)) : Math.round(r.pct * 100) + '%'}</span>` : `<small>${esc([t('heroChip1'), t('heroChip2'), t('heroChip3'), t('countChip', catalog.length)].join(' · '))}</small>`}</div>
+    ${week ? `<div id="log">${t('logLine', today, week, streak)}</div>` : ''}</div>`;
+  drawCover(el.querySelector('canvas'), cover, { size: 540, disc: true, done: p ? r.pct : 1 });
 }
 function renderLibrary() {
   const q = $('#q').value.trim().toLowerCase();
   const ok = p => (!level || p.level === level) && (!style || p.style?.split(' ').includes(style)) && (!q || [p.title, p.titleHe, p.composer, p.composerHe].some(s => s && s.toLowerCase().includes(q)));
-  const list = catalog.filter(ok);
-  // grouped by level, a dozen of each with the styles taking turns; one flat grid while searching or filtering
-  const FEW = 12, mix = ps => { const g = {}, o = []; ps.forEach(p => (g[p.style] ||= []).push(p)); for (let i = 0; o.length < ps.length; i++) for (const k in g) if (g[k][i]) o.push(g[k][i]); return o; };
-  const groups = q || level || style ? [[0, list]] : [1, 2, 3, 4, 5].map(l => [l, mix(list.filter(p => p.level === l))]).filter(g => g[1].length);
-  $('#lib').innerHTML = list.length ? groups.map(([l, ps]) => `<section>${l ? `<div class="sect"><h2>${esc(LEVELS()[l])}</h2><span>${esc(t('piecesCount', ps.length))}</span></div>` : ''}<div class="grid">${(l ? ps.slice(0, FEW) : ps).map(p => card(p, false, !l)).join('')}</div>${l && ps.length > FEW ? `<button class="btn more" data-more="${l}">${esc(t('showAll', ps.length))}</button>` : ''}</section>`).join('<div style="height:22px"></div>')
-    : `<p class="foot">${esc(t(loaded ? 'noPieces' : 'loadingShort'))}</p>`;
-  $('#mine').hidden = !mine.length; $('#mineGrid').innerHTML = mine.filter(p => !q || p.title.toLowerCase().includes(q)).map(p => card(p, true)).join('');
-  const { today, week, streak } = logStats(store.get('log', {}));
-  $('#log').innerHTML = week ? t('logLine', today, week, streak) : '';
-  // pieces practised recently, with how far you got
-  const recent = store.get('recent', []).map(r => ({ r, p: catalog.find(c => c.id === r.id) || mine.find(c => c.id === r.id) })).filter(x => x.p).slice(0, 4);
-  $('#recentWrap').hidden = !recent.length || !!q || !!level || !!style; $('#hero').hidden = !!store.get('recent', []).length || !!q || !!level || !!style; // the introduction is for newcomers
-  $('#recent').innerHTML = recent.map(({ r, p }) => `<button class="card" data-id="${esc(p.id)}" data-own="${p.data ? 1 : ''}"><span class="play">${icon('play')}</span>
-    <span class="grow"><span class="who">${esc(pComposer(p) || '')}</span><span class="ttl">${esc(pTitle(p))}</span><span class="bar"><i style="width:${Math.round(r.pct * 100)}%"></i></span></span></button>`).join('');
+  const list = catalog.filter(ok), wall = !!(q || style);
+  const recent = store.get('recent', []).map(r => ({ r, p: catalog.find(c => c.id === r.id) || mine.find(c => c.id === r.id) })).filter(x => x.p);
+  $('#hero').hidden = !loaded || wall; if (loaded && !wall) renderHero(recent[0]?.r, recent[0]?.p);
+  $('#mine').hidden = !mine.length || !!style; $('#mineGrid').innerHTML = mine.filter(p => !q || p.title.toLowerCase().includes(q)).map(p => tile(p, true)).join('');
+  if (!list.length) $('#lib').innerHTML = `<p class="foot">${esc(t(loaded ? 'noPieces' : 'loadingShort'))}</p>`;
+  // one wall while searching or inside a style; otherwise a shelf for each style, and first what you played lately
+  else if (wall) $('#lib').innerHTML = `<div class="sect">${style ? `<h2>${esc(t('styles')[style])}</h2>` : ''}<span>${esc(t('piecesCount', list.length))}</span>${style ? `<button class="btn" data-style="">${esc(t('allStyles'))}</button>` : ''}</div><div class="wall">${list.map(p => tile(p)).join('')}</div>`;
+  else {
+    const local = list.filter(p => p.local), rest = recent.slice(1).filter(x => ok(x.p));
+    $('#lib').innerHTML = (rest.length ? shelf(t('recentShelf'), rest.map(({ r, p }) => tile(p, !!p.data, r.pct))) : '') + (local.length ? shelf(t('localTag'), local.map(p => tile(p))) : '')
+      + SHELVES.map(k => [k, list.filter(p => p.style?.split(' ').includes(k))]).filter(([, ps]) => ps.length).map(([k, ps]) => shelf(t('styles')[k], ps.slice(0, 16).map(p => tile(p)), `<button class="btn" data-style="${k}">${esc(t('showAll', ps.length))}</button>`)).join('');
+  }
+  document.querySelectorAll('canvas[data-cover]').forEach(c => near.observe(c));
 }
 $('#q').oninput = renderLibrary;
-function setLevel(l) { level = l; $('#levels').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.l === l)); renderLibrary(); }
-$('#levels').onclick = e => { const b = e.target.closest('button'); if (b) setLevel(+b.dataset.l); };
-$('#styles').onclick = e => { const b = e.target.closest('button'); if (!b) return; style = b.dataset.s; $('#styles').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderLibrary(); };
-$('#lib').onclick = e => { const b = e.target.closest('[data-more]'); if (b) { setLevel(+b.dataset.more); $('.filters').scrollIntoView(); } };
+$('#levels').onclick = e => { const b = e.target.closest('button'); if (!b) return; level = +b.dataset.l; $('#levels').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderLibrary(); };
+$('#lib').onclick = e => {
+  const s = e.target.closest('[data-style]'), a = e.target.closest('[data-go]');
+  if (s) { style = s.dataset.style; renderLibrary(); scrollTo(0, 0); }
+  if (a) { const row = a.closest('.shelf').querySelector('.row'); row.scrollBy({ left: a.dataset.go * (lang === 'he' ? -1 : 1) * row.clientWidth * 0.8, behavior: 'smooth' }); }
+};
 document.addEventListener('click', async e => {
-  const c = e.target.closest('.card[data-id]'); if (!c) return;
-  if (e.target.closest('[data-del]')) { const p = mine.find(x => x.id === c.dataset.id); if (await ask(t('confirmDelete', p.title))) { await dbDel(p.id); mine = await dbAll(); renderLibrary(); } return; }
+  const c = e.target.closest('[data-id]'); if (!c) return;
+  if (e.target.closest('[data-del]')) { const p = mine.find(x => x.id === c.dataset.id); if (await ask(t('confirmDelete', p.title))) { await dbDel(p.id); localStorage.removeItem('fermata:cover:' + p.id); mine = await dbAll(); renderLibrary(); } return; }
   openPiece(c.dataset.own ? mine.find(x => x.id === c.dataset.id) : catalog.find(x => x.id === c.dataset.id), !!c.dataset.own);
 });
 $('#file').onchange = async e => {
@@ -111,7 +123,7 @@ $('#file').onchange = async e => {
     const data = ext === 'mxl' ? await f.arrayBuffer() : await f.text();
     await dbPut({ id: 'own-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), title: f.name.replace(/\.[^.]+$/, ''), format: ext, data });
   }
-  e.target.value = ''; mine = await dbAll(); renderLibrary();
+  e.target.value = ''; mine = await dbAll(); style = ''; renderLibrary(); $('#mine').scrollIntoView({ block: 'center' });
 };
 function ask(text) { return new Promise(r => { $('#confirmText').textContent = text; $('#confirm').hidden = false; $('#confirmYes').onclick = () => { $('#confirm').hidden = true; r(true); }; $('#confirmNo').onclick = () => { $('#confirm').hidden = true; r(false); }; }); }
 
@@ -135,12 +147,17 @@ function sound(m, dur, delay = 0) {
 const appStarts = [];
 let seenStrikeT = -1e9, userStrikeT = -1e9;
 
+// the piece's colour and disc on the practice bar (and the phone's own status bar)
+function dress(cover) {
+  const { bg } = coverColours(cover); $('#practice').style.setProperty('--cbg', bg); document.querySelector('meta[name="theme-color"]').content = bg;
+  drawCover($('#disc'), cover, { size: 46, disc: true, bold: 1.4 });
+}
 async function openPiece(meta, own) {
   stopDemo(); clearTimeout(autoTimer); barEnd();
   $('#library').hidden = true; $('#practice').hidden = false; $('#done').hidden = true;
-  $('#title').textContent = pTitle(meta); $('#composer').textContent = lang === 'en' ? (pComposer(meta) || '') : [meta.composerHe || meta.composer, meta.titleHe && meta.title].filter(Boolean).join(' · ');
+  dress(coverFor(meta.id)); $('#title').textContent = $('#title').title = pTitle(meta); $('#composer').textContent = lang === 'en' ? (pComposer(meta) || '') : [meta.composerHe || meta.composer, meta.titleHe && meta.title].filter(Boolean).join(' · ');
   $('#loading').hidden = false; $('#loading .spin').hidden = false; $('#loadingText').textContent = t('loadingScore'); $('#score').innerHTML = '';
-  $('#credit').innerHTML = meta.source ? `<a href="${esc(meta.source)}" target="_blank" rel="noopener">${esc(new URL(meta.source).hostname)}</a> · ${esc(meta.license || '')}` : meta.scale || meta.drill ? esc(t('creditGenerated')) : esc(t('creditImported'));
+  $('#credit').innerHTML = meta.source ? `<a href="${esc(meta.source)}" target="_blank" rel="noopener">${esc(new URL(meta.source).hostname)}</a> · ${esc(meta.license || '')}${meta.hasFingering ? ' · ' + esc(t('editorFingering')) : ''}` : meta.scale || meta.drill ? esc(t('creditGenerated')) : esc(t('creditImported'));
   if (!own) history.replaceState(null, '', '#' + meta.id); // a link straight to this piece
   try {
     const fmt = meta.format || meta.file.split('.').pop();
@@ -152,9 +169,11 @@ async function openPiece(meta, own) {
     tk.setOptions({ breaks: 'auto' });
     const ok = fmt === 'mxl' ? tk.loadZipDataBuffer(data) : tk.loadData(data);
     if (!ok) throw new Error('load');
-    const { steps, measures, hasFingering } = buildSteps(tk);
+    const { steps, measures, hasFingering, fifths } = buildSteps(tk);
     if (!steps.length) throw new Error('empty');
-    P = { meta, tk, steps, measures, own, hasFingering };
+    P = { meta, tk, steps, measures, own, hasFingering, cover: coverFor(meta.id) || coverOf(steps, fifths) };
+    if (!covers[meta.id] && !meta.scale && !meta.drill) store.set('cover:' + meta.id, P.cover);
+    dress(P.cover);
   } catch (err) {
     $('#loadingText').textContent = t('loadError'); $('#loading .spin').hidden = true; console.error(err); return;
   }
@@ -170,6 +189,7 @@ async function openPiece(meta, own) {
 }
 function leavePractice() {
   stopDemo(); clearTimeout(autoTimer); barEnd(); stopListening(); $('#practice').hidden = true; $('#library').hidden = false; renderLibrary();
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).backgroundColor;
 }
 // back to the section the exercise came from
 $('#back').onclick = () => { leavePractice(); showPane(P?.meta.scale ? 'scales' : P?.meta.drill ? 'drill' : 'pieces'); };
@@ -309,7 +329,7 @@ function setStep(i) {
   if (!s) return;
   if (idx % 8 === 0 && !P.meta.scale && !P.meta.drill) {
     store.set('pos:' + P.meta.id, idx);
-    store.set('recent', [{ id: P.meta.id, pct: idx / P.steps.length }, ...store.get('recent', []).filter(r => r.id !== P.meta.id)].slice(0, 8));
+    store.set('recent', [{ id: P.meta.id, pct: idx / P.steps.length, bar: P.measures[s.measure]?.n, of: P.measures.length }, ...store.get('recent', []).filter(r => r.id !== P.meta.id)].slice(0, 8));
   }
   const tg = targetsOf(s);
   judge.setTarget(tg, S.octave && !P.meta.drill, performance.now()); // reading drills need the exact octave
@@ -416,7 +436,7 @@ function finish() {
     $('#dTime').textContent = t('secsShort', avg.toFixed(1)); $('#dTime').nextElementSibling.textContent = t('statPerNote');
     const best = store.get('best:' + P.meta.id); if (!best || avg < best) store.set('best:' + P.meta.id, +avg.toFixed(2));
   } else $('#dTime').nextElementSibling.textContent = t('statTime');
-  barEnd(); renderHard(); $('#done').hidden = false;
+  barEnd(); renderHard(); drawCover($('#doneDisc'), P.cover, { size: 132, disc: true }); $('#done').hidden = false;
 }
 $('#again').onclick = () => {
   $('#done').hidden = true; mistakes = 0; startedAt = 0; $('#miss').textContent = 0; stepTimes = [];
@@ -575,7 +595,7 @@ function tempoFinish() {
   $('#done h3').textContent = pct >= 90 ? t('doneGreat') : pct >= 70 ? t('doneNice') : t('doneKeepGoing');
   $('#dSteps').textContent = `${ok}/${n}`; $('#dSteps').nextElementSibling.textContent = t('statOnTime');
   $('#dTime').textContent = pct + '%'; $('#dTime').nextElementSibling.textContent = t('statAccuracy', S.speed);
-  $('#dMiss').textContent = mistakes; renderHard(); $('#done').hidden = false;
+  $('#dMiss').textContent = mistakes; renderHard(); drawCover($('#doneDisc'), P.cover, { size: 132, disc: true }); $('#done').hidden = false;
 }
 
 // ---------- microphone ----------
@@ -624,7 +644,7 @@ document.querySelectorAll('[data-layout]').forEach(b => {
 });
 function togglePanel(open) {
   const p = $('#panel'); open ??= p.hidden; p.hidden = !open; $('#setBtn').setAttribute('aria-expanded', open);
-  if (open) p.style.setProperty('--panel-top', ($('.ptop').getBoundingClientRect().bottom - $('#practice').getBoundingClientRect().top + 6) + 'px');
+  if (open) p.style.setProperty('--panel-top', ($('.controls').getBoundingClientRect().bottom - $('#practice').getBoundingClientRect().top) + 'px');
 }
 $('#setBtn').onclick = () => togglePanel();
 $('#scorewrap').addEventListener('pointerdown', () => togglePanel(false));
@@ -719,7 +739,7 @@ const lessons = async () => (LESSONS_MOD ||= await import('./lessons.js').catch(
 async function renderLessonList() {
   curLesson = null;
   const ls = await lessons();
-  $('#lessons').innerHTML = ls.length ? ls.map((l, i) => `<a class="card lesson-card" href="#lesson-${esc(l.id)}"><span class="num">${i + 1}</span><span class="ttl">${esc(l.title)}</span><span class="sub">${esc(l.summary || '')}</span></a>`).join('')
+  $('#lessons').innerHTML = ls.length ? ls.map((l, i) => `<a class="lesson-card" href="#lesson-${esc(l.id)}"><span class="num">${i + 1}</span><span class="ttl">${esc(l.title)}</span><span class="sub">${esc(l.summary || '')}</span></a>`).join('')
     : `<p class="foot">${esc(t('lessonsUnavailable'))}</p>`;
 }
 async function openLesson(id) {

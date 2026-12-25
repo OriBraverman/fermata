@@ -22,7 +22,6 @@ export const STRINGS = {
     metaDescription: 'פרמטה: תרגול פסנתר עם תווים אמיתיים, שמקשיב לך ומחכה עד שתנגן נכון.',
     logoAria: 'פרמטה',
     logoMain: 'פרמטה',
-    logoSub: 'Fermata',
     langSwitch: 'English',
     langSwitchAria: 'Switch language to English',
     langSwitchLang: 'en',
@@ -39,19 +38,22 @@ export const STRINGS = {
     heroChip1: 'מיקרופון או MIDI',
     heroChip2: 'אקורדים ושתי ידיים',
     heroChip3: 'מספרי אצבעות',
-    heroChipCountDefault: 'ספריית יצירות',
     countChip: n => `${n} יצירות ושירים`,
 
     recentTitle: 'להמשיך מאיפה שעצרת',
+    keepPlaying: 'להמשיך לנגן',
+    barOf: (n, of) => `תיבה ${n} מתוך ${of}`,
+    recentShelf: 'ניגנת לאחרונה',
+    prevAria: 'הקודם',
+    nextAria: 'הבא',
     logLine: (d, w, s) => `היום <b>${d}</b> דק׳ · השבוע <b>${w}</b> דק׳${s > 1 ? ` · <b>${s}</b> ימים ברצף` : ''}`,
     tempoBest: sp => `בקצב ${sp}%`,
     searchPlaceholder: 'חיפוש יצירה או מלחין',
     searchAria: 'חיפוש',
     levelAria: 'רמה',
     levels: ['הכול', 'קל', 'בינוני-קל', 'בינוני', 'מתקדם', 'וירטואוזי'],
-    levelLabel: l => `רמה: ${l}`,
-    styleAria: 'סגנון',
-    styles: { '': 'כל הסגנונות', baroque: 'בארוק', classical: 'קלאסי', romantic: 'רומנטי', modern: 'אימפרסיוניזם ומודרני', ragtime: 'רגטיים, בלוז וטנגו', folk: 'שירי עם', etude: 'אטיודים', holiday: 'חגים' },
+    allStyles: 'כל הסגנונות',
+    styles: { baroque: 'בארוק', classical: 'קלאסי', romantic: 'רומנטי', modern: 'אימפרסיוניזם ומודרני', ragtime: 'רגטיים, בלוז וטנגו', folk: 'שירי עם', etude: 'אטיודים', holiday: 'חגים' },
     showAll: n => `להציג את כל ${n}`,
     piecesCount: n => `${n} יצירות`,
     noPieces: 'לא נמצאו יצירות. נסה מילה אחרת, או ייבא קובץ משלך.',
@@ -195,7 +197,6 @@ export const STRINGS = {
     metaDescription: 'Fermata: a free browser piano practice app with real sheet music that listens to you and waits until you play the right notes.',
     logoAria: 'Fermata',
     logoMain: 'Fermata',
-    logoSub: '',
     langSwitch: 'עברית',
     langSwitchAria: 'החלף שפה לעברית',
     langSwitchLang: 'he',
@@ -212,19 +213,22 @@ export const STRINGS = {
     heroChip1: 'Mic or MIDI',
     heroChip2: 'Chords & both hands',
     heroChip3: 'Finger numbers',
-    heroChipCountDefault: 'Piece library',
     countChip: n => `${n} pieces and songs`,
 
     recentTitle: 'Continue where you left off',
+    keepPlaying: 'Keep playing',
+    barOf: (n, of) => `Bar ${n} of ${of}`,
+    recentShelf: 'Played lately',
+    prevAria: 'Previous',
+    nextAria: 'Next',
     logLine: (d, w, s) => `Today <b>${d}</b> min · this week <b>${w}</b> min${s > 1 ? ` · <b>${s}</b> days in a row` : ''}`,
     tempoBest: sp => `In time at ${sp}%`,
     searchPlaceholder: 'Search piece or composer',
     searchAria: 'Search',
     levelAria: 'Level',
     levels: ['All', 'Easy', 'Late Beginner', 'Intermediate', 'Advanced', 'Virtuoso'],
-    levelLabel: l => `Level: ${l}`,
-    styleAria: 'Style',
-    styles: { '': 'All styles', baroque: 'Baroque', classical: 'Classical', romantic: 'Romantic', modern: 'Modern', ragtime: 'Ragtime, blues & tango', folk: 'Folk songs', etude: 'Études', holiday: 'Holidays' },
+    allStyles: 'All styles',
+    styles: { baroque: 'Baroque', classical: 'Classical', romantic: 'Romantic', modern: 'Modern', ragtime: 'Ragtime, blues & tango', folk: 'Folk songs', etude: 'Études', holiday: 'Holidays' },
     showAll: n => `Show all ${n}`,
     piecesCount: n => (n === 1 ? '1 piece' : `${n} pieces`),
     noPieces: 'No pieces found. Try another search, or import your own file.',
@@ -386,8 +390,6 @@ export function applyLang() {
   setAttr('data-i18n-aria', (el, k) => { el.setAttribute('aria-label', t(k)); });
   setAttr('data-i18n-title', (el, k) => { el.setAttribute('title', t(k)); });
   setAttr('data-i18n-placeholder', (el, k) => { el.setAttribute('placeholder', t(k)); });
-  const logoSub = document.getElementById('logoSub');
-  if (logoSub) logoSub.hidden = !t('logoSub');
   const langBtn = document.getElementById('langBtn');
   if (langBtn) {
     langBtn.textContent = t('langSwitch');

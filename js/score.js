@@ -48,12 +48,13 @@ export function parseMei(mei) {
     const sid = attr(m[1], 'startid'), digit = /[1-5]/.exec(m[2].replace(/<[^>]*>/g, ''));
     if (sid && digit) for (const s of sid.split(/\s+/)) finger.set(s.replace('#', ''), +digit[0]);
   }
-  return { staffOf, skip, finger, measures, pitch, octaves, sounding, chordFirst, layerOf, spaceAt, transposed: /trans\.semi=/.test(mei) };
+  const sig = /<keySig\b[^>]*?\ssig="(\d)([sf]?)"|\s(?:keysig|key\.sig)="(\d)([sf]?)"/.exec(mei) || [], fifths = +(sig[1] || sig[3] || 0) * ((sig[2] || sig[4]) === 'f' ? -1 : 1);
+  return { staffOf, skip, finger, measures, pitch, octaves, sounding, chordFirst, layerOf, spaceAt, fifths, transposed: /trans\.semi=/.test(mei) };
 }
 
-// tk: a loaded VerovioToolkit. Returns { steps, measures, hasFingering }.
+// tk: a loaded VerovioToolkit. Returns { steps, measures, hasFingering, fifths } (fifths: the key signature, sharps minus flats).
 export function buildSteps(tk) {
-  const { staffOf, skip, finger, measures, pitch, octaves, sounding, chordFirst, layerOf, spaceAt, transposed } = parseMei(tk.getMEI());
+  const { staffOf, skip, finger, measures, pitch, octaves, sounding, chordFirst, layerOf, spaceAt, fifths, transposed } = parseMei(tk.getMEI());
   const mIndex = new Map(measures.map((ms, i) => [ms.id, i]));
   const tm = tk.renderToTimemap({ includeMeasures: true, includeRests: true }); // rests: an 8va line may start on one
   const onAt = new Map(), offAt = new Map(), onQ = new Map(), measureQ = new Map(); // onQ: rests too
@@ -97,5 +98,5 @@ export function buildSteps(tk) {
     }
     fingerHand(chords, hand).forEach((fs, ci) => refs[ci].forEach((group, ki) => group.forEach(n => { if (!n.finger) n.finger = fs[ki] || 0; })));
   }
-  return { steps, measures, hasFingering: finger.size > 0, exact };
+  return { steps, measures, hasFingering: finger.size > 0, fifths, exact };
 }
